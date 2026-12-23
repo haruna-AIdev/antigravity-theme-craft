@@ -1,0 +1,57 @@
+{
+  "id": "12-hokusai-great-wave",
+  "label": "12 · Hokusai Great Wave",
+  "mode": "light",
+  "seeds": {
+    "background": "#EFEBE0",
+    "foreground": "#171E26",
+    "primary": "#236294",
+    "primaryForeground": "#FCFCFA",
+    "codeForeground": "#2F4CC6",
+    "sidebar": "#E4E0D6",
+    "card": "#F9F7F3",
+    "homeGlow": "#23629428",
+    "border": "#2A3F511E",
+    "cardBorder": "#2A3F5128",
+    "link": "#1C6376",
+    "success": "#1B6B4F",
+    "warning": "#9A5B0E",
+    "error": "#B5342E",
+    "sidebarStrong": "#D8D5CB",
+    "cardStrong": "#FFFFFF",
+    "borderStrong": "#2A3F5142",
+    "cardBorderStrong": "#2A3F5156"
+  },
+  "syntax": {
+    "comment": "#6D7353",
+    "punctuation": "#4F5543",
+    "property": "#2F4CC6",
+    "deleted": "#B5342E",
+    "inserted": "#1B6B4F",
+    "tag": "#9E3E2E",
+    "constant": "#4B4E8C",
+    "number": "#9A5B0E",
+    "string": "#1E6650",
+    "attrName": "#1C6376",
+    "builtin": "#195A6B",
+    "operator": "#4F5543",
+    "variable": "#171E26",
+    "attrValue": "#1E6650",
+    "keyword": "#236294",
+    "function": "#2F4CC6",
+    "className": "#4B4E8C",
+    "regex": "#9E3B4A"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-12-hokusai-great-wave.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/chat-12-hokusai-great-wave.webp",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

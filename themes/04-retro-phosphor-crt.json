@@ -1,0 +1,62 @@
+{
+  "id": "04-retro-phosphor-crt",
+  "label": "04 · Retro Phosphor CRT",
+  "mode": "dark",
+  "seeds": {
+    "background": "#0B120E",
+    "foreground": "#E2F4E9",
+    "primary": "#38D389",
+    "primaryForeground": "#061A10",
+    "codeForeground": "#6EE7B7",
+    "sidebar": "#0E1712",
+    "card": "#132119",
+    "homeGlow": "#38D38930",
+    "border": "#38D38928",
+    "cardBorder": "#38D3893A",
+    "link": "#5EEAD4",
+    "success": "#4ADE80",
+    "warning": "#FBBF24",
+    "error": "#FB7185",
+    "sidebarStrong": "#070C09",
+    "cardStrong": "#192B21",
+    "borderStrong": "#38D38950",
+    "cardBorderStrong": "#38D38968"
+  },
+  "syntax": {
+    "comment": "#6D977E",
+    "punctuation": "#95B8A3",
+    "property": "#6EE7B7",
+    "deleted": "#FB7185",
+    "inserted": "#4ADE80",
+    "tag": "#38D389",
+    "constant": "#FDE68A",
+    "number": "#FDBA74",
+    "string": "#A7F3D0",
+    "attrName": "#5EEAD4",
+    "builtin": "#34D399",
+    "operator": "#95B8A3",
+    "variable": "#E2F4E9",
+    "attrValue": "#A7F3D0",
+    "keyword": "#38D389",
+    "function": "#6EE7B7",
+    "className": "#FDE68A",
+    "regex": "#FDA4AF"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-04-retro-phosphor-crt.webp",
+      "rendering": "pixelated",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/chat-04-retro-phosphor-crt.webp",
+      "rendering": "pixelated",
+      "opacity": 1
+    },
+    "chatColumn": {
+      "src": "assets/chat-col-04-retro-phosphor-crt.svg",
+      "rendering": "auto",
+      "opacity": 0.9
+    }
+  }
+}

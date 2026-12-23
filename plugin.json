@@ -1,0 +1,18 @@
+{
+  "name": "antigravity-theme-craft",
+  "displayName": "Antigravity Theme Craft · 15 Living Native Themes & Wallpaper Studio",
+  "version": "1.0.0",
+  "description": "15 zero-AI-slop native /theme presets (7 Light + 8 Dark: 24fps pixel dioramas, Braun/TE & CRT hardware, HD zero-block optical shaders, 60fps darkroom optics, and CC0 museum/NASA masterpieces with subtle living motion) plus a seamless local image/GIF theme synthesizer skill.",
+  "logo": "assets/logo.svg",
+  "repository": "https://github.com/haruna-AIdev/antigravity-theme-craft",
+  "homepage": "https://github.com/haruna-AIdev/antigravity-theme-craft",
+  "author": {
+    "name": "haruna-AIdev",
+    "url": "https://github.com/haruna-AIdev"
+  },
+  "suggestedPrompts": [
+    "帮我把这张图片做成一套壁纸主题，出微动效和静态两版让我挑",
+    "Turn this local GIF into a table-safe animated Antigravity theme",
+    "推荐几套护眼的浅色或暗色主题，或者把当前北斋背景调淡一点"
+  ]
+}

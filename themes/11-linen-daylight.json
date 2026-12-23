@@ -1,0 +1,57 @@
+{
+  "id": "11-linen-daylight",
+  "label": "11 · Linen Daylight",
+  "mode": "light",
+  "seeds": {
+    "background": "#F6F2EA",
+    "foreground": "#24201B",
+    "primary": "#9E5B24",
+    "primaryForeground": "#FFFFFF",
+    "codeForeground": "#2D5F73",
+    "sidebar": "#EDE7DC",
+    "card": "#FDFBF7",
+    "homeGlow": "#E8B16536",
+    "border": "#24201B1A",
+    "cardBorder": "#24201B24",
+    "link": "#2D5F73",
+    "success": "#246B4F",
+    "warning": "#9A5B0E",
+    "error": "#B5342E",
+    "sidebarStrong": "#E2DACB",
+    "cardStrong": "#FFFFFF",
+    "borderStrong": "#24201B3A",
+    "cardBorderStrong": "#24201B4E"
+  },
+  "syntax": {
+    "comment": "#766D62",
+    "punctuation": "#5B5349",
+    "property": "#2D5F73",
+    "deleted": "#B5342E",
+    "inserted": "#246B4F",
+    "tag": "#9E5B24",
+    "constant": "#5C4D82",
+    "number": "#9A5B0E",
+    "string": "#246B4F",
+    "attrName": "#2D5F73",
+    "builtin": "#235A6B",
+    "operator": "#5B5349",
+    "variable": "#24201B",
+    "attrValue": "#246B4F",
+    "keyword": "#9E5B24",
+    "function": "#2D5F73",
+    "className": "#5C4D82",
+    "regex": "#9E3B4A"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-11-linen-daylight.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/chat-11-linen-daylight.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

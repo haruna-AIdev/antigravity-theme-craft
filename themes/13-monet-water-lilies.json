@@ -1,0 +1,57 @@
+{
+  "id": "13-monet-water-lilies",
+  "label": "13 · Monet Water Lilies",
+  "mode": "light",
+  "seeds": {
+    "background": "#ECF2F6",
+    "foreground": "#171E26",
+    "primary": "#2F668D",
+    "primaryForeground": "#FCFCFA",
+    "codeForeground": "#3B55B0",
+    "sidebar": "#E1E7EB",
+    "card": "#F8FAFC",
+    "homeGlow": "#2F668D28",
+    "border": "#2A40511E",
+    "cardBorder": "#2A405128",
+    "link": "#276674",
+    "success": "#1B6B4F",
+    "warning": "#9A5B0E",
+    "error": "#B5342E",
+    "sidebarStrong": "#D6DBDF",
+    "cardStrong": "#FFFFFF",
+    "borderStrong": "#2A405142",
+    "cardBorderStrong": "#2A405156"
+  },
+  "syntax": {
+    "comment": "#637789",
+    "punctuation": "#485866",
+    "property": "#3B55B0",
+    "deleted": "#B5342E",
+    "inserted": "#1B6B4F",
+    "tag": "#9E3E2E",
+    "constant": "#4B4E8C",
+    "number": "#9A5B0E",
+    "string": "#1E6650",
+    "attrName": "#276674",
+    "builtin": "#195A6B",
+    "operator": "#485866",
+    "variable": "#171E26",
+    "attrValue": "#1E6650",
+    "keyword": "#2F668D",
+    "function": "#3B55B0",
+    "className": "#4B4E8C",
+    "regex": "#9E3B4A"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-13-monet-water-lilies.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/chat-13-monet-water-lilies.webp",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

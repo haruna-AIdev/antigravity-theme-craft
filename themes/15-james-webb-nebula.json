@@ -1,0 +1,57 @@
+{
+  "id": "15-james-webb-nebula",
+  "label": "15 · James Webb Nebula",
+  "mode": "dark",
+  "seeds": {
+    "background": "#0B0E14",
+    "foreground": "#F1F2F4",
+    "primary": "#E2811D",
+    "primaryForeground": "#0C0E12",
+    "codeForeground": "#7CC4FA",
+    "sidebar": "#10141C",
+    "card": "#161C27",
+    "homeGlow": "#E89B4C34",
+    "border": "#94B8DC24",
+    "cardBorder": "#94B8DC34",
+    "link": "#7CC4FA",
+    "success": "#4ADE80",
+    "warning": "#FBBF24",
+    "error": "#FB7185",
+    "sidebarStrong": "#080A0E",
+    "cardStrong": "#1E2635",
+    "borderStrong": "#94B8DC4C",
+    "cardBorderStrong": "#94B8DC60"
+  },
+  "syntax": {
+    "comment": "#7D8FA8",
+    "punctuation": "#A5B4C9",
+    "property": "#7CC4FA",
+    "deleted": "#FB7185",
+    "inserted": "#4ADE80",
+    "tag": "#F0A858",
+    "constant": "#FDE68A",
+    "number": "#FDBA74",
+    "string": "#86EFAC",
+    "attrName": "#93C5FD",
+    "builtin": "#67E8F9",
+    "operator": "#C4B5FD",
+    "variable": "#F1F2F4",
+    "attrValue": "#86EFAC",
+    "keyword": "#F0A858",
+    "function": "#7CC4FA",
+    "className": "#FDE68A",
+    "regex": "#FDA4AF"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-15-james-webb-nebula.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/chat-15-james-webb-nebula.webp",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "10-espresso-film",
+  "label": "10 · Espresso Film",
+  "mode": "dark",
+  "seeds": {
+    "background": "#14110F",
+    "foreground": "#F2EAE1",
+    "primary": "#E59842",
+    "primaryForeground": "#1A120A",
+    "codeForeground": "#F3C27A",
+    "sidebar": "#191512",
+    "card": "#211C18",
+    "homeGlow": "#E5984230",
+    "border": "#E5C19B22",
+    "cardBorder": "#E5C19B32",
+    "link": "#F3C27A",
+    "success": "#6EE7B7",
+    "warning": "#FBBF24",
+    "error": "#FB7185",
+    "sidebarStrong": "#0E0C0A",
+    "cardStrong": "#2A231E",
+    "borderStrong": "#E5C19B48",
+    "cardBorderStrong": "#E5C19B60"
+  },
+  "syntax": {
+    "comment": "#9A8B7C",
+    "punctuation": "#B9AA9B",
+    "property": "#F3C27A",
+    "deleted": "#FB7185",
+    "inserted": "#6EE7B7",
+    "tag": "#E59842",
+    "constant": "#FDE68A",
+    "number": "#FDBA74",
+    "string": "#A7F3D0",
+    "attrName": "#93C5FD",
+    "builtin": "#F3C27A",
+    "operator": "#D6C6B6",
+    "variable": "#F2EAE1",
+    "attrValue": "#A7F3D0",
+    "keyword": "#F59E0B",
+    "function": "#F3C27A",
+    "className": "#FDE68A",
+    "regex": "#FDA4AF"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-10-espresso-film.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/chat-10-espresso-film.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

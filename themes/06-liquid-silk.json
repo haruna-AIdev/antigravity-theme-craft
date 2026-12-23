@@ -1,0 +1,57 @@
+{
+  "id": "06-liquid-silk",
+  "label": "06 · Liquid Silk",
+  "mode": "light",
+  "seeds": {
+    "background": "#F4F7FC",
+    "foreground": "#0F172A",
+    "primary": "#2563EB",
+    "primaryForeground": "#FFFFFF",
+    "codeForeground": "#1D4ED8",
+    "sidebar": "#EBF0F9",
+    "card": "#FFFFFF",
+    "homeGlow": "#60A5FA3A",
+    "border": "#1E3A8A1C",
+    "cardBorder": "#1E3A8A24",
+    "link": "#1D4ED8",
+    "success": "#0D7A5F",
+    "warning": "#B45309",
+    "error": "#DC2626",
+    "sidebarStrong": "#DFE8F6",
+    "cardStrong": "#FFFFFF",
+    "borderStrong": "#1E3A8A40",
+    "cardBorderStrong": "#1E3A8A52"
+  },
+  "syntax": {
+    "comment": "#5B6F8E",
+    "punctuation": "#475569",
+    "property": "#1E40AF",
+    "deleted": "#BE123C",
+    "inserted": "#047857",
+    "tag": "#BE185D",
+    "constant": "#4338CA",
+    "number": "#B45309",
+    "string": "#0F766E",
+    "attrName": "#1D4ED8",
+    "builtin": "#0369A1",
+    "operator": "#334155",
+    "variable": "#0F172A",
+    "attrValue": "#0F766E",
+    "keyword": "#6D28D9",
+    "function": "#0284C7",
+    "className": "#4F46E5",
+    "regex": "#9D174D"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-06-liquid-silk.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/chat-06-liquid-silk.webp",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

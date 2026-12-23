@@ -1,0 +1,57 @@
+{
+  "id": "07-iceland-aurora",
+  "label": "07 · Iceland Aurora",
+  "mode": "dark",
+  "seeds": {
+    "background": "#091019",
+    "foreground": "#E9F3F8",
+    "primary": "#34D399",
+    "primaryForeground": "#051912",
+    "codeForeground": "#5EEAD4",
+    "sidebar": "#0C1521",
+    "card": "#111D2D",
+    "homeGlow": "#34D39932",
+    "border": "#67E8F924",
+    "cardBorder": "#67E8F936",
+    "link": "#67E8F9",
+    "success": "#4ADE80",
+    "warning": "#FBBF24",
+    "error": "#FB7185",
+    "sidebarStrong": "#060B12",
+    "cardStrong": "#17273C",
+    "borderStrong": "#67E8F94C",
+    "cardBorderStrong": "#67E8F964"
+  },
+  "syntax": {
+    "comment": "#7492A8",
+    "punctuation": "#9BB3C6",
+    "property": "#5EEAD4",
+    "deleted": "#FB7185",
+    "inserted": "#4ADE80",
+    "tag": "#34D399",
+    "constant": "#C4B5FD",
+    "number": "#FDBA74",
+    "string": "#86EFAC",
+    "attrName": "#67E8F9",
+    "builtin": "#38BDF8",
+    "operator": "#C4B5FD",
+    "variable": "#E9F3F8",
+    "attrValue": "#86EFAC",
+    "keyword": "#A78BFA",
+    "function": "#5EEAD4",
+    "className": "#FDE68A",
+    "regex": "#FDA4AF"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-07-iceland-aurora.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/chat-07-iceland-aurora.webp",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

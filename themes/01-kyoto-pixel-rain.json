@@ -1,0 +1,57 @@
+{
+  "id": "01-kyoto-pixel-rain",
+  "label": "01 · Kyoto Pixel Rain",
+  "mode": "dark",
+  "seeds": {
+    "background": "#0D1021",
+    "foreground": "#ECEEF8",
+    "primary": "#F5A64B",
+    "primaryForeground": "#17110B",
+    "codeForeground": "#76D5E0",
+    "sidebar": "#10142A",
+    "card": "#171D3B",
+    "homeGlow": "#F5A64B30",
+    "border": "#88A4DE26",
+    "cardBorder": "#88A4DE38",
+    "link": "#76D5E0",
+    "success": "#4ADE80",
+    "warning": "#FBBF24",
+    "error": "#FB7185",
+    "sidebarStrong": "#090B17",
+    "cardStrong": "#1E264B",
+    "borderStrong": "#88A4DE4C",
+    "cardBorderStrong": "#88A4DE64"
+  },
+  "syntax": {
+    "comment": "#8492B8",
+    "punctuation": "#A8B3D1",
+    "property": "#76D5E0",
+    "deleted": "#FB7185",
+    "inserted": "#4ADE80",
+    "tag": "#F5A64B",
+    "constant": "#FDE68A",
+    "number": "#FDBA74",
+    "string": "#86EFAC",
+    "attrName": "#93C5FD",
+    "builtin": "#67E8F9",
+    "operator": "#C4B5FD",
+    "variable": "#ECEEF8",
+    "attrValue": "#86EFAC",
+    "keyword": "#F472B6",
+    "function": "#76D5E0",
+    "className": "#FDE68A",
+    "regex": "#FDA4AF"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-01-kyoto-pixel-rain.webp",
+      "rendering": "pixelated",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/chat-01-kyoto-pixel-rain.webp",
+      "rendering": "pixelated",
+      "opacity": 1
+    }
+  }
+}

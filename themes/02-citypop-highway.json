@@ -1,0 +1,57 @@
+{
+  "id": "02-citypop-highway",
+  "label": "02 · City Pop Highway",
+  "mode": "dark",
+  "seeds": {
+    "background": "#16122B",
+    "foreground": "#F3EDF9",
+    "primary": "#F46E86",
+    "primaryForeground": "#1A0D18",
+    "codeForeground": "#7DD3FC",
+    "sidebar": "#1A1533",
+    "card": "#211B40",
+    "homeGlow": "#F46E8636",
+    "border": "#C4B5FD26",
+    "cardBorder": "#C4B5FD38",
+    "link": "#FCA5A5",
+    "success": "#4ADE80",
+    "warning": "#FBBF24",
+    "error": "#FB7185",
+    "sidebarStrong": "#100D21",
+    "cardStrong": "#2A2250",
+    "borderStrong": "#C4B5FD50",
+    "cardBorderStrong": "#C4B5FD68"
+  },
+  "syntax": {
+    "comment": "#978DBB",
+    "punctuation": "#B9B0D6",
+    "property": "#7DD3FC",
+    "deleted": "#FB7185",
+    "inserted": "#4ADE80",
+    "tag": "#F46E86",
+    "constant": "#FDE68A",
+    "number": "#FDBA74",
+    "string": "#86EFAC",
+    "attrName": "#93C5FD",
+    "builtin": "#67E8F9",
+    "operator": "#D8B4FE",
+    "variable": "#F3EDF9",
+    "attrValue": "#86EFAC",
+    "keyword": "#F472B6",
+    "function": "#7DD3FC",
+    "className": "#FDE68A",
+    "regex": "#FDA4AF"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-02-citypop-highway.webp",
+      "rendering": "pixelated",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/chat-02-citypop-highway.webp",
+      "rendering": "pixelated",
+      "opacity": 1
+    }
+  }
+}

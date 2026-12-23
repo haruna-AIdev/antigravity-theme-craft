@@ -1,0 +1,57 @@
+{
+  "id": "08-topo-contour",
+  "label": "08 · Swiss Topo Contour",
+  "mode": "dark",
+  "seeds": {
+    "background": "#0D1318",
+    "foreground": "#EAEFF2",
+    "primary": "#DFA45C",
+    "primaryForeground": "#1A1208",
+    "codeForeground": "#76C5C7",
+    "sidebar": "#10181F",
+    "card": "#16212A",
+    "homeGlow": "#DFA45C2E",
+    "border": "#76C5C726",
+    "cardBorder": "#76C5C73A",
+    "link": "#76C5C7",
+    "success": "#4ADE80",
+    "warning": "#FBBF24",
+    "error": "#FB7185",
+    "sidebarStrong": "#090D11",
+    "cardStrong": "#1D2C37",
+    "borderStrong": "#76C5C74E",
+    "cardBorderStrong": "#76C5C766"
+  },
+  "syntax": {
+    "comment": "#7D959D",
+    "punctuation": "#A1B5BC",
+    "property": "#76C5C7",
+    "deleted": "#FB7185",
+    "inserted": "#4ADE80",
+    "tag": "#DFA45C",
+    "constant": "#FDE68A",
+    "number": "#FDBA74",
+    "string": "#86EFAC",
+    "attrName": "#93C5FD",
+    "builtin": "#76C5C7",
+    "operator": "#CBD5E1",
+    "variable": "#EAEFF2",
+    "attrValue": "#86EFAC",
+    "keyword": "#DFA45C",
+    "function": "#76C5C7",
+    "className": "#FDE68A",
+    "regex": "#FDA4AF"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-08-topo-contour.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/chat-08-topo-contour.webp",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

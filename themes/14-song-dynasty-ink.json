@@ -1,0 +1,57 @@
+{
+  "id": "14-song-dynasty-ink",
+  "label": "14 · Song Dynasty Ink",
+  "mode": "light",
+  "seeds": {
+    "background": "#F2ECE0",
+    "foreground": "#1C1D20",
+    "primary": "#7F552F",
+    "primaryForeground": "#FCFCFA",
+    "codeForeground": "#635925",
+    "sidebar": "#E7E1D6",
+    "card": "#FAF8F3",
+    "homeGlow": "#7F552F28",
+    "border": "#513C2A1E",
+    "cardBorder": "#513C2A28",
+    "link": "#8C4935",
+    "success": "#1B6B4F",
+    "warning": "#9A5B0E",
+    "error": "#B5342E",
+    "sidebarStrong": "#DBD6CB",
+    "cardStrong": "#FFFFFF",
+    "borderStrong": "#513C2A42",
+    "cardBorderStrong": "#513C2A56"
+  },
+  "syntax": {
+    "comment": "#7B6E59",
+    "punctuation": "#5A5245",
+    "property": "#635925",
+    "deleted": "#B5342E",
+    "inserted": "#1B6B4F",
+    "tag": "#9E3E2E",
+    "constant": "#4B4E8C",
+    "number": "#9A5B0E",
+    "string": "#1E6650",
+    "attrName": "#8C4935",
+    "builtin": "#195A6B",
+    "operator": "#5A5245",
+    "variable": "#1C1D20",
+    "attrValue": "#1E6650",
+    "keyword": "#7F552F",
+    "function": "#635925",
+    "className": "#4B4E8C",
+    "regex": "#9E3B4A"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-14-song-dynasty-ink.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/chat-14-song-dynasty-ink.webp",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

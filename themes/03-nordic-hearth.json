@@ -1,0 +1,57 @@
+{
+  "id": "03-nordic-hearth",
+  "label": "03 · Nordic Hearth",
+  "mode": "dark",
+  "seeds": {
+    "background": "#0E1520",
+    "foreground": "#EBF2F8",
+    "primary": "#F59E42",
+    "primaryForeground": "#1A1006",
+    "codeForeground": "#7CC8F8",
+    "sidebar": "#111A27",
+    "card": "#172334",
+    "homeGlow": "#F59E4234",
+    "border": "#94B8DC26",
+    "cardBorder": "#94B8DC3A",
+    "link": "#7CC8F8",
+    "success": "#4ADE80",
+    "warning": "#FBBF24",
+    "error": "#FB7185",
+    "sidebarStrong": "#090E16",
+    "cardStrong": "#1E2D42",
+    "borderStrong": "#94B8DC4E",
+    "cardBorderStrong": "#94B8DC66"
+  },
+  "syntax": {
+    "comment": "#7F98B4",
+    "punctuation": "#A4B8CE",
+    "property": "#7CC8F8",
+    "deleted": "#FB7185",
+    "inserted": "#4ADE80",
+    "tag": "#F59E42",
+    "constant": "#FDE68A",
+    "number": "#FDBA74",
+    "string": "#86EFAC",
+    "attrName": "#93C5FD",
+    "builtin": "#67E8F9",
+    "operator": "#CBD5E1",
+    "variable": "#EBF2F8",
+    "attrValue": "#86EFAC",
+    "keyword": "#F59E42",
+    "function": "#7CC8F8",
+    "className": "#FDE68A",
+    "regex": "#FDA4AF"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-03-nordic-hearth.webp",
+      "rendering": "pixelated",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/chat-03-nordic-hearth.webp",
+      "rendering": "pixelated",
+      "opacity": 1
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "05-braun-te-field",
+  "label": "05 · Braun / TE Field",
+  "mode": "light",
+  "seeds": {
+    "background": "#EAECE9",
+    "foreground": "#1C1E21",
+    "primary": "#C94310",
+    "primaryForeground": "#FFFFFF",
+    "codeForeground": "#1F5682",
+    "sidebar": "#E0E3DF",
+    "card": "#F5F6F4",
+    "homeGlow": "#E04F1622",
+    "border": "#1C1E211E",
+    "cardBorder": "#1C1E212A",
+    "link": "#1F5682",
+    "success": "#1B6B4F",
+    "warning": "#9A5B0E",
+    "error": "#B5342E",
+    "sidebarStrong": "#D5D9D4",
+    "cardStrong": "#FFFFFF",
+    "borderStrong": "#1C1E2140",
+    "cardBorderStrong": "#1C1E2154"
+  },
+  "syntax": {
+    "comment": "#5F6662",
+    "punctuation": "#4A504D",
+    "property": "#1F5682",
+    "deleted": "#B5342E",
+    "inserted": "#1B6B4F",
+    "tag": "#C94310",
+    "constant": "#4B4E8C",
+    "number": "#9A5B0E",
+    "string": "#1E6650",
+    "attrName": "#1F5682",
+    "builtin": "#195A6B",
+    "operator": "#4A504D",
+    "variable": "#1C1E21",
+    "attrValue": "#1E6650",
+    "keyword": "#C94310",
+    "function": "#1F5682",
+    "className": "#4B4E8C",
+    "regex": "#9E3B4A"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-05-braun-te-field.webp",
+      "rendering": "pixelated",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/chat-05-braun-te-field.webp",
+      "rendering": "pixelated",
+      "opacity": 1
+    },
+    "chatColumn": {
+      "src": "assets/chat-col-05-braun-te-field.svg",
+      "rendering": "auto",
+      "opacity": 0.9
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "09-halftone-dawn",
+  "label": "09 · Bauhaus Halftone Dawn",
+  "mode": "light",
+  "seeds": {
+    "background": "#F7F3EB",
+    "foreground": "#1D1B1A",
+    "primary": "#C94425",
+    "primaryForeground": "#FFFFFF",
+    "codeForeground": "#255294",
+    "sidebar": "#EFE9DC",
+    "card": "#FDFBF7",
+    "homeGlow": "#E0563628",
+    "border": "#1D1B1A1C",
+    "cardBorder": "#1D1B1A26",
+    "link": "#255294",
+    "success": "#1B6B4F",
+    "warning": "#9A5B0E",
+    "error": "#B5342E",
+    "sidebarStrong": "#E4DCCB",
+    "cardStrong": "#FFFFFF",
+    "borderStrong": "#1D1B1A3C",
+    "cardBorderStrong": "#1D1B1A52"
+  },
+  "syntax": {
+    "comment": "#6D665C",
+    "punctuation": "#544E46",
+    "property": "#255294",
+    "deleted": "#B5342E",
+    "inserted": "#1B6B4F",
+    "tag": "#C94425",
+    "constant": "#4B4E8C",
+    "number": "#9A5B0E",
+    "string": "#1E6650",
+    "attrName": "#255294",
+    "builtin": "#195A6B",
+    "operator": "#544E46",
+    "variable": "#1D1B1A",
+    "attrValue": "#1E6650",
+    "keyword": "#C94425",
+    "function": "#255294",
+    "className": "#4B4E8C",
+    "regex": "#9E3B4A"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-09-halftone-dawn.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/chat-09-halftone-dawn.webp",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}
