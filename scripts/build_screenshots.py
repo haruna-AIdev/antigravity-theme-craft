@@ -1,11 +1,12 @@
 """Generate clean, minimalist, zero-jargon screenshots and full-size animated GIFs under docs/screenshots/:
 
-  1. docs/screenshots/hero-zh.png & hero-en.png             (1600x980)  Clean light-studio Hero (one headline + one large real UI + floating Craft prompt/result)
-  2. docs/screenshots/demo-craft-photo-zh.png & -en.png     (1600x880)  Real Craft Case 1: Drop Van Gogh Almond Blossom -> full-screen light theme + Motion/Static choice
-  3. docs/screenshots/demo-craft-pet-zh.png & -en.png       (1600x880)  Real Craft Case 2: Drop your own pet photo -> warm corner-companion theme (Home + Chat)
-  4. docs/screenshots/demo-presets-dark.gif                 (960x580)   Clean full-size animated GIF cycling 4 flagship Dark presets
-  5. docs/screenshots/demo-presets-light.gif                (960x580)   Clean full-size animated GIF cycling 4 flagship Light presets
-  6. docs/screenshots/demo-all-15.png                       (1600x900)  Pure clean 5x3 gallery of all 15 built-in Home screens (zero banner clutter)
+  1. docs/screenshots/hero-zh.png & hero-en.png                      (1600x980)  Clean light-studio Hero
+  2. docs/screenshots/demo-craft-photo-zh.png & -en.png              (1600x690)  Real Craft Case: Van Gogh Almond Blossom -> Motion/Static choice
+  3. docs/screenshots/demo-hachiware-compare-zh.png & -en.png        (1600x860)  Real Before vs. After: direct /theme SVG vs. Theme Craft Hachiware Blue
+  4. docs/screenshots/demo-hachiware-live.gif                        (920x480)   Real animated Hachiware Blue running in chat
+  5. docs/screenshots/demo-presets-dark.gif                          (840x504)   Clean full-size animated GIF cycling 4 flagship Dark presets
+  6. docs/screenshots/demo-presets-light.gif                         (840x504)   Clean full-size animated GIF cycling 4 flagship Light presets
+  7. docs/screenshots/demo-all-15.png                                (1600x900)  Pure clean 5x3 gallery of all 15 built-in Home screens
 
 Usage:
     python scripts/build_screenshots.py
@@ -428,60 +429,196 @@ def build_craft_photo(browser: str, almond_theme: dict, lang: str) -> None:
 
 
 # ---------------------------------------------------------------------------
-# 3. CRAFT CASE 2: PET / CHARACTER PHOTO -> CORNER-COMPANION THEME (HOME + CHAT)
+# 3. REAL BEFORE vs AFTER PITFALL COMPARISON: HACHIWARE (hachiware-sky vs hachiware-blue)
 # ---------------------------------------------------------------------------
-def build_craft_pet(browser: str, cat_theme: dict, lang: str) -> None:
-    src_uri = file_uri(CRAFT_SRC / "cc0-cat-2.jpg")
-    home_html = build_home_html(cat_theme, CRAFT_OUT)
-    win_html = build_chat_html(cat_theme, CRAFT_OUT, lang, scenario="pet")
+def build_hachiware_compare(browser: str, lang: str) -> None:
+    plugins_root = Path.home() / ".gemini" / "config" / "plugins"
+    sky_dir = plugins_root / "hachiware-sky"
+    blue_dir = plugins_root / "hachiware-blue"
+    if not (sky_dir.exists() and blue_dir.exists()):
+        print("SKIP hachiware compare (local reference folders not found)")
+        return
+
+    sky_t = json.loads((sky_dir / "themes" / "hachiware-sky.json").read_text(encoding="utf-8"))
+    blue_t = json.loads((blue_dir / "themes" / "hachiware-blue.json").read_text(encoding="utf-8"))
+
+    sky_home = build_home_html(sky_t, sky_dir, frame_idx=0)
+    sky_chat = build_chat_html(sky_t, sky_dir, lang, scenario="pet", frame_idx=0)
+    blue_home = build_home_html(blue_t, blue_dir, frame_idx=16)
+    blue_chat = build_chat_html(blue_t, blue_dir, lang, scenario="pet", frame_idx=16)
 
     if lang == "zh":
-        step1_lbl = "1. 发一张自家宠物或喜欢角色的图"
-        prompt = "“帮我把我家猫做成暖色主题，放角落里陪我写东西，别挡住打字”"
-        step2_lbl = "2. 自动生成的首页预览（配色自动取自猫咪蓝眼睛）"
-        out_name = "demo-craft-pet-zh.png"
+        b_tag = "踩坑原版 · 直接用官方 /theme"
+        b_desc = "没用 Skill 避坑：AI 用代码硬画矢量简笔画，反复改很多轮还是 AI 味很重"
+        a_tag = "最终成品 · 用 Antigravity Theme Craft 避坑流程"
+        a_desc = "真实原画与动态 GIF 自然融合，角落陪伴不挡字，配色柔和、一次成型"
+        home_cap, chat_cap = "首页", "对话页"
+        out_name = "demo-hachiware-compare-zh.png"
     else:
-        step1_lbl = "1. Drop a photo of your pet or favorite character"
-        prompt = "“Turn my cat into a cozy warm theme — tuck it in the corner so typing stays clear”"
-        step2_lbl = "2. Auto-generated Home screen (palette matched to the cat's blue eyes)"
-        out_name = "demo-craft-pet-en.png"
+        b_tag = "Before · Using Official /theme Directly"
+        b_desc = "Without Theme Craft: LLM hand-drawn SVG clip-art looks stiff even after many rounds"
+        a_tag = "After · Crafted with Antigravity Theme Craft"
+        a_desc = "Real artwork & animated GIF blended cleanly into sky-blue, clear reading center"
+        home_cap, chat_cap = "Home", "Chat"
+        out_name = "demo-hachiware-compare-en.png"
 
     doc = f'''<!doctype html><html><head><meta charset="utf-8"><style>{BASE_CSS}
-    .studio {{ padding: 32px 42px; flex-direction: row; gap: 26px; align-items: stretch; }}
-    .left {{ width: 400px; flex-shrink: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }}
-    .card {{
-      background: #FFFFFF; border: 1px solid rgba(15,23,42,0.08); border-radius: 15px; padding: 15px 16px;
-      box-shadow: 0 10px 26px rgba(15,23,42,0.06); display: flex; flex-direction: column; gap: 10px;
+    .studio {{ padding: 28px 36px; flex-direction: row; gap: 26px; align-items: stretch; }}
+    .col {{
+      flex: 1; min-width: 0; background: #FFFFFF; border: 1px solid rgba(15,23,42,0.08);
+      border-radius: 18px; padding: 18px 20px; box-shadow: 0 12px 30px rgba(15,23,42,0.06);
+      display: flex; flex-direction: column; gap: 14px;
     }}
-    .lbl {{ font-size: 12.5px; font-weight: 700; color: #475569; }}
-    .pet-row {{ display: flex; gap: 12px; align-items: center; }}
-    .pet-img {{ width: 112px; height: 132px; border-radius: 11px; overflow: hidden; flex-shrink: 0; }}
-    .pet-img img {{ width: 100%; height: 100%; object-fit: cover; }}
-    .say {{ background: #F1F5F9; color: #0F172A; font-size: 13.5px; font-weight: 600; padding: 11px 13px; border-radius: 11px; line-height: 1.5; flex: 1; }}
-    .home-slot {{ flex: 1; min-height: 290px; }}
-    .right {{ flex: 1; min-width: 0; }}
-    .right .ag-sb {{ width: 152px; padding: 14px 11px; }}
-    .right .ag-stage {{ bottom: 20px; gap: 11px; }}
+    .col.after {{ border-color: rgba(37, 99, 235, 0.24); box-shadow: 0 14px 36px rgba(37, 99, 235, 0.10); }}
+    .col-hdr {{ display: flex; flex-direction: column; gap: 6px; }}
+    .tag {{
+      align-self: flex-start; font-size: 13px; font-weight: 800; padding: 5px 13px; border-radius: 999px;
+    }}
+    .tag.before {{ background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }}
+    .tag.after {{ background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }}
+    .desc {{ font-size: 14px; color: #475569; font-weight: 500; }}
+    .slot-wrap {{ position: relative; }}
+    .slot-home {{ height: 320px; }}
+    .slot-home .ag-wp {{ object-position: center top; }}
+    .slot-home .home-inner {{ justify-content: flex-start; padding-top: 162px; gap: 9px; }}
+    .slot-chat {{ height: 380px; }}
+    .slot-cap {{
+      position: absolute; top: 10px; right: 12px; z-index: 8;
+      background: rgba(15,23,42,0.68); color: #FFF; font-size: 11px; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px;
+    }}
+    .slot-chat .ag-sb {{ width: 110px; padding: 10px 8px; gap: 6px; }}
+    .slot-chat .ag-new {{ font-size: 9.5px; padding: 5px 6px; }}
+    .slot-chat .ag-it {{ font-size: 9.5px; padding: 4.5px 6px; }}
+    .slot-chat .ag-stage {{ left: 21%; width: 45%; bottom: 16px; gap: 7px; }}
+    .slot-chat .u-bubble {{ font-size: 10px; padding: 6px 9px; max-width: 92%; }}
+    .slot-chat .ai-txt {{ font-size: 10.5px; line-height: 1.45; }}
+    .slot-chat .tbl {{ font-size: 9.5px; }}
+    .slot-chat .tbl th, .slot-chat .tbl td {{ padding: 4px 6px; }}
+    .slot-chat .composer {{ margin: 2px 0 0; padding: 7px 9px; gap: 7px; }}
+    .slot-chat .comp-ph {{ font-size: 9.5px; }}
+    .slot-chat .comp-foot {{ font-size: 9.5px; }}
+    .slot-chat .send {{ width: 19px; height: 19px; font-size: 10.5px; }}
     </style></head><body>
-    <div class="studio" style="width:1600px; height:690px;">
-      <div class="left">
-        <div class="card">
-          <div class="lbl">{html.escape(step1_lbl)}</div>
-          <div class="pet-row">
-            <div class="pet-img"><img src="{src_uri}" /></div>
-            <div class="say">{html.escape(prompt)}</div>
-          </div>
+    <div class="studio" style="width:1600px; height:860px;">
+      <section class="col before">
+        <div class="col-hdr">
+          <span class="tag before">{html.escape(b_tag)}</span>
+          <div class="desc">{html.escape(b_desc)}</div>
         </div>
-        <div class="card" style="flex:1;">
-          <div class="lbl">{html.escape(step2_lbl)}</div>
-          <div class="home-slot">{home_html}</div>
+        <div class="slot-wrap slot-home">{sky_home}<span class="slot-cap">{home_cap}</span></div>
+        <div class="slot-wrap slot-chat">{sky_chat}<span class="slot-cap">{chat_cap}</span></div>
+      </section>
+      <section class="col after">
+        <div class="col-hdr">
+          <span class="tag after">{html.escape(a_tag)}</span>
+          <div class="desc">{html.escape(a_desc)}</div>
         </div>
-      </div>
-      <div class="right">{win_html}</div>
+        <div class="slot-wrap slot-home">{blue_home}<span class="slot-cap">{home_cap}</span></div>
+        <div class="slot-wrap slot-chat">{blue_chat}<span class="slot-cap">{chat_cap}</span></div>
+      </section>
     </div></body></html>'''
 
-    render_html(browser, doc, OUT / out_name, 1600, 690)
+    render_html(browser, doc, OUT / out_name, 1600, 860)
     print(f"OK docs/screenshots/{out_name}")
+
+
+def build_hachiware_live_gif(browser: str) -> None:
+    plugins_root = Path.home() / ".gemini" / "config" / "plugins"
+    blue_dir = plugins_root / "hachiware-blue"
+    if not blue_dir.exists():
+        return
+    t = json.loads((blue_dir / "themes" / "hachiware-blue.json").read_text(encoding="utf-8"))
+    s = t["seeds"]
+    syn = t["syntax"]
+    W, H, SB_W = 920, 480, 144
+    PANE_W = W - SB_W
+    border = s.get("cardBorder", "rgba(128,128,128,0.28)")
+    sb_border = s.get("border", "rgba(128,128,128,0.20)")
+
+    overlay_html = f'''<!doctype html><html><head><meta charset="utf-8"><style>
+    * {{ box-sizing:border-box; margin:0; padding:0; font-family:"Segoe UI","PingFang SC","Microsoft YaHei UI",system-ui,sans-serif; }}
+    html, body {{ width:{W}px; height:{H}px; background:transparent; overflow:hidden; }}
+    .shell {{ display:flex; width:{W}px; height:{H}px; }}
+    .sb {{ width:{SB_W}px; height:{H}px; background:{s['sidebar']}; border-right:1px solid {sb_border}; padding:15px 12px; display:flex; flex-direction:column; gap:8px; color:{s['foreground']}; }}
+    .dots {{ display:flex; gap:6px; margin-bottom:5px; }}
+    .dots span {{ width:9px; height:9px; border-radius:50%; }}
+    .sb-new {{ background:{s['card']}; border:1px solid {border}; padding:7px 10px; border-radius:8px; font-size:11.5px; font-weight:600; text-align:center; }}
+    .sb-grp {{ font-size:9.5px; font-weight:700; letter-spacing:0.08em; color:{syn['comment']}; margin-top:6px; }}
+    .sb-it {{ font-size:11px; padding:6px 8px; border-radius:7px; color:{syn['comment']}; }}
+    .sb-it.on {{ background:{s['card']}; color:{s['foreground']}; font-weight:600; }}
+    .pane {{ position:relative; width:{PANE_W}px; height:{H}px; background:transparent; }}
+    .cap {{
+      position:absolute; top:14px; left:16px; padding:6px 14px; border-radius:999px;
+      background:rgba(255,255,255,0.88); color:#152E4D; border:1px solid {border};
+      font-size:12px; font-weight:700; box-shadow:0 4px 14px rgba(15,23,42,0.12);
+    }}
+    .stage {{ position:absolute; left:21%; width:43%; bottom:18px; display:flex; flex-direction:column; gap:9px; color:{s['foreground']}; }}
+    .umsg {{ align-self:flex-end; background:{s['card']}; border:1px solid {border}; padding:7px 11px; border-radius:11px; font-size:11.5px; line-height:1.45; }}
+    .prose {{ font-size:12px; line-height:1.5; }}
+    table {{ width:100%; border-collapse:collapse; font-size:10.5px; background:rgba(255,255,255,0.45); border:1px solid {border}; border-radius:9px; overflow:hidden; }}
+    th, td {{ padding:5.5px 8px; text-align:left; border-bottom:1px solid rgba(50,114,191,0.18); }}
+    .comp {{ margin:2px 0 0; background:{s['card']}; border:1px solid {border}; border-radius:12px; padding:9px 12px; display:flex; flex-direction:column; gap:9px; }}
+    .cfoot {{ display:flex; justify-content:space-between; align-items:center; font-size:11px; }}
+    .send {{ width:23px; height:23px; border-radius:50%; background:{s['primary']}; color:{s['primaryForeground']}; display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:12px; }}
+    </style></head><body>
+    <div class="shell">
+      <div class="sb">
+        <div class="dots"><span style="background:#FF5F56;"></span><span style="background:#FFBD2E;"></span><span style="background:#27C93F;"></span></div>
+        <div class="sb-new">+ New Chat</div>
+        <div class="sb-grp">RECENT</div>
+        <div class="sb-it on">Hachiware Blue</div>
+        <div class="sb-it">Weekly Plan</div>
+        <div class="sb-it">Design Notes</div>
+      </div>
+      <div class="pane">
+        <div class="cap">Real Craft Case · Hachiware Blue (Animated GIF)</div>
+        <div class="stage">
+          <div class="umsg">把这张小八动图做成浅蓝色主题，留白多一点别挡字。</div>
+          <div class="prose">已生成并装好，角落里弹吉他、飘落叶，中间打字和看表完全不受干扰：</div>
+          <table>
+            <thead><tr><th>区域</th><th>效果</th><th>状态</th></tr></thead>
+            <tbody>
+              <tr><td>左下角</td><td>动态小八弹吉他</td><td style="color:{s['success']}; font-weight:600;">流畅循环</td></tr>
+              <tr><td>右下角</td><td>大头探头陪伴</td><td style="color:{s['link']}; font-weight:600;">不挡正文</td></tr>
+            </tbody>
+          </table>
+          <div class="comp">
+            <div style="color:{syn['comment']}; font-size:11.5px;">发一张图或动图，做一套属于你的主题...</div>
+            <div class="cfoot"><span style="color:{s['link']}; font-weight:600;">Antigravity</span><span class="send">↑</span></div>
+          </div>
+        </div>
+      </div>
+    </div></body></html>'''
+
+    frames = []
+    with tempfile.TemporaryDirectory(prefix="hachi_gif_") as td:
+        ov_p = Path(td) / "ov.png"
+        render_html(browser, overlay_html, ov_p, W, H, transparent=True)
+        overlay = Image.open(ov_p).convert("RGBA")
+        with Image.open(blue_dir / "assets" / "chat.webp") as im:
+            nf = getattr(im, "n_frames", 1)
+            step = max(1, nf // 32)
+            pal = None
+            for i in range(0, nf, step):
+                im.seek(i)
+                wp = im.convert("RGB")
+                sw, sh = wp.size
+                scale = max(PANE_W / float(sw), H / float(sh))
+                rw, rh = int(round(sw * scale)), int(round(sh * scale))
+                res = wp.resize((rw, rh), Image.Resampling.LANCZOS)
+                crop = res.crop(((rw - PANE_W) // 2, (rh - H) // 2, (rw - PANE_W) // 2 + PANE_W, (rh - H) // 2 + H))
+                canvas = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+                canvas.paste(crop, (SB_W, 0))
+                canvas.alpha_composite(overlay)
+                rgb = canvas.convert("RGB")
+                if pal is None:
+                    pal = rgb.quantize(colors=192, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+                frames.append(rgb.quantize(palette=pal, dither=Image.Dither.NONE))
+
+    dest = OUT / "demo-hachiware-live.gif"
+    frames[0].save(dest, format="GIF", save_all=True, append_images=frames[1:], duration=90, loop=0, optimize=True)
+    print(f"OK docs/screenshots/demo-hachiware-live.gif ({dest.stat().st_size / (1024*1024):.2f} MiB, {len(frames)} frames)")
 
 
 # ---------------------------------------------------------------------------
@@ -646,14 +783,14 @@ def main() -> None:
     browser = find_browser()
     themes = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(THEMES_DIR.glob("*.json"))}
     almond = json.loads((CRAFT_OUT / "themes" / "craft-almond-blossom-static.json").read_text(encoding="utf-8"))
-    cat = json.loads((CRAFT_OUT / "themes" / "craft-my-cat.json").read_text(encoding="utf-8"))
 
     build_hero(browser, almond, "zh")
     build_hero(browser, almond, "en")
     build_craft_photo(browser, almond, "zh")
     build_craft_photo(browser, almond, "en")
-    build_craft_pet(browser, cat, "zh")
-    build_craft_pet(browser, cat, "en")
+    build_hachiware_compare(browser, "zh")
+    build_hachiware_compare(browser, "en")
+    build_hachiware_live_gif(browser)
     build_all_15_gallery(browser, themes)
 
     build_preset_gif(

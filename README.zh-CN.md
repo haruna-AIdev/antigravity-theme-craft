@@ -2,66 +2,74 @@
 
 # Antigravity Theme Craft
 
-**Google Antigravity 主题与动态壁纸插件：自带 15 套开箱即用的动态主题，更支持在聊天框里直接发一张图或说句话，自动为你生成并装好一套专属新主题。**
+**Google Antigravity 主题与动态壁纸插件：自带 15 套现成动态主题一键切换，更能在聊天框里直接发图或说话，避开手画简笔画和挡字的坑，自动为你生成并装好一套专属新主题。**
 
-15 套现成动态主题（7 浅 + 8 深） | 发图或说话直接生成新主题 | 官方原生主题，升级不失效 | 支持 Windows / macOS / Linux
+15 套现成动态主题 | 发图或说话直接做新主题 | 纯官方原生，软件升级不失效 | 支持 Windows / macOS / Linux
 
 [English](./README.md) | **简体中文**
 
-[看现成主题效果](#1-开箱即用15-套现成动态主题) | [发图做专属主题](#2-核心玩法发一张图或说句话直接做一套新主题) | [30 秒安装](#一键安装) | [和其他方案比](#和其他主题项目桌面客户端有什么区别) | [开发者技术细节](#开发者技术细节)
+[为什么需要它](#为什么需要它先看一组真实避坑对比) | [现成主题演示](#1-自带-15-套现成动态主题装完直接用) | [发图做新主题](#2-核心玩法发一张图或说句话做一套自己的新主题) | [30 秒安装](#一键安装) | [为什么选官方原生](#为什么强调纯走官方原生机制和其他项目怎么选)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-2563EB.svg)](./LICENSE)
 [![Platform: Win / macOS / Linux](https://img.shields.io/badge/Platform-Win%20%7C%20macOS%20%7C%20Linux-0F172A.svg)](#一键安装)
 [![一键安装](https://img.shields.io/badge/安装方式-一行命令搞定-16A34A.svg)](#一键安装)
-[![Google Antigravity 主题插件](https://img.shields.io/badge/Google%20Antigravity-自定义主题-4F46E5.svg)](#一键安装)
+[![Google Antigravity 原生主题](https://img.shields.io/badge/Google%20Antigravity-官方原生主题-4F46E5.svg)](#为什么强调纯走官方原生机制和其他项目怎么选)
 
 <p align="center">
-  <img src="./docs/screenshots/hero-zh.png" alt="Antigravity Theme Craft 效果演示：在对话框发一张图或说句话，自动生成并安装新的 Google Antigravity 主题" width="100%" />
+  <img src="./docs/screenshots/hero-zh.png" alt="Antigravity Theme Craft：在对话框里发一张图或说句话，自动为 Google Antigravity 生成并安装专属主题" width="100%" />
   <br />
-  <sub>在任意 Antigravity 对话框里发一张喜欢的图、随口说一句要求，自动帮你配好颜色和背景、装进插件，点一下就能换上。</sub>
+  <sub>不用记命令，也不用懂代码：发一张喜欢的图或动图、说一句想要的感觉，自动帮你配好颜色和背景并装进 Antigravity。</sub>
 </p>
 
 </div>
 
 ---
 
-## 这是什么？能帮你解决什么问题？
+## 为什么需要它？先看一组真实避坑对比
 
-如果你在找好看的 **Google Antigravity 主题**，或者想知道 **Antigravity 怎么换动态壁纸、怎么自己做一套 Antigravity 主题**，平时很容易踩两个坑：自己找图放进去要么把文字和表格挡得看不清，让 AI 直接用代码画壁纸又常常画得像粗糙简笔画。
+Google Antigravity 已经原生支持 `/theme` 换主题，但如果直接用官方 `/theme` 自己做动态壁纸，很快就会遇到两个头疼的问题：
 
-**Antigravity Theme Craft** 把两件事合在同一个插件里解决：
+1. **自己折腾或者直接用 `/theme` 让 AI 从零画，AI 味极重**：大模型习惯用代码硬画矢量简笔画，反复改十几轮还是像生硬的塑料模板。
+2. **好不容易放进自己的图，一聊天就挡字花眼**：正文和表格底下没留白、配色不协调，看着好看却没法日常干活。
 
-1. **自带 15 套现成动态主题，装完直接用**：涵盖 7 套浅色和 8 套深色（雨夜像素、复古公路、雪夜壁炉、顺滑丝绸、冰岛极光、名画与星空等），点一下就能切。
-2. **更核心的能力：发图或说话，直接帮你做出一套新主题并装好**：不用记命令，也不用提插件名字。在聊天框里直接发一张你喜欢的照片、插画、自家宠物图或动图 GIF，打字或语音说一句“帮我做成浅色主题，别挡字”，它就会自动吸出和谐的按钮和文字配色、自动把阅读区柔化留白，还能同时出**微动效版**和**静态版**让你挑一版，选好自动安装生效。
+下面是我自己做「小八」主题时的真实前后对比。左边是没用 Skill、直接用官方 `/theme` 磨出来的第一版，右边是用 **Antigravity Theme Craft** 沉淀下来的避坑流程做出来的最终版：
 
-全程使用 Google Antigravity 官方原生的主题能力，不修改软件本体，Antigravity 自动升级也不会失效，平时聊天几乎不额外占上下文。
+<p align="center">
+  <img src="./docs/screenshots/demo-hachiware-compare-zh.png" alt="真实避坑对比：直接用官方 /theme 做的第一版小八 vs 使用 Antigravity Theme Craft 避坑流程做的最终版小八" width="100%" />
+  <br />
+  <sub><b>作者本机真实迭代对比</b>：左图直接用 <code>/theme</code> 让 AI 手画出来很僵硬；右图用本插件避坑方法，真原画与动图自然融合，留白清晰不挡字。（注：小八为个人本地演示案例，未打包进公开主题包。）</sub>
+</p>
+
+**Antigravity Theme Craft** 就是把这套踩坑总结做成了开箱即用的插件：
+- **既给你 15 套已经调好的现成动态主题**，深色浅色都有，装完直接一键切换；
+- **更核心的是内置了避坑流程与合成技能**，你发自己的图、动图或直接说话，它就能自动帮你生成并装好一套不土气、不挡字的新主题，省去反复返工的十几轮折腾。
 
 ---
 
-## 1. 开箱即用：15 套现成动态主题
+## 1. 自带 15 套现成动态主题，装完直接用
 
-装好插件后，全部 15 套主题会自动出现在 Antigravity 的主题列表里，点 **Apply** 就能立刻切换。
+装完插件后，15 套不同风格的动态主题会自动出现在 Antigravity 的主题列表里，点 **Apply** 就能立刻换上。
 
-### 深色动态主题实机演示
+### 深色动态主题演示
 
 <p align="center">
-  <img src="./docs/screenshots/demo-presets-dark.gif" alt="Google Antigravity 深色动态主题实机演示：京都像素雨夜、复古公路、北欧雪夜壁炉、韦伯深空星云" width="96%" />
+  <img src="./docs/screenshots/demo-presets-dark.gif" alt="Google Antigravity 深色动态主题实机演示：京都像素雨夜、复古公路、北欧壁炉、韦伯深空星云" width="96%" />
   <br />
   <sub>依次演示：<b>01 京都像素雨夜</b>、<b>02 复古海滨公路</b>、<b>03 北欧雪夜壁炉</b>、<b>15 韦伯深空星云</b>。</sub>
 </p>
 
-### 浅色动态主题实机演示
+### 浅色动态主题演示
 
 <p align="center">
-  <img src="./docs/screenshots/demo-presets-light.gif" alt="Google Antigravity 浅色动态主题实机演示：博朗银灰硬件、液态丝绸、北斋神奈川冲浪里、莫奈睡莲" width="96%" />
+  <img src="./docs/screenshots/demo-presets-light.gif" alt="Google Antigravity 浅色动态主题实机演示：博朗银灰硬件、液态丝绸、北斋冲浪里、莫奈睡莲" width="96%" />
   <br />
   <sub>依次演示：<b>05 博朗/TE 银灰面板</b>、<b>06 液态丝绸</b>、<b>12 北斋冲浪里</b>、<b>13 莫奈睡莲</b>。</sub>
 </p>
 
-### 全部 15 套内置主题一览
+### 15 套内置主题一览
 
 <p align="center">
-  <img src="./docs/screenshots/demo-all-15.png" alt="Antigravity Theme Craft 全部 15 套内置主题总览（7 浅色 + 8 深色）" width="100%" />
+  <img src="./docs/screenshots/demo-all-15.png" alt="Antigravity Theme Craft 全部 15 套现成主题预览" width="100%" />
 </p>
 
 <details>
@@ -89,34 +97,33 @@
 
 ---
 
-## 2. 核心玩法：发一张图或说句话，直接做一套新主题
+## 2. 核心玩法：发一张图或说句话，做一套自己的新主题
 
-这才是 **Antigravity Theme Craft** 最不一样的地方。
+装好之后，在任意 Antigravity 对话框里，**不用提插件名字，也不用输入 `/theme`**。无论是打字还是语音口述，发一张图或动图、说一句想要的效果就行。
 
-装完之后，你**不需要背命令，也不用在聊天里提插件名字**。遇到任何喜欢的图片、画作、宠物照片或者动态 GIF，直接发到 Antigravity 对话框里，像平时聊天一样说一句想要的感觉，它就会自动帮你做好并装上。
+### 真实案例 1 · 用自己喜欢的角色动图做一套角落陪伴主题（小八真实动态效果）
 
-### 真实案例 1 · 发一张喜欢的画或风景照（自动做成全屏主题，还给动静两版让你挑）
-
-比如随手发一张梵高的《盛开的杏花》（这张并不在内置 15 套里），说一句“把这张杏花做成浅色主题，加一点点花瓣飘动，字要看得清楚”。插件会自动配好和谐的天青色按钮和文字颜色、柔和淡化中间阅读区，让你不管是看长文、看代码还是看表格都很清楚，同时给出**微动效版**和**静态版**让你点一下对比挑选：
+发一张喜欢的二次元角色图或动图 GIF，说一句“做成浅蓝色主题，放角落里陪我，中间留白别挡字”。插件会自动配好柔和的同色系界面，动态角色呆在角落陪伴，打字和看表干干净净：
 
 <p align="center">
-  <img src="./docs/screenshots/demo-craft-photo-zh.png" alt="真实自制主题演示：发一张梵高杏花图，自动生成全屏浅色 Antigravity 主题并提供微动效与静态双版" width="100%" />
+  <img src="./docs/screenshots/demo-hachiware-live.gif" alt="真实自制主题动态演示：小八浅蓝动态主题在 Antigravity 对话框中的实际运行效果" width="96%" />
+  <br />
+  <sub>作者本地用原画与动图合成的 <b>Hachiware Blue</b> 实机动态效果（个人收藏素材仅作玩法演示，不随公开仓库分发）。</sub>
 </p>
 
-### 真实案例 2 · 发一张自家宠物或喜欢角色的图（自动放进角落陪伴，不挡打字）
+### 真实案例 2 · 随手发一张画作或风景照（全屏柔和留白，还给动静两版让你挑）
 
-很多人想把自家猫狗或者喜欢的动漫角色放进 Antigravity，但直接铺满屏幕会很花。直接发图说一句“帮我把我家猫做成暖色主题，放角落里陪我写东西，别挡住打字”，它会自动把猫咪温柔放在首页上方和对话页左下角，并顺手吸出猫咪眼睛的蓝色作为点缀色：
+比如发一张梵高的《盛开的杏花》（不在内置 15 套里），说一句“把这张杏花做成浅色主题，加一点点花瓣飘动，字要看得清楚”。插件会自动提取和谐配色、淡化中间阅读区，并**同时做好「微动效版」和「静态高清版」两套让你点一下对比**，选定一版后自动清理另一版：
 
 <p align="center">
-  <img src="./docs/screenshots/demo-craft-pet-zh.png" alt="真实自制主题演示：发一张蓝眼睛猫咪照片，自动生成首页与对话页角落陪伴主题" width="100%" />
+  <img src="./docs/screenshots/demo-craft-photo-zh.png" alt="真实自制主题演示：发一张梵高杏花图，自动生成全屏浅色主题并提供微动效与静态两版挑选" width="100%" />
 </p>
 
-### 平时在对话框里，随便这样说就行
+### 平时直接这样说就能做新主题或微调
 
-- “帮我用这张图换个背景，稍微淡一点别影响看字。”
-- “把这个动图做成聊天框左下角的小壁纸。”
-- “把刚才那套主题的主色换成暖橙色。”
-- “我想换一套护眼的浅色主题，推荐几个。”
+- **传图做主题**：“帮我把这张图做成浅色主题，别挡字。” / “把这个 GIF 做成聊天角落的小动图。”
+- **不传图也能按喜好现做**：“帮我做一个暗绿色极简光晕主题，带一点点呼吸动效。” / “做一个偏暖粉色的浅色丝绸主题，不要动效。”
+- **原地微调**：“把刚才那套背景再调淡一点。” / “按钮颜色换成暖橙色。”
 
 ---
 
@@ -124,7 +131,7 @@
 
 ## 一键安装（30 秒搞定）
 
-**前置要求**：已安装 Google Antigravity 桌面端（`v2.43.0+`）和 **Node.js 18+**。*（如果后续要用自己的本地图片/GIF 生成新主题，电脑上需要 Python 3 和 Pillow：`pip install pillow`。）*
+**前置要求**：已安装 Google Antigravity 桌面端（`v2.43.0+`）和 **Node.js 18+**。*（如果后续要用自己的本地图片/GIF 生成新主题，电脑上需要 Python 3 和 `pip install pillow`。）*
 
 ### 方法一：直接让 AI 帮你装（最省事）
 
@@ -148,62 +155,56 @@ curl -fsSL https://raw.githubusercontent.com/haruna-AIdev/antigravity-theme-craf
 
 ### 装完怎么切换主题？
 
-1. 在 Antigravity 里打开 **Customizations / Plugins → Antigravity Theme Craft**（或者直接点 AI 回复你的插件链接）。
-2. 在 **Themes** 列表里，看到喜欢的点 **Apply** 就能立刻换上（点 **New chat** 可看首页动态背景）。
+1. 在 Antigravity 打开 **Customizations / Plugins → Antigravity Theme Craft**（或直接点击 AI 回复的插件链接）。
+2. 在 **Themes** 列表里对任意主题点击 **Apply** 即可切换（点 **New chat** 可看首页动态背景）。
 3. 随时想恢复默认外观：打开 **Settings → Appearance → Preset** 选回 `Default` 即可。
 
 ---
 
-## 和其他主题项目、桌面客户端有什么区别？
+## 为什么强调「纯走官方原生机制」？和其他项目怎么选？
 
-### 和 GitHub 上其他 Antigravity 美化项目怎么选？
+很多普通用户看到“官方原生”会疑惑：这跟我有什么关系？区别其实特别实在：
 
-社区里已经有几个不错的工具，各有侧重，按你的需求选就行：
+- **非原生（改客户端文件 / 挂调试端口注入）的问题**：GitHub 上不少早期热门美化工具，是通过修改软件安装文件或者开调试端口往界面里强行插代码实现的。缺点很直接：**Antigravity 每次自动更新后，补丁都可能突然失效、白屏或要重新打一遍**，有的还得一直挂后台脚本，甚至踩在软件服务条款的灰区里。
+- **纯走官方原生插件接口的好处**：只用 Google 官方正规开放的主题格式，**不改软件任何文件、不开调试端口、不挂后台进程、以后软件怎么自动更新都不会失效**，随时能在官方设置里一键切回默认。
 
-| 项目 | 主要干什么 | 最适合谁 |
-| :--- | :--- | :--- |
-| [`Anarcadia/chuanban-antigravity-theme-patch`](https://github.com/Anarcadia/chuanban-antigravity-theme-patch) | 给界面做全面中文汉化、换自定义字体、换简洁纯色皮肤 | 最想把软件界面汉化、或者换自己喜欢字体的用户 |
-| [`erlttt0/antigravity-ascii-wallpapers`](https://github.com/erlttt0/antigravity-ascii-wallpapers) | 提供上百套会动的字符画背景 | 喜欢复古命令行、黑客字符画视觉风格的用户 |
-| [`liutianba-X/antigravity-wallpaper`](https://github.com/liutianba-X/antigravity-wallpaper) / [`nimosocute/antigravity-wallpaper-engine-theme`](https://github.com/nimosocute/antigravity-wallpaper-engine-theme) | 把 Wallpaper Engine 里的视频和 3D 壁纸放到软件后面 | 电脑上本来就买了 Wallpaper Engine、想放视频壁纸的 Windows 用户 |
-| [`yuzhiqiang1993/antigravity-themes`](https://github.com/yuzhiqiang1993/antigravity-themes) | 内置多套原生主题，并在输入框旁边加了会动的小宠物 | 想要输入框小桌宠陪伴的用户 |
-| **Antigravity Theme Craft（本项目）** | **自带 15 套高审美动态主题，且支持在聊天框直接发图或说话现做新主题并自动装好**，纯走官方原生机制 | 既想开箱直接换好看的主题、又想随时拿自己的照片/宠物/GIF 一句话做出不挡字的新主题，且希望软件升级不失效的人 |
+### GitHub 上同类 Antigravity 美化项目对比
+
+| 项目 | 技术路线与更新稳定性 | 主要特点 | 最适合谁 |
+| :--- | :--- | :--- | :--- |
+| **Antigravity Theme Craft（本项目）** | **100% 官方原生插件，软件更新永不失效，无封号灰区风险** | **自带 15 套现成动态主题 + 对话框发图或说话自动避坑生成新主题** | 既想开箱直接换好看的主题，又想拿自己照片/角色/GIF 轻松做新主题，且不想每次更新折腾重装的人 |
+| [`Anarcadia/chuanban-antigravity-theme-patch`](https://github.com/Anarcadia/chuanban-antigravity-theme-patch) | 调试端口注入补丁（更新后需随版本维护，项目说明亦提示属条款灰区） | 界面全面中文汉化、换自定义字体、简洁纯色皮肤 | 最看重软件全面汉化和换自定义字体的用户 |
+| [`erlttt0/antigravity-ascii-wallpapers`](https://github.com/erlttt0/antigravity-ascii-wallpapers) | 修改本地客户端文件（客户端自动更新会覆盖补丁，需重新打补丁） | 110 套会动的字符画背景 | 偏爱复古命令行、字符画视觉风格的用户 |
+| [`liutianba-X/antigravity-wallpaper`](https://github.com/liutianba-X/antigravity-wallpaper) / [`nimosocute/antigravity-wallpaper-engine-theme`](https://github.com/nimosocute/antigravity-wallpaper-engine-theme) | 调试端口注入 / 后台常驻引擎 | 把 Wallpaper Engine 的视频和 3D 壁纸放到软件后面 | 电脑上已买 Wallpaper Engine、想放视频壁纸的 Windows 用户 |
+| [`yuzhiqiang1993/antigravity-themes`](https://github.com/yuzhiqiang1993/antigravity-themes) / [`neiljrld/agy-voxel-biomes`](https://github.com/neiljrld/agy-voxel-biomes) | 官方原生插件（更新不失效） | 固定的几套原生主题包（含输入框小宠物或方块风） | 只需要固定现成预设、不需要发图自制主题的用户 |
 
 ### 和 Claude 桌面端、ChatGPT / Codex 桌面端比
 
-- **ChatGPT / Codex 桌面端**：原生支持换字体，还能在屏幕上养一只随思考状态互动的桌面小宠物，不过聊天窗口本身不支持原生动态壁纸。
-- **Claude 桌面端**：本地 Code 标签页支持官方动态背景，但普通云端聊天页面和 Code 页面目前是分开的。
-- **Google Antigravity + 本项目**：整个客户端（首页和聊天页）原生支持动态壁纸，还能把“现成主题包”和“对话做新主题的能力”装在同一个官方插件里。*（诚实说明：Antigravity 官方主题目前还不支持改软件字体，也没有状态联动桌宠接口。）*
+- **ChatGPT / Codex 桌面端**：原生支持换字体，还能在屏幕上养随思考状态互动的桌面小宠物，但聊天窗口本身没有原生动态壁纸。
+- **Claude 桌面端**：本地 Code 标签页有官方动态背景，不过和普通云端聊天页面目前是分开的。
+- **Google Antigravity + 本项目**：整个客户端（首页和聊天页）原生支持动态壁纸，而且能把“现成主题包”和“对话避坑做新主题的能力”装进同一个官方插件里。*（诚实说明：Antigravity 官方主题目前还不支持改软件字体，也没有状态联动桌宠接口。）*
 
 ---
 
 ## 开发者技术细节
 
 <details>
-<summary>展开查看：上下文开销、可读性处理、无 AI 命令行用法与源码说明</summary>
+<summary>展开查看：上下文开销、两套本地生成脚本、原生边界与源码复现</summary>
 
-- **开着插件几乎不占平时聊天的上下文**：15 套主题的配置文件和壁纸由客户端界面直接加载，不进入模型上下文；插件没有常驻规则文件，内置技能仅在目录里占一行极短描述，只有当你聊到换主题或发图做壁纸时才会被读取。
-- **零侵入、跨平台**：严格遵守 Antigravity `~/.gemini/config/plugins/` 原生规范（JSON + WebP + 带 `prefers-reduced-motion` 的纯光学 SVG），不改 `app.asar`，不写开机自启，安装后零联网。
-- **为什么不会挡字或发虚**：
-  - 全部 15 套预设和本地合成脚本都做了文字/按钮对比度校验（WCAG AA/AAA），并针对桌面宽窗下的长表格做了分区避让（风景/名画全屏柔和留白，像素/宠物自动收在两侧安全外缘）。
-  - 流体着色器（液态丝绸、极光）采用 `1280×720` 配合空间抖动和高码率 WebP 编码，避免浅色渐变出现压缩方块。
-- **不用 AI，直接用命令行合成本地图片 / GIF**：
-  ```powershell
-  pip install pillow
-  python skills/theme-craft/scripts/compose_theme.py `
-    --input path\to\photo.jpg `
-    --id my-theme --label "My Theme" `
-    --mode auto --layout auto --motion auto --both-variants `
-    --target-plugin "$env:USERPROFILE\.gemini\config\plugins\antigravity-theme-craft"
-  ```
-- **只要做主题技能，不要 15 套内置主题**：运行 `node scripts/install.cjs --skill-only`。
-- **公版图源与完整生成脚本**：见 [sources/cc0/ATTRIBUTION.md](./sources/cc0/ATTRIBUTION.md)、[AGENTS.md](./AGENTS.md)、[CHANGELOG.md](./CHANGELOG.md) 以及中英文介绍长文（[中文长文](./docs/launch-article-zh.md) | [English Article](./docs/launch-article-en.md)）。
+- **开着插件几乎不占平时聊天的上下文**：15 套主题的配置文件和壁纸由客户端界面直接加载，完全不进入模型上下文；插件没有常驻规则文件，技能平时仅在目录里占一行极短描述，触发主题或壁纸需求时才按需加载。
+- **两套内置本地脚本（无需手动写样板）**：
+  - `skills/theme-craft/scripts/compose_theme.py`：面向任意本地图片/GIF，支持全屏留白柔化（`--layout full-bleed-veil`）、角落陪伴（`--layout edge-diorama`，支持可选右下探头图 `--peek`）、动静双版对比（`--both-variants`）及 WCAG 文字对比度自动校验。
+  - `skills/theme-craft/scripts/generate_procedural.py`：面向无图纯文字需求，支持任意深/浅配色、动/静切换生成纯光学光晕 SVG（`--style optical`）或平滑液态丝绸 WebP（`--style silk`）。
+- **官方原生边界说明**：Antigravity 原生 `/theme` 协议仅支持 `.json` + `.webp`/`.png`/`.jpg`/`.svg`，不直接运行实时 HTML/JS 壁纸（但可离线用浏览器/脚本把 HTML/Shader 渲染成动态 `.webp` 后挂载）。
+- **仅安装做主题技能（不要 15 套内置主题）**：`node scripts/install.cjs --skill-only`。
+- **公版图源、完整生成脚本与发布长文**：见 [sources/cc0/ATTRIBUTION.md](./sources/cc0/ATTRIBUTION.md)、[AGENTS.md](./AGENTS.md)、[CHANGELOG.md](./CHANGELOG.md) 以及 [中文发布长文](./docs/launch-article-zh.md) / [English Article](./docs/launch-article-en.md)。
 
 </details>
 
 ## 同作者其他开源项目
 
-- [`antigravity-token-monitor`](https://github.com/haruna-AIdev/antigravity-token-monitor) — Google Antigravity 纯本地 Token 监控侧边栏（看上下文占用、每轮消耗、`/compact` 省量与思考过程）。
-- [`lark-desk-calendar`](https://github.com/haruna-AIdev/lark-desk-calendar) — 直接贴在 Windows 壁纸上的飞书/Lark 轻量桌面日历。
+- [`antigravity-token-monitor`](https://github.com/haruna-AIdev/antigravity-token-monitor)：Google Antigravity 纯本地 Token 监控侧边栏（看上下文占用、每轮消耗、`/compact` 省量与思考过程）。
+- [`lark-desk-calendar`](https://github.com/haruna-AIdev/lark-desk-calendar)：直接贴在 Windows 壁纸上的飞书/Lark 轻量桌面日历。
 
 ## 免责声明
 

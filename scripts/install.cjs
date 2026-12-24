@@ -35,6 +35,7 @@ const CORE_FILES = [
   'assets/logo.svg',
   'skills/theme-craft/SKILL.md',
   'skills/theme-craft/scripts/compose_theme.py',
+  'skills/theme-craft/scripts/generate_procedural.py',
 ];
 
 function printUsage() {
@@ -248,6 +249,10 @@ function deploySkillOnly(srcRoot, targetRoot) {
   totalBytes += copyFile(
     path.join(srcRoot, 'skills', 'theme-craft', 'scripts', 'compose_theme.py'),
     path.join(targetRoot, 'scripts', 'compose_theme.py'),
+  );
+  totalBytes += copyFile(
+    path.join(srcRoot, 'skills', 'theme-craft', 'scripts', 'generate_procedural.py'),
+    path.join(targetRoot, 'scripts', 'generate_procedural.py'),
   );
   return totalBytes;
 }

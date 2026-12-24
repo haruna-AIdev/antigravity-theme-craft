@@ -378,7 +378,13 @@ def compose_chat_full_bleed_veil(
 
 
 def compose_chat_edge_diorama(
-    src: Image.Image, out_w: int, out_h: int, bg: tuple[int, int, int], is_dark: bool, resample,
+    src: Image.Image,
+    out_w: int,
+    out_h: int,
+    bg: tuple[int, int, int],
+    is_dark: bool,
+    resample,
+    peek_src: Image.Image | None = None,
 ) -> Image.Image:
     canvas = Image.new("RGB", (out_w, out_h), bg)
     pocket_x = int(round(out_w * 0.098))
@@ -394,7 +400,7 @@ def compose_chat_edge_diorama(
     art_rgb = Image.new("RGB", (tw, th), bg)
     art_rgb.paste(resized, (0, 0), resized.split()[-1])
     if not is_dark:
-        art_rgb = Image.blend(art_rgb, Image.new("RGB", (tw, th), bg), 0.16)
+        art_rgb = Image.blend(art_rgb, Image.new("RGB", (tw, th), bg), 0.10)
     else:
         art_rgb = ImageEnhance.Brightness(art_rgb).enhance(0.92)
 
@@ -402,6 +408,20 @@ def compose_chat_edge_diorama(
     py = out_h - th - int(round(out_h * 0.04))
     px = pocket_x + (pocket_w - tw) // 2
     canvas.paste(art_rgb, (px, py), mask)
+
+    # Optional bottom-right peeking character / motif tucked safely at x=79.5%..99%, y=54%..100%
+    if peek_src is not None:
+        pw_max = int(round(out_w * 0.20))
+        ph_max = int(round(out_h * 0.44))
+        psw, psh = peek_src.size
+        pscale = min(pw_max / float(psw), ph_max / float(psh))
+        ptw, pth = max(12, int(round(psw * pscale))), max(12, int(round(psh * pscale)))
+        p_res = peek_src.resize((ptw, pth), resample)
+        p_rgb = Image.new("RGB", (ptw, pth), bg)
+        p_rgb.paste(p_res, (0, 0), p_res.split()[-1])
+        p_mask = make_feather_mask(ptw, pth, left=max(8, int(ptw * 0.20)), top=max(8, int(pth * 0.20)))
+        canvas.paste(p_rgb, (out_w - ptw, out_h - pth), p_mask)
+
     return canvas
 
 
@@ -772,6 +792,7 @@ def synthesize_one(
     seeds: dict, syntax: dict, layout: str, rendering: str,
     veil_center: float, veil_edge: float, home_blend: float,
     motion: str, plugin_dir: Path, new_plugin: bool, plugin_name: str | None,
+    peek_img: Image.Image | None = None,
 ) -> None:
     is_dark = mode == "dark"
     resample = Image.Resampling.NEAREST if rendering == "pixelated" else Image.Resampling.LANCZOS
@@ -788,7 +809,7 @@ def synthesize_one(
         veil_mask = make_reading_well_mask(chat_w, chat_h, veil_center, veil_edge)
         chat_frames = [compose_chat_full_bleed_veil(f, chat_w, chat_h, bg, veil_mask, resample) for f in chat_raw]
     else:
-        chat_frames = [compose_chat_edge_diorama(f, chat_w, chat_h, bg, is_dark, resample) for f in chat_raw]
+        chat_frames = [compose_chat_edge_diorama(f, chat_w, chat_h, bg, is_dark, resample, peek_src=peek_img) for f in chat_raw]
 
     # Apply subtle living micro-motion onto static artwork when requested
     if motion != "none" and len(home_frames) == 1 and layout == "full-bleed-veil":
@@ -845,6 +866,7 @@ def main() -> None:
     p.add_argument("--input", type=Path, help="Single image/GIF used for both Home and Chat")
     p.add_argument("--home", type=Path, help="Optional separate image/GIF for Home")
     p.add_argument("--chat", type=Path, help="Optional separate image/GIF for Chat")
+    p.add_argument("--peek", type=Path, help="Optional second character/motif image peeking from lower-right corner in edge-diorama mode")
     p.add_argument("--id", required=True, help="Theme id (lowercase kebab-case)")
     p.add_argument("--label", required=True, help="Display label shown in Antigravity Settings > Appearance")
     p.add_argument("--mode", choices=("auto", "light", "dark"), default="auto")
@@ -900,12 +922,14 @@ def main() -> None:
         else:
             motion = "mist"
 
+    peek_img = Image.open(args.peek).convert("RGBA") if args.peek else None
+
     if args.both_variants and not is_anim_src and layout == "full-bleed-veil":
         m_live = motion if motion != "none" else ("stardust" if mode == "dark" else "shimmer")
-        synthesize_one(home_raw, chat_raw, home_dur, chat_dur, args.id, f"{args.label} (Motion)", mode, bg, seeds, syntax, layout, rendering, args.veil_center, args.veil_edge, args.home_blend, m_live, args.target_plugin, args.new_plugin, args.plugin_name)
-        synthesize_one(home_raw, chat_raw, home_dur, chat_dur, f"{args.id}-static", f"{args.label} (Static)", mode, bg, seeds, syntax, layout, rendering, args.veil_center, args.veil_edge, args.home_blend, "none", args.target_plugin, False, args.plugin_name)
+        synthesize_one(home_raw, chat_raw, home_dur, chat_dur, args.id, f"{args.label} (Motion)", mode, bg, seeds, syntax, layout, rendering, args.veil_center, args.veil_edge, args.home_blend, m_live, args.target_plugin, args.new_plugin, args.plugin_name, peek_img=peek_img)
+        synthesize_one(home_raw, chat_raw, home_dur, chat_dur, f"{args.id}-static", f"{args.label} (Static)", mode, bg, seeds, syntax, layout, rendering, args.veil_center, args.veil_edge, args.home_blend, "none", args.target_plugin, False, args.plugin_name, peek_img=peek_img)
     else:
-        synthesize_one(home_raw, chat_raw, home_dur, chat_dur, args.id, args.label, mode, bg, seeds, syntax, layout, rendering, args.veil_center, args.veil_edge, args.home_blend, motion, args.target_plugin, args.new_plugin, args.plugin_name)
+        synthesize_one(home_raw, chat_raw, home_dur, chat_dur, args.id, args.label, mode, bg, seeds, syntax, layout, rendering, args.veil_center, args.veil_edge, args.home_blend, motion, args.target_plugin, args.new_plugin, args.plugin_name, peek_img=peek_img)
 
 
 if __name__ == "__main__":

@@ -31,7 +31,5 @@ All photographic and fine-art raster backgrounds bundled in `antigravity-theme-c
 
 ## Documentation Craft Demo Sources (`docs/screenshots/`)
 
-The live custom-theme crafting examples in `README.md` and `README.zh-CN.md` were generated directly with `skills/theme-craft/scripts/compose_theme.py` from verified Public Domain / CC0 sources:
-
-- **Vincent van Gogh — *Almond Blossom* (1890)**: Wikimedia Commons (`File:Vincent van Gogh - Almond blossom - Google Art Project.jpg`), Public Domain.
-- **Tabby Cat with Blue Eyes**: Wikimedia Commons (`File:Tabby cat with blue eyes-3336579.jpg`), CC0 Public Domain Dedication.
+- **Vincent van Gogh — *Almond Blossom* (1890)**: Wikimedia Commons (`File:Vincent van Gogh - Almond blossom - Google Art Project.jpg`), Public Domain — synthesized directly via `skills/theme-craft/scripts/compose_theme.py`.
+- **Hachiware Before/After Comparison**: Personal local-only before/after screenshots illustrating direct `/theme` output vs. crafted workflow; no copyrighted character assets are distributed in `themes/` or `assets/`.

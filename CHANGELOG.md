@@ -2,6 +2,15 @@
 
 All notable changes to **Antigravity Theme Craft** are documented in this file.
 
+## 1.0.2 — Real Hachiware Before/After Comparison, Procedural Text-Only Generator & Native-Safety Positioning
+
+### Added
+- **Real Before vs. After Pitfall Showcase (`docs/screenshots/demo-hachiware-compare-*.png`, `demo-hachiware-live.gif`)**: Replaced the synthetic cat demo with the author's real first `/theme` attempt (`hachiware-sky` hand-drawn SVG) vs. final crafted result (`hachiware-blue` animated corner companion).
+- **Text-Only Procedural Theme Generator (`skills/theme-craft/scripts/generate_procedural.py`)** and **`--peek` corner-peek support in `compose_theme.py`**: Users can now craft custom Dark/Light, Animated/Static themes either from their own images/GIFs (including optional lower-right peeking characters) OR from pure text descriptions without an input image.
+
+### Changed
+- **Clearer Positioning & Native-Protocol Value (`README.md`, `README.zh-CN.md`, `docs/launch-article-*.md`)**: Explained in plain language why 100% official native plugins matter (never breaks on Antigravity auto-updates, zero patching/debug-port injection, zero background daemons), put this repo first in the comparison table, and removed redundant parenthetical labels.
+
 ## 1.0.1 — Plain-Language Docs, Craft-First Positioning & Clean Visual Showcase
 
 ### Changed

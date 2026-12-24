@@ -44,8 +44,19 @@ Before writing or linking, scan `~/.gemini/config/plugins/` (`%USERPROFILE%\.gem
    - Immediately send `[Antigravity Theme Craft](customization://<dir>)` inviting the user to open **Themes**, click **Apply** on both variants to compare live on Home + Chat, and tell you which one to keep.
    - Once the user picks their favorite, remove the rejected `.json` and its `.webp` assets from `<dir>` so the preset list stays clean.
 
-3. **Intent 3 · Tweak an existing preset or custom wallpaper** (e.g., "北斋背景再淡一点", "换个偏青色的主色", "只要静态版"):
-   - Adjust `--veil-center`, `--veil-edge`, `--home-blend`, `--motion`, `--bg`, or `--accent`, re-run `compose_theme.py` targeting `<dir>`, and link `[Antigravity Theme Craft](customization://<dir>)`.
+3. **Intent 3 · Pure text request (no image attached)** (e.g., "帮我做一个暗绿极光风/暖粉光学丝绸/极简护眼暖光主题", "make a calm dark blue animated theme"):
+   - For **pure optical glow / sunlight / bokeh** (60fps ~3 KiB SVG) or **smooth optical silk fluid** (animated or static WebP) in ANY user-requested color & Dark/Light mode, run bundled `scripts/generate_procedural.py`:
+     ```powershell
+     python "<skill_dir>/scripts/generate_procedural.py" `
+       --style optical|silk --mode dark|light --bg "#RRGGBB" --accent "#RRGGBB" `
+       --id "<custom-id>" --label "<Display Name>" `
+       --target-plugin "$HOME/.gemini/config/plugins/<dir>"
+     ```
+     *(Add `--static` if the user wants a static version without animation.)*
+   - For **brand-new pixel scenes** from text alone, write a compact Pillow script rendering `320×180` lossless 48-frame 24fps WebP (`rendering: "pixelated"`) with focal art strictly in the left (`x=31..64px`) and lower-right (`x=256..288px, y=86..179px`) outer safe pockets — never hand-draw figurative SVGs!
+
+4. **Intent 4 · Tweak an existing preset or custom wallpaper** (e.g., "北斋背景再淡一点", "换个偏青色的主色", "只要静态版"):
+   - Adjust `--veil-center`, `--veil-edge`, `--home-blend`, `--motion`, `--bg`, or `--accent`, re-run `compose_theme.py` or `generate_procedural.py` targeting `<dir>`, and link `[Antigravity Theme Craft](customization://<dir>)`.
 
 ---
 

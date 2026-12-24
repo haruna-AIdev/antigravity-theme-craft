@@ -2,47 +2,55 @@
 
 # Antigravity Theme Craft
 
-**Custom themes and animated wallpapers for Google Antigravity: comes with 15 ready-to-use themes, and lets you drop any image or GIF in chat (or just describe what you want) to automatically craft and install a brand-new theme.**
+**Custom themes & animated wallpapers for Google Antigravity: comes with 15 ready-to-use animated themes, and lets you drop any image or GIF in chat (or just describe what you want) to skip AI clip-art pitfalls and automatically craft & install a brand-new theme.**
 
-15 Ready-to-Use Animated Themes (7 Light + 8 Dark) | Drop Any Image or GIF to Craft a New Theme | 100% Official Antigravity `/theme` Support | Works on Windows, macOS & Linux
+15 Ready-to-Use Animated Themes | Drop Any Image or Just Ask to Craft New Themes | 100% Official Native Plugin (Never Breaks on Updates) | Windows, macOS & Linux
 
 **English** | [简体中文](./README.zh-CN.md)
 
-[Ready-to-Use Themes](#1-ready-to-use-animated-themes-15-presets) | [Craft Your Own Theme](#2-craft-your-own-theme-from-any-image-or-gif) | [Install in 30 Seconds](#install) | [How It Compares](#how-it-compares) | [For Developers](#for-developers)
+[Before vs. After](#why-install-this-real-before-vs-after) | [15 Ready-to-Use Themes](#1-15-ready-to-use-animated-themes) | [Craft Your Own Theme](#2-core-superpower-drop-an-image-or-just-ask-to-craft-your-own-theme) | [Install in 30s](#install) | [Why Official Native Matters](#why-official-native-matters--how-it-compares)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-2563EB.svg)](./LICENSE)
 [![Platform: Win / macOS / Linux](https://img.shields.io/badge/Platform-Win%20%7C%20macOS%20%7C%20Linux-0F172A.svg)](#install)
-[![Zero Build Install](https://img.shields.io/badge/Install-One%20Line-16A34A.svg)](#install)
-[![Antigravity Native Theme](https://img.shields.io/badge/Google%20Antigravity-Custom%20Themes-4F46E5.svg)](#install)
+[![One-Line Install](https://img.shields.io/badge/Install-One%20Line-16A34A.svg)](#install)
+[![Google Antigravity Native Theme](https://img.shields.io/badge/Google%20Antigravity-Official%20Native%20Theme-4F46E5.svg)](#why-official-native-matters--how-it-compares)
 
 <p align="center">
-  <img src="./docs/screenshots/hero-en.png" alt="Antigravity Theme Craft — drop any image or describe a theme in Google Antigravity to craft and install a custom theme automatically" width="100%" />
+  <img src="./docs/screenshots/hero-en.png" alt="Antigravity Theme Craft — drop any image or speak naturally in Google Antigravity to craft and install a custom theme automatically" width="100%" />
   <br />
-  <sub>Drop a picture or say what you want in any Antigravity chat — Theme Craft builds a matching color palette and wallpaper, installs it automatically, and gives you an Apply link.</sub>
+  <sub>No commands or code required: drop a favorite image or GIF in chat and describe what you want — Theme Craft matches the palette, keeps text clear, and installs the new theme ready to Apply.</sub>
 </p>
 
 </div>
 
 ---
 
-## What Does This Do?
+## Why Install This? Real Before vs. After
 
-Looking for nice **Google Antigravity themes**, or wondering **how to make a custom Antigravity theme** from your own wallpaper, favorite artwork, or animated GIF without fighting unreadable text or messy settings?
+Google Antigravity includes a built-in `/theme` command, but trying to make an animated theme directly with `/theme` usually hits two frustrating walls:
 
-**Antigravity Theme Craft** gives you both in one plugin:
+1. **Direct `/theme` prompts look heavily AI-generated**: LLMs default to drawing clumsy vector clip-art shapes in SVG — even after a dozen rounds of tweaks, it still looks stiff and synthetic.
+2. **Dropping your own wallpaper blocks your text**: Busy backgrounds collide with chat text, code blocks, and tables unless you spend hours manually adjusting layouts and contrast.
 
-1. **15 ready-to-use animated themes out of the box** — 7 Light + 8 Dark styles (pixel rain, retro highway, snowy cabin fireplace, smooth optical silk, northern lights, museum paintings, deep space). Install once and switch anytime with one click.
-2. **Craft any brand-new theme just by talking or dropping an image** — No need to remember `/theme` commands or plugin names. Drop your own photo, illustration, pet picture, or GIF into any Antigravity chat and say *"turn this into a soft theme that won't block my text"*. It automatically picks matching UI colors, keeps text, code, and tables easy to read, offers both a subtle animated version and a crisp static version to pick from, and installs the new theme straight into Antigravity.
+Here is the author's real before-and-after making a custom **Hachiware** theme — on the left is the first attempt made directly with official `/theme` (without our skill); on the right is the final result crafted with **Antigravity Theme Craft**:
 
-Everything uses Google Antigravity's official native theme system — it never modifies app files, never breaks when Antigravity updates, and stays out of your way during normal work.
+<p align="center">
+  <img src="./docs/screenshots/demo-hachiware-compare-en.png" alt="Real before-and-after comparison: direct official /theme Hachiware attempt vs final Hachiware Blue crafted with Antigravity Theme Craft" width="100%" />
+  <br />
+  <sub><b>Author's real before-and-after</b>: Direct <code>/theme</code> produced stiff hand-drawn vector clip-art; Theme Craft blended real artwork &amp; animated GIF cleanly into sky-blue with a spotless reading center. <i>(Personal local demo only — copyrighted characters are not bundled in the public plugin.)</i></sub>
+</p>
+
+**Antigravity Theme Craft** packages everything learned from avoiding those pitfalls into one plugin:
+- **15 polished animated themes** (both dark and light styles) ready to apply immediately.
+- **Built-in crafting skill & scripts** so dropping your own photo, character GIF, or typing a plain description generates and installs a clean, readable theme on the first try.
 
 ---
 
-## 1. Ready-to-Use Animated Themes (15 Presets)
+## 1. 15 Ready-to-Use Animated Themes
 
-Install the plugin and all 15 built-in themes show up immediately under **Themes → Apply**.
+Install once and all 15 built-in themes show up under **Themes → Apply**.
 
-### Live Animated Preview — Dark Themes
+### Dark Animated Themes
 
 <p align="center">
   <img src="./docs/screenshots/demo-presets-dark.gif" alt="Live animated preview of dark Google Antigravity themes: Kyoto Pixel Rain, City Pop Highway, Nordic Hearth, James Webb Nebula" width="96%" />
@@ -50,7 +58,7 @@ Install the plugin and all 15 built-in themes show up immediately under **Themes
   <sub>Shown above: <b>01 Kyoto Pixel Rain</b>, <b>02 City Pop Highway</b>, <b>03 Nordic Hearth</b>, and <b>15 James Webb Nebula</b>.</sub>
 </p>
 
-### Live Animated Preview — Light Themes
+### Light Animated Themes
 
 <p align="center">
   <img src="./docs/screenshots/demo-presets-light.gif" alt="Live animated preview of light Google Antigravity themes: Braun TE Field, Liquid Silk, Hokusai Great Wave, Monet Water Lilies" width="96%" />
@@ -61,11 +69,11 @@ Install the plugin and all 15 built-in themes show up immediately under **Themes
 ### All 15 Built-In Themes at a Glance
 
 <p align="center">
-  <img src="./docs/screenshots/demo-all-15.png" alt="Overview of all 15 built-in Google Antigravity themes (7 Light and 8 Dark)" width="100%" />
+  <img src="./docs/screenshots/demo-all-15.png" alt="Overview of all 15 built-in Google Antigravity themes" width="100%" />
 </p>
 
 <details>
-<summary>View full list of all 15 built-in themes (7 Light + 8 Dark)</summary>
+<summary>View full list of all 15 built-in themes</summary>
 
 | # | Theme Name | Mode | Vibe |
 | :- | :--- | :-: | :--- |
@@ -89,34 +97,33 @@ Install the plugin and all 15 built-in themes show up immediately under **Themes
 
 ---
 
-## 2. Craft Your Own Theme From Any Image or GIF
+## 2. Core Superpower: Drop an Image or Just Ask to Craft Your Own Theme
 
-This is the main reason **Antigravity Theme Craft** exists.
+Once installed, you don't need to mention the plugin name or type `/theme`. Just attach an image or animated GIF in any Antigravity chat — or simply describe the mood and colors you want.
 
-Normally, if you ask an AI to make a theme from scratch, it draws crude clip-art shapes or drops a busy background right behind your words so you can't read anything. With Theme Craft installed, **just drop any picture or GIF in chat and tell Antigravity what you want in plain words** (typing or voice input both work — no `/theme` command or plugin name needed).
+### Real Case 1 · Animated Character / Corner Companion (Real Hachiware Live Demo)
 
-### Real Example 1 — Drop a Painting or Travel Photo (Full-Screen Theme + Motion/Static Choice)
-
-Drop an artwork or photo — here we tested with Van Gogh's *Almond Blossom* (not one of the 15 built-in themes) — and say *"Turn this into a soft light theme with gentle motion"*. Theme Craft extracts a matching sky-blue palette, keeps the center gently softened so prose, code, and tables stay super clear, and generates **both an animated version and a static version** so you can try both and keep your favorite:
+Drop a favorite character illustration or animated GIF and ask for a soft companion theme with clear space in the middle. The character animates gently in the corner while your chat and tables stay completely readable:
 
 <p align="center">
-  <img src="./docs/screenshots/demo-craft-photo-en.png" alt="Real Craft example: dropping Van Gogh Almond Blossom into Antigravity chat to generate a matching light theme with Motion and Static options" width="100%" />
+  <img src="./docs/screenshots/demo-hachiware-live.gif" alt="Real live animated preview of the author's custom Hachiware Blue theme running inside Antigravity Chat" width="96%" />
+  <br />
+  <sub>Author's actual locally crafted <b>Hachiware Blue</b> animated theme running in chat <i>(personal demo only, not distributed in the repo)</i>.</sub>
 </p>
 
-### Real Example 2 — Drop Your Pet or Favorite Character (Cozy Corner Companion)
+### Real Case 2 · Drop a Painting or Travel Photo (Full-Screen + Motion vs. Static Picker)
 
-Drop a photo of your cat, dog, or favorite character GIF and say *"Turn my cat into a warm theme and tuck it in the corner so typing stays clear"*. Theme Craft frames your pet nicely on the Home screen, tucks it softly into the lower-left corner in Chat, and automatically picks matching warm colors from the picture:
+Drop a painting or photo — tested here with Van Gogh's *Almond Blossom* (not one of the 15 presets) — and say *"Turn this into a soft light theme with subtle floating petals"*. Theme Craft extracts matching colors, softens the reading center so text and code stay clear, and outputs **both an animated version and a static version** side-by-side so you click Apply to pick your favorite:
 
 <p align="center">
-  <img src="./docs/screenshots/demo-craft-pet-en.png" alt="Real Craft example: dropping a blue-eyed cat photo into Antigravity chat to create a warm corner-companion theme" width="100%" />
+  <img src="./docs/screenshots/demo-craft-photo-en.png" alt="Real Craft example: Van Gogh Almond Blossom turned into a full-screen light Antigravity theme with Motion and Static choices" width="100%" />
 </p>
 
-### Everyday Things You Can Just Say in Chat
+### What You Can Simply Say in Chat
 
-- *"Turn this picture into a calm dark theme for Antigravity."*
-- *"Use this animated GIF as my chat corner wallpaper."*
-- *"Make the background a little softer so text pops more."*
-- *"Switch the button color to warm orange."*
+- **With an image or GIF**: *"Turn this picture into a calm light theme without blocking text."* / *"Put this GIF in the bottom-left corner of chat."*
+- **With text only (no image)**: *"Create a dark emerald glow theme with subtle breathing motion."* / *"Make a static pastel rose silk theme."*
+- **Quick tweaks**: *"Make the background slightly softer."* / *"Change the button accent to warm orange."*
 
 ---
 
@@ -124,7 +131,7 @@ Drop a photo of your cat, dog, or favorite character GIF and say *"Turn my cat i
 
 ## Install (30 Seconds)
 
-**Requirement:** Google Antigravity Desktop App (`v2.43.0+`) + **Node.js 18+**. *(If you also want to craft themes from your own local photos/GIFs, Python 3 + `pip install pillow` is used locally.)*
+**Requirement:** Google Antigravity Desktop App (`v2.43.0+`) + **Node.js 18+**. *(For crafting themes from your own local images/GIFs, Python 3 + `pip install pillow` is used locally.)*
 
 ### Option 1: Ask Your AI Assistant (Easiest)
 
@@ -146,61 +153,54 @@ irm https://raw.githubusercontent.com/haruna-AIdev/antigravity-theme-craft/main/
 curl -fsSL https://raw.githubusercontent.com/haruna-AIdev/antigravity-theme-craft/main/scripts/install.cjs | node - --from-github
 ```
 
-### How to Switch Themes
+### How to Apply
 
-1. Open **Customizations / Plugins → Antigravity Theme Craft** (or click the plugin link your assistant gives you).
-2. Click **Apply** on any theme under **Themes** (open **New chat** to see Home wallpapers).
-3. Want to go back anytime? Open **Settings → Appearance → Preset** and select `Default`.
+1. Open **Customizations / Plugins → Antigravity Theme Craft** (or click the link your assistant returns).
+2. Click **Apply** on any theme under **Themes** (open **New chat** for Home wallpapers).
+3. Revert anytime under **Settings → Appearance → Preset → `Default`**.
 
 ---
 
-## How It Compares
+## Why Official Native Matters & How It Compares
 
-### Other Antigravity Theme Projects on GitHub
+Most popular Antigravity beautification mods on GitHub work by **patching local app files or injecting CSS through a debug port**. The real-world catch is simple: **whenever Google Antigravity auto-updates, patches can break or get overwritten**, forcing you to reinstall patches, run background scripts, or sit in a Terms-of-Service gray area.
 
-There are several great community tools for customizing Google Antigravity — here is how to pick the right one for you:
+**Antigravity Theme Craft uses 100% official native Antigravity theme plugins only** — zero file patching, zero debug-port injection, zero background daemons, **never breaks when Antigravity updates**, and switches back to Default in one click.
 
-| Project | What It Focuses On | Best For |
-| :--- | :--- | :--- |
-| [`Anarcadia/chuanban-antigravity-theme-patch`](https://github.com/Anarcadia/chuanban-antigravity-theme-patch) | UI patch adding Chinese localization, custom fonts, and clean flat themes | Users who primarily want custom fonts and full Chinese UI translation |
-| [`erlttt0/antigravity-ascii-wallpapers`](https://github.com/erlttt0/antigravity-ascii-wallpapers) | 110 animated text-art (ASCII) backgrounds | Fans of retro terminal / ASCII art aesthetics |
-| [`liutianba-X/antigravity-wallpaper`](https://github.com/liutianba-X/antigravity-wallpaper) / [`nimosocute/antigravity-wallpaper-engine-theme`](https://github.com/nimosocute/antigravity-wallpaper-engine-theme) | Connects Steam Wallpaper Engine videos and 3D scenes into Antigravity | Windows users who already own Steam Wallpaper Engine and want video backgrounds |
-| [`yuzhiqiang1993/antigravity-themes`](https://github.com/yuzhiqiang1993/antigravity-themes) | Curated native themes with small animated input-box pets | Users who want cute animated pets sitting by the prompt box |
-| **Antigravity Theme Craft (this repo)** | **15 ready-to-use animated themes + drop any image/GIF or just ask in chat to craft and install new themes**, 100% official native plugin | Anyone who wants great ready-made themes *and* an effortless way to turn their own pictures or GIFs into readable, update-safe themes |
+| Project | Native / Update-Safe? | What It Focuses On | Best For |
+| :--- | :--- | :--- | :--- |
+| **Antigravity Theme Craft (this repo)** | **100% official native plugin — never breaks on updates** | **15 ready-to-use animated themes + drop any image/GIF or ask in chat to craft new themes** | Anyone wanting polished themes *and* effortless pitfall-free custom theme crafting that survives every update |
+| [`Anarcadia/chuanban-antigravity-theme-patch`](https://github.com/Anarcadia/chuanban-antigravity-theme-patch) | Debug-port CSS injection patch (requires ongoing updates; ToS gray area noted in repo) | Full Chinese UI translation, custom fonts, quiet flat skins | Users primarily wanting Chinese localization and custom typography |
+| [`erlttt0/antigravity-ascii-wallpapers`](https://github.com/erlttt0/antigravity-ascii-wallpapers) | Patches local app files (overwritten on app updates; requires re-patching) | 110 animated ASCII text-art backgrounds | Retro terminal / ASCII-art fans |
+| [`liutianba-X/antigravity-wallpaper`](https://github.com/liutianba-X/antigravity-wallpaper) / [`nimosocute/antigravity-wallpaper-engine-theme`](https://github.com/nimosocute/antigravity-wallpaper-engine-theme) | Debug-port injection / background daemon | Plays Steam Wallpaper Engine videos and 3D scenes behind Antigravity | Windows users already running Steam Wallpaper Engine |
+| [`yuzhiqiang1993/antigravity-themes`](https://github.com/yuzhiqiang1993/antigravity-themes) / [`neiljrld/agy-voxel-biomes`](https://github.com/neiljrld/agy-voxel-biomes) | Official native plugin (update-safe) | Fixed curated theme packs (composer sprites or voxel biomes) | Users wanting fixed preset packs without a photo/GIF crafting skill |
 
 ### Antigravity vs. Claude Desktop vs. ChatGPT / Codex Desktop
 
-- **ChatGPT / Codex Desktop**: Great built-in font controls and fun interactive desktop pets that react while it thinks, though it doesn't include a built-in animated chat wallpaper slot.
-- **Claude Desktop**: Has official animated backgrounds in its local **Code** tab, though standard cloud chats don't share the same animated theme experience.
-- **Google Antigravity + Theme Craft**: Supports native animated wallpapers across the entire app (Home + Chat) and lets theme packs and a theme-crafting skill live together in one update-safe plugin. *(Honest gap: Antigravity's native theme format doesn't yet support changing UI/code fonts or adding status-reactive pets.)*
+- **ChatGPT / Codex Desktop**: Great built-in font controls and fun status-reactive desktop pets, though no built-in animated chat wallpaper slot.
+- **Claude Desktop**: Official animated backgrounds inside its local **Code** tab, separate from standard cloud chats.
+- **Google Antigravity + Theme Craft**: Native animated wallpapers across the entire app (Home + Chat) bundled with a pitfall-free theme-crafting skill. *(Honest limitation: Antigravity's native theme format doesn't yet support custom UI/code fonts or status-reactive pets.)*
 
 ---
 
 ## For Developers
 
 <details>
-<summary>How it works under the hood, context usage, CLI usage & rebuilding from source</summary>
+<summary>Under the hood: context impact, bundled local scripts, native boundaries & source rebuild</summary>
 
-- **Minimal context impact**: All 15 theme JSONs and wallpapers load directly in Antigravity's UI and never enter model context. The bundled `theme-craft` skill has no always-on rules — only a short catalog entry sits in the skill index until you ask about themes or wallpapers.
-- **Zero client tampering**: Uses Antigravity's official `~/.gemini/config/plugins/` format (`.json` + `.webp` + CSS-animated `.svg` with `prefers-reduced-motion`). No `app.asar` patching, no background services, no network calls after install.
-- **Readable layouts by design**: All 15 built-in presets and `compose_theme.py` pass WCAG AA/AAA text contrast checks (`>= 4.5:1` for body & buttons) and keep the reading & wide-table zone clear (either by softly veiling full-bleed artwork or tucking pixel/pet vignettes cleanly into the outer margin).
-- **Direct local CLI (no AI needed)**:
-  ```bash
-  pip install pillow
-  python skills/theme-craft/scripts/compose_theme.py \
-    --input path/to/photo.jpg \
-    --id my-theme --label "My Theme" \
-    --mode auto --layout auto --motion auto --both-variants \
-    --target-plugin ~/.gemini/config/plugins/antigravity-theme-craft
-  ```
-- **Skill-only install** (no 15 preset pack): `node scripts/install.cjs --skill-only`
-- **Public Domain / CC0 sources & full build scripts**: See [sources/cc0/ATTRIBUTION.md](./sources/cc0/ATTRIBUTION.md), [AGENTS.md](./AGENTS.md), [CHANGELOG.md](./CHANGELOG.md), and the launch articles ([English](./docs/launch-article-en.md) | [简体中文](./docs/launch-article-zh.md)).
+- **Minimal context overhead**: All 15 theme JSONs and assets load purely in Antigravity's desktop UI and never enter model context. No always-on rules are installed — only a short catalog description for `theme-craft` sits in the skill index until you ask about themes or wallpapers.
+- **Two bundled local scripts**:
+  - `skills/theme-craft/scripts/compose_theme.py` — synthesizes any local image/GIF into a full-bleed veiled theme or corner-companion diorama (supports optional `--peek` lower-right corner motif, `--both-variants` Motion vs. Static comparison, and WCAG contrast enforcement).
+  - `skills/theme-craft/scripts/generate_procedural.py` — generates text-only custom themes in any Dark/Light palette and Animated/Static mode (`--style optical` 60fps pure bokeh/sunlight SVG, or `--style silk` smooth HD optical silk WebP).
+- **Native protocol boundary**: Antigravity `/theme` loads `.json` + `.webp`/`.png`/`.jpg`/`.svg` (live interactive HTML/JS wallpapers cannot be mounted directly, though HTML/Canvas/Shaders can be rendered offline to animated `.webp`).
+- **Skill-only install** (no 15 presets): `node scripts/install.cjs --skill-only`
+- **Attributions, build scripts & launch articles**: [sources/cc0/ATTRIBUTION.md](./sources/cc0/ATTRIBUTION.md), [AGENTS.md](./AGENTS.md), [CHANGELOG.md](./CHANGELOG.md), [English Article](./docs/launch-article-en.md), [简体中文长文](./docs/launch-article-zh.md).
 
 </details>
 
 ## More Open-Source Tools by the Same Author
 
-- [`antigravity-token-monitor`](https://github.com/haruna-AIdev/antigravity-token-monitor) — Live side-pane Token Monitor for Google Antigravity (context occupancy, per-turn spend, `/compact` savings, and CoT traces).
+- [`antigravity-token-monitor`](https://github.com/haruna-AIdev/antigravity-token-monitor) — Live side-pane Token Monitor for Google Antigravity.
 - [`lark-desk-calendar`](https://github.com/haruna-AIdev/lark-desk-calendar) — Lightweight Windows desktop wallpaper calendar for Feishu / Lark.
 
 ## Disclaimer
