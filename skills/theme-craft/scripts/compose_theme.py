@@ -306,10 +306,57 @@ def load_frames(path: Path, max_frames: int) -> tuple[list[Image.Image], int]:
     return frames, dur
 
 
-def compose_home_frame(src: Image.Image, out_w: int, out_h: int, bg: tuple[int, int, int], resample, home_blend: float = 0.24) -> Image.Image:
+def make_oval_vignette_mask(w: int, h: int, soft_margin: float = 0.24) -> Image.Image:
+    """Smooth elliptical vignette so portrait pet/character photos blend softly instead of hard rectangles."""
+    m = Image.new("L", (w, h), 0)
+    px = m.load()
+    cx, cy = (w - 1) / 2.0, (h - 1) / 2.0
+    rx, ry = max(1.0, w / 2.0), max(1.0, h / 2.0)
+    inner = 1.0 - clamp(soft_margin, 0.08, 0.45)
+    for y in range(h):
+        ny = (y - cy) / ry
+        for x in range(w):
+            nx = (x - cx) / rx
+            # Superellipse (n=2.6) gives a gentle organic rounded-oval cushion
+            d = (abs(nx) ** 2.6 + abs(ny) ** 2.6) ** (1.0 / 2.6)
+            if d <= inner:
+                a = 1.0
+            elif d >= 1.0:
+                a = 0.0
+            else:
+                a = 1.0 - smoothstep((d - inner) / (1.0 - inner))
+            px[x, y] = int(round(255 * a))
+    return m
+
+
+def compose_home_frame(
+    src: Image.Image,
+    out_w: int,
+    out_h: int,
+    bg: tuple[int, int, int],
+    resample,
+    home_blend: float = 0.24,
+    layout: str = "full-bleed-veil",
+) -> Image.Image:
     canvas = Image.new("RGB", (out_w, out_h), bg)
     art_rgb = Image.new("RGB", src.size, bg)
     art_rgb.paste(src, (0, 0), src.split()[-1])
+
+    sw, sh = art_rgb.size
+    # Portrait/square pet or character art in edge-diorama mode: frame the whole subject gently in upper-center
+    # instead of cropping off ears/head with wide cover-fit!
+    if layout == "edge-diorama" and sh >= sw * 0.78:
+        max_h = int(out_h * 0.48)
+        max_w = int(out_w * 0.42)
+        scale = min(max_w / float(sw), max_h / float(sh))
+        tw, th = max(16, int(round(sw * scale))), max(16, int(round(sh * scale)))
+        fitted = art_rgb.resize((tw, th), resample)
+        fitted = Image.blend(fitted, Image.new("RGB", fitted.size, bg), clamp(home_blend * 0.65, 0.0, 0.4))
+        mask = make_oval_vignette_mask(tw, th, soft_margin=0.28)
+        px_x = (out_w - tw) // 2
+        px_y = int(out_h * 0.05)
+        canvas.paste(fitted, (px_x, px_y), mask)
+        return canvas
 
     band_h = int(out_h * 0.68)
     fitted = ImageOps.fit(art_rgb, (out_w, band_h), method=resample, centering=(0.5, 0.35))
@@ -351,13 +398,7 @@ def compose_chat_edge_diorama(
     else:
         art_rgb = ImageEnhance.Brightness(art_rgb).enhance(0.92)
 
-    mask = make_feather_mask(
-        tw, th,
-        left=max(4, int(tw * 0.10)),
-        right=max(6, int(tw * 0.22)),
-        top=max(6, int(th * 0.18)),
-        bottom=max(4, int(th * 0.10)),
-    )
+    mask = make_oval_vignette_mask(tw, th, soft_margin=0.26)
     py = out_h - th - int(round(out_h * 0.04))
     px = pocket_x + (pocket_w - tw) // 2
     canvas.paste(art_rgb, (px, py), mask)
@@ -742,7 +783,7 @@ def synthesize_one(
         out_w, out_h = (1280, 720) if len(home_raw) == 1 else (960, 540)
         chat_w, chat_h = (1280, 720) if len(chat_raw) == 1 else (960, 540)
 
-    home_frames = [compose_home_frame(f, out_w, out_h, bg, resample, home_blend=home_blend) for f in home_raw]
+    home_frames = [compose_home_frame(f, out_w, out_h, bg, resample, home_blend=home_blend, layout=layout) for f in home_raw]
     if layout == "full-bleed-veil":
         veil_mask = make_reading_well_mask(chat_w, chat_h, veil_center, veil_edge)
         chat_frames = [compose_chat_full_bleed_veil(f, chat_w, chat_h, bg, veil_mask, resample) for f in chat_raw]

@@ -28,3 +28,10 @@ All photographic and fine-art raster backgrounds bundled in `antigravity-theme-c
    - File: `nasa-jwst-carina-cliffs.jpg`
    - Source: Wikimedia Commons (`File:NASA’s Webb Reveals Cosmic Cliffs, Glittering Landscape of Star Birth.jpg`)
    - License: Public Domain (NASA / STScI)
+
+## Documentation Craft Demo Sources (`docs/screenshots/`)
+
+The live custom-theme crafting examples in `README.md` and `README.zh-CN.md` were generated directly with `skills/theme-craft/scripts/compose_theme.py` from verified Public Domain / CC0 sources:
+
+- **Vincent van Gogh — *Almond Blossom* (1890)**: Wikimedia Commons (`File:Vincent van Gogh - Almond blossom - Google Art Project.jpg`), Public Domain.
+- **Tabby Cat with Blue Eyes**: Wikimedia Commons (`File:Tabby cat with blue eyes-3336579.jpg`), CC0 Public Domain Dedication.

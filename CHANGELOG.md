@@ -2,6 +2,16 @@
 
 All notable changes to **Antigravity Theme Craft** are documented in this file.
 
+## 1.0.1 — Plain-Language Docs, Craft-First Positioning & Clean Visual Showcase
+
+### Changed
+- **Portrait & Pet Auto-Framing (`skills/theme-craft/scripts/compose_theme.py`)**:
+  - Added smooth superellipse oval vignette framing for portrait/square pet and character photos so Home screens never crop ears/heads and Chat corner companions blend naturally without hard rectangular borders.
+- **Documentation, SEO & Visual Overhaul (`README.md`, `README.zh-CN.md`, `docs/screenshots/`, `docs/launch-article-*.md`)**:
+  - Refocused product messaging around the core Craft workflow ("drop any image or GIF in chat, or just describe what you want, to automatically craft and install a new theme") alongside the 15 ready-to-use animated presets.
+  - Replaced dark poster collages with clean light-studio screenshots (`hero-zh/en.png`, real Craft cases with Van Gogh *Almond Blossom* & a blue-eyed cat portrait, a minimal 5×3 15-theme gallery, and two full-size animated GIF previews).
+  - Rewrote all user-facing copy in plain, jargon-free language with natural English & Chinese search phrases, moving deep technical details into a collapsible "For Developers" section.
+
 ## 1.0.0 — Initial Public Release (15 Living Native Themes + Seamless Wallpaper Studio)
 
 ### Added
