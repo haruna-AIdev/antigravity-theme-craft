@@ -16,9 +16,9 @@
 [![Google Antigravity Native Theme](https://img.shields.io/badge/Google%20Antigravity-Official%20Native%20Theme-4F46E5.svg)](#why-official-native-matters--how-it-compares)
 
 <p align="center">
-  <img src="./docs/screenshots/hero-en.png" alt="Antigravity Theme Craft — drop any image or speak naturally in Google Antigravity to craft and install a custom theme automatically" width="100%" />
+  <img src="./docs/screenshots/showcase-pixel-hardware.gif" alt="Live animated Google Antigravity showcase cycling Kyoto Pixel Rain, City Pop Highway, Nordic Hearth, and Braun / TE Field" width="100%" />
   <br />
-  <sub>No commands or code required: drop a favorite image or GIF in chat and describe what you want — Theme Craft matches the palette, keeps text clear, and installs the new theme ready to Apply.</sub>
+  <sub><b>Pixel &amp; Industrial Hardware showcase</b> inside Google Antigravity: <b>01 Kyoto Pixel Rain</b>, <b>02 City Pop Highway</b>, <b>03 Nordic Hearth</b>, and <b>05 Braun / TE Field</b> — 100% native animated themes with a spotless wide-table reading center.</sub>
 </p>
 
 </div>
@@ -50,20 +50,20 @@ Here is the author's real before-and-after making a custom **Hachiware** theme �
 
 Install once and all 15 built-in themes show up under **Themes → Apply**.
 
-### Dark Animated Themes
+### Shaders & Optical Flow
 
 <p align="center">
-  <img src="./docs/screenshots/demo-presets-dark.gif" alt="Live animated preview of dark Google Antigravity themes: Kyoto Pixel Rain, City Pop Highway, Nordic Hearth, James Webb Nebula" width="96%" />
+  <img src="./docs/screenshots/showcase-shaders-optical.gif" alt="Live animated Google Antigravity themes: Liquid Silk, Iceland Aurora, Swiss Topo Contour, and Bauhaus Halftone Dawn" width="96%" />
   <br />
-  <sub>Shown above: <b>01 Kyoto Pixel Rain</b>, <b>02 City Pop Highway</b>, <b>03 Nordic Hearth</b>, and <b>15 James Webb Nebula</b>.</sub>
+  <sub>Shown above: <b>06 Liquid Silk</b>, <b>07 Iceland Aurora</b>, <b>08 Swiss Topo Contour</b>, and <b>09 Bauhaus Halftone Dawn</b>.</sub>
 </p>
 
-### Light Animated Themes
+### Museum Masterpieces & Deep Space
 
 <p align="center">
-  <img src="./docs/screenshots/demo-presets-light.gif" alt="Live animated preview of light Google Antigravity themes: Braun TE Field, Liquid Silk, Hokusai Great Wave, Monet Water Lilies" width="96%" />
+  <img src="./docs/screenshots/showcase-museum-nasa.gif" alt="Live animated Google Antigravity themes: Hokusai Great Wave, Monet Water Lilies, Song Dynasty Ink, and James Webb Nebula" width="96%" />
   <br />
-  <sub>Shown above: <b>05 Braun / TE Field</b>, <b>06 Liquid Silk</b>, <b>12 Hokusai Great Wave</b>, and <b>13 Monet Water Lilies</b>.</sub>
+  <sub>Shown above: <b>12 Hokusai Great Wave</b>, <b>13 Monet Water Lilies</b>, <b>14 Song Dynasty Ink</b>, and <b>15 James Webb Nebula</b>.</sub>
 </p>
 
 ### All 15 Built-In Themes at a Glance

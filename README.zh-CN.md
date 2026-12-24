@@ -16,9 +16,9 @@
 [![Google Antigravity 原生主题](https://img.shields.io/badge/Google%20Antigravity-官方原生主题-4F46E5.svg)](#为什么强调纯走官方原生机制和其他项目怎么选)
 
 <p align="center">
-  <img src="./docs/screenshots/hero-zh.png" alt="Antigravity Theme Craft：在对话框里发一张图或说句话，自动为 Google Antigravity 生成并安装专属主题" width="100%" />
+  <img src="./docs/screenshots/showcase-pixel-hardware.gif" alt="Google Antigravity 动态壁纸轮播演示：京都像素雨夜、复古海滨公路、北欧雪夜壁炉、博朗银灰硬件面板" width="100%" />
   <br />
-  <sub>不用记命令，也不用懂代码：发一张喜欢的图或动图、说一句想要的感觉，自动帮你配好颜色和背景并装进 Antigravity。</sub>
+  <sub><b>像素与工业硬件组轮播</b>：依次展示 <b>01 京都像素雨夜</b>、<b>02 复古海滨公路</b>、<b>03 北欧雪夜壁炉</b> 与 <b>05 博朗银灰面板</b> —— 纯官方原生动态壁纸，正文与宽表格零遮挡。</sub>
 </p>
 
 </div>
@@ -50,20 +50,20 @@ Google Antigravity 已经原生支持 `/theme` 换主题，但如果直接用官
 
 装完插件后，15 套不同风格的动态主题会自动出现在 Antigravity 的主题列表里，点 **Apply** 就能立刻换上。
 
-### 深色动态主题演示
+### 极光与流光光学组
 
 <p align="center">
-  <img src="./docs/screenshots/demo-presets-dark.gif" alt="Google Antigravity 深色动态主题实机演示：京都像素雨夜、复古公路、北欧壁炉、韦伯深空星云" width="96%" />
+  <img src="./docs/screenshots/showcase-shaders-optical.gif" alt="Google Antigravity 极光与流光主题演示：液态丝绸、冰岛极光、瑞士等高线、包豪斯半调" width="96%" />
   <br />
-  <sub>依次演示：<b>01 京都像素雨夜</b>、<b>02 复古海滨公路</b>、<b>03 北欧雪夜壁炉</b>、<b>15 韦伯深空星云</b>。</sub>
+  <sub>依次演示：<b>06 液态丝绸</b>、<b>07 冰岛极光</b>、<b>08 瑞士等高线</b>、<b>09 包豪斯半调</b>。</sub>
 </p>
 
-### 浅色动态主题演示
+### 世界名画与深空星云组
 
 <p align="center">
-  <img src="./docs/screenshots/demo-presets-light.gif" alt="Google Antigravity 浅色动态主题实机演示：博朗银灰硬件、液态丝绸、北斋冲浪里、莫奈睡莲" width="96%" />
+  <img src="./docs/screenshots/showcase-museum-nasa.gif" alt="Google Antigravity 名画与深空主题演示：北斋神奈川冲浪里、莫奈睡莲、宋画山水、韦伯深空星云" width="96%" />
   <br />
-  <sub>依次演示：<b>05 博朗/TE 银灰面板</b>、<b>06 液态丝绸</b>、<b>12 北斋冲浪里</b>、<b>13 莫奈睡莲</b>。</sub>
+  <sub>依次演示：<b>12 北斋冲浪里</b>、<b>13 莫奈睡莲</b>、<b>14 宋画山水</b>、<b>15 韦伯深空星云</b>。</sub>
 </p>
 
 ### 15 套内置主题一览

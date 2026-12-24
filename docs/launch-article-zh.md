@@ -3,7 +3,7 @@
 > 开源仓库：[github.com/haruna-AIdev/antigravity-theme-craft](https://github.com/haruna-AIdev/antigravity-theme-craft)（MIT 协议）  
 > 一句话安装：把仓库网址发给 Antigravity，说一句“帮我安装这个主题插件”即可。
 
-![Antigravity Theme Craft：自带 15 套动态主题，更支持发图或说话直接生成专属新主题](./screenshots/hero-zh.png)
+![Antigravity Theme Craft：像素与工业硬件组真实动态界面轮播](./screenshots/showcase-pixel-hardware.gif)
 
 Google Antigravity 推出官方原生 `/theme` 功能之后，终于不用靠修改软件安装包来换皮肤了。但很多人兴冲冲地用 `/theme` 让 AI 帮自己做动态壁纸，很快就会踩进同一个坑：**反复改十几轮，做出来的还是 AI 味极重的简笔画，或者放了自己的图进去把文字和表格全挡住了。**
 
@@ -27,13 +27,13 @@ Google Antigravity 推出官方原生 `/theme` 功能之后，终于不用靠修
 
 ## 一、开箱即用的 15 套现成动态主题
 
-深色系演示（京都像素雨夜、复古海滨公路、北欧雪夜壁炉、NASA 韦伯星云）：
+极光与流光光学组（液态丝绸、冰岛极光、瑞士等高线、包豪斯半调）：
 
-![深色动态主题实机演示](./screenshots/demo-presets-dark.gif)
+![极光与流光光学主题轮播演示](./screenshots/showcase-shaders-optical.gif)
 
-浅色系演示（博朗/TE 银灰硬件面板、液态丝绸、北斋神奈川冲浪里、莫奈睡莲）：
+世界名画与深空星云组（北斋神奈川冲浪里、莫奈睡莲、宋画山水、韦伯深空星云）：
 
-![浅色动态主题实机演示](./screenshots/demo-presets-light.gif)
+![世界名画与深空星云主题轮播演示](./screenshots/showcase-museum-nasa.gif)
 
 全部 15 套首页一览：
 

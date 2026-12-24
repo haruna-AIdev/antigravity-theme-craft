@@ -3,7 +3,7 @@
 > GitHub Repository: [github.com/haruna-AIdev/antigravity-theme-craft](https://github.com/haruna-AIdev/antigravity-theme-craft) (MIT License)  
 > Fastest install: send the repo link to Antigravity and say *"Please install this theme plugin for me."*
 
-![Antigravity Theme Craft Hero](./screenshots/hero-en.png)
+![Pixel & Industrial Hardware themes inside Google Antigravity](./screenshots/showcase-pixel-hardware.gif)
 
 Google Antigravity's native `/theme` system makes themes update-safe — no app file patching, no broken skins after updates. Yet anyone who tries making an animated wallpaper directly with `/theme` quickly runs into the same two traps: **round after round of tweaks still produces stiff AI-drawn vector clip-art, or dropping your own picture makes chat text and tables impossible to read.**
 
@@ -25,9 +25,9 @@ And here is that finished custom theme running live in chat (animated Hachiware 
 
 Install once and switch among 15 curated dark and light animated themes under **Themes → Apply**:
 
-![Dark animated themes preview](./screenshots/demo-presets-dark.gif)
+![Shaders and optical flow animated themes preview](./screenshots/showcase-shaders-optical.gif)
 
-![Light animated themes preview](./screenshots/demo-presets-light.gif)
+![Museum masterpieces and James Webb Nebula animated themes preview](./screenshots/showcase-museum-nasa.gif)
 
 ![All 15 built-in themes](./screenshots/demo-all-15.png)
 
