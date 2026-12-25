@@ -24,11 +24,12 @@ This skill works automatically alongside Google Antigravity's native `/theme` sy
 
 Users should **never** have to remember `/theme`, type `theme-craft`, or specify technical layout names. Even if the user speaks casually (including voice dictation with minor ASR typos) and attaches or points to an image/GIF, take over cleanly in one turn:
 
-### Step A — Detect Active Plugin Directory `<dir>` Dynamically
-Before writing or linking, scan `~/.gemini/config/plugins/` (`%USERPROFILE%\.gemini\config\plugins\` on Windows) for the folder whose `plugin.json` has `"name": "antigravity-theme-craft"`:
-- Use that actual directory basename as `<dir>` (for example `antigravity-theme-craft`, or another custom directory name if the user renamed it).
-- Always link the plugin using `[Antigravity Theme Craft](customization://<dir>)` (never `plugin://` and never guess `<dir>` from `plugin.json`'s `name` without checking!).
-- If the skill was installed standalone without the plugin bundle, default `--new-plugin --target-plugin "~/.gemini/config/plugins/<custom-id>"`.
+### Step A — Detect Active Plugin Directory `<dir>` & Isolate User Creations Safely
+Before writing or linking:
+1. **For browsing or applying the bundled 15 presets**, scan `~/.gemini/config/plugins/` (`%USERPROFILE%\.gemini\config\plugins\` on Windows) for the folder whose `plugin.json` has `"name": "antigravity-theme-craft"` and use its real folder basename as `<dir>` (linking `[Antigravity Theme Craft](customization://<dir>)`).
+2. **For newly crafted user themes (photos, GIFs, anime characters, or custom prompts)**, default to saving them in a **dedicated user plugin folder** `~/.gemini/config/plugins/my-custom-themes` (`--new-plugin --plugin-name my-custom-themes`, linking `[My Custom Themes](customization://my-custom-themes)`), OR a dedicated theme folder if the user names one!
+   - Why: keeping user creations in `my-custom-themes` cleanly isolates personal themes from upstream `antigravity-theme-craft` updates, while still letting all personal themes live together in one tidy plugin. (Only write directly into `antigravity-theme-craft` if the user explicitly asks to keep everything in the same plugin; note that the installer also preserves custom files non-destructively.)
+   - Always link plugins using `customization://<actual-dir-name>` (never `plugin://` and never guess `<dir>` without checking!).
 
 ### Step B — Route Automatically by User Intent (Zero Technical Jargon Questions)
 
@@ -38,11 +39,11 @@ Before writing or linking, scan `~/.gemini/config/plugins/` (`%USERPROFILE%\.gem
 
 2. **Intent 2 · Drop / attach / reference a local image or GIF** (e.g., user attaches a photo/illustration/GIF and casually says "用这张图帮我换个背景", "make this GIF my wallpaper", or speaks via voice dictation):
    - Locate the image file path (from the attached file, workspace, or path provided). Check that Python 3 + `Pillow` is installed (`python -c "import PIL"`); if `Pillow` is missing, inform the user and install or run `python -m pip install pillow` once approved.
-   - **Never ask the user to choose technical modes (`full-bleed-veil` vs `edge-diorama` or `breeze` vs `shimmer`).** Judge the best route automatically:
-     - **Static painting / photo / landscape / artwork** -> run `scripts/compose_theme.py` with `--mode auto --layout auto --motion auto --both-variants` so Antigravity generates **BOTH a gentle Living Motion edition (`<id>`) and a Serene Static HD edition (`<id>-static`)** side-by-side inside `<dir>`.
+   - **Never ask the user to choose technical modes (`full-bleed-veil` vs `edge-diorama` or `breeze` vs `shimmer`).** Judge the best route automatically and target `~/.gemini/config/plugins/my-custom-themes` (`--new-plugin --plugin-name my-custom-themes`):
+     - **Static painting / photo / landscape / artwork** -> run `scripts/compose_theme.py` with `--mode auto --layout auto --motion auto --both-variants` so Antigravity generates **BOTH a gentle Living Motion edition (`<id>`) and a Serene Static HD edition (`<id>-static`)** side-by-side inside `my-custom-themes`.
      - **Animated GIF / WebP / small pixel sprite** -> preserve native animation cleanly with `--mode auto --layout auto --fps 24` (small sprites/characters automatically tuck into the table-safe left outer pocket `edge-diorama`; widescreen ambient loops use `full-bleed-veil`).
-   - Immediately send `[Antigravity Theme Craft](customization://<dir>)` inviting the user to open **Themes**, click **Apply** on both variants to compare live on Home + Chat, and tell you which one to keep.
-   - Once the user picks their favorite, remove the rejected `.json` and its `.webp` assets from `<dir>` so the preset list stays clean.
+   - Immediately send `[My Custom Themes](customization://my-custom-themes)` inviting the user to open **Themes**, click **Apply** on both variants to compare live on Home + Chat, and tell you which one to keep.
+   - Once the user picks their favorite, remove the rejected `.json` and its `.webp` assets from `my-custom-themes` so the preset list stays clean.
 
 3. **Intent 3 · Pure text request (no image attached)** (e.g., "帮我做一个暗绿极光风/暖粉光学丝绸/极简护眼暖光主题", "make a calm dark blue animated theme"):
    - For **pure optical glow / sunlight / bokeh** (60fps ~3 KiB SVG) or **smooth optical silk fluid** (animated or static WebP) in ANY user-requested color & Dark/Light mode, run bundled `scripts/generate_procedural.py`:
@@ -50,13 +51,13 @@ Before writing or linking, scan `~/.gemini/config/plugins/` (`%USERPROFILE%\.gem
      python "<skill_dir>/scripts/generate_procedural.py" `
        --style optical|silk --mode dark|light --bg "#RRGGBB" --accent "#RRGGBB" `
        --id "<custom-id>" --label "<Display Name>" `
-       --target-plugin "$HOME/.gemini/config/plugins/<dir>"
+       --target-plugin "$HOME/.gemini/config/plugins/my-custom-themes" --new-plugin --plugin-name my-custom-themes
      ```
      *(Add `--static` if the user wants a static version without animation.)*
    - For **brand-new pixel scenes** from text alone, write a compact Pillow script rendering `320×180` lossless 48-frame 24fps WebP (`rendering: "pixelated"`) with focal art strictly in the left (`x=31..64px`) and lower-right (`x=256..288px, y=86..179px`) outer safe pockets — never hand-draw figurative SVGs!
 
 4. **Intent 4 · Tweak an existing preset or custom wallpaper** (e.g., "北斋背景再淡一点", "换个偏青色的主色", "只要静态版"):
-   - Adjust `--veil-center`, `--veil-edge`, `--home-blend`, `--motion`, `--bg`, or `--accent`, re-run `compose_theme.py` or `generate_procedural.py` targeting `<dir>`, and link `[Antigravity Theme Craft](customization://<dir>)`.
+   - Adjust `--veil-center`, `--veil-edge`, `--home-blend`, `--motion`, `--bg`, or `--accent`, re-run `compose_theme.py` or `generate_procedural.py` targeting `my-custom-themes` (or the existing custom plugin folder where that theme lives), and link `[My Custom Themes](customization://my-custom-themes)`.
 
 ---
 

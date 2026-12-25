@@ -14,24 +14,26 @@ Choose the method matching how you accessed the repository:
 
 ### A. From a remote URL (no `git clone` needed; requires Node.js 18+)
 
-- **Windows (PowerShell)**:
-  ```powershell
-  irm https://raw.githubusercontent.com/haruna-AIdev/antigravity-theme-craft/main/scripts/install.cjs | node - --from-github
-  ```
-- **macOS / Linux (`bash` / `zsh`)**:
-  ```bash
-  curl -fsSL https://raw.githubusercontent.com/haruna-AIdev/antigravity-theme-craft/main/scripts/install.cjs | node - --from-github
-  ```
+Choose the package size that fits the user (all modes download only needed files directly, skipping README GIFs/videos, and **never delete existing custom user themes**):
+
+- **Lite Starter Pack (~650 KB, ~3s — 7 crisp Dark & Light animated themes + full crafting skill)**:
+  - Windows (PowerShell): `irm https://raw.githubusercontent.com/haruna-AIdev/antigravity-theme-craft/main/scripts/install.cjs | node - --from-github --lite`
+  - macOS / Linux: `curl -fsSL https://raw.githubusercontent.com/haruna-AIdev/antigravity-theme-craft/main/scripts/install.cjs | node - --from-github --lite`
+- **Full 15-Theme Pack (~41 MB — all 15 presets + full crafting skill)**:
+  - Windows (PowerShell): `irm https://raw.githubusercontent.com/haruna-AIdev/antigravity-theme-craft/main/scripts/install.cjs | node - --from-github`
+  - macOS / Linux: `curl -fsSL https://raw.githubusercontent.com/haruna-AIdev/antigravity-theme-craft/main/scripts/install.cjs | node - --from-github`
+- **Skill Only (~45 KB, ~1s — photo/GIF theme synthesizer with zero built-in presets)**:
+  - Windows (PowerShell): `irm https://raw.githubusercontent.com/haruna-AIdev/antigravity-theme-craft/main/scripts/install.cjs | node - --from-github --skill-only`
+  - macOS / Linux: `curl -fsSL https://raw.githubusercontent.com/haruna-AIdev/antigravity-theme-craft/main/scripts/install.cjs | node - --from-github --skill-only`
 
 ### B. Already inside a local clone
 
 ```bash
-node scripts/install.cjs
+node scripts/install.cjs          # Full 15 themes + skill (safe upgrade: preserves custom themes)
+node scripts/install.cjs --lite   # Lite 7 themes (~650 KB) + skill
 # Or using Python 3 + Pillow:
 python scripts/deploy_local.py
 ```
-
-*(Want only the local image/GIF synthesizer skill with zero built-in themes? Run `node scripts/install.cjs --skill-only`.)*
 
 ## Step 2: Verify Deployment
 

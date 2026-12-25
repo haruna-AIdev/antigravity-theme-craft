@@ -11,7 +11,7 @@ const DISPLAY_NAME = 'Antigravity Theme Craft';
 const DEFAULT_REPO = 'haruna-AIdev/antigravity-theme-craft';
 const DEFAULT_REF = 'main';
 
-const EXPECTED_THEMES = [
+const ALL_THEMES = [
   '01-kyoto-pixel-rain.json',
   '02-citypop-highway.json',
   '03-nordic-hearth.json',
@@ -29,31 +29,52 @@ const EXPECTED_THEMES = [
   '15-james-webb-nebula.json',
 ];
 
-const CORE_FILES = [
-  'plugin.json',
-  'README.md',
-  'assets/logo.svg',
+// Curated Lite starter pack (~650 KB total!): 5 Dark + 2 Light crisp animated themes + full theme-craft skill.
+const LITE_THEMES = [
+  '01-kyoto-pixel-rain.json',
+  '02-citypop-highway.json',
+  '03-nordic-hearth.json',
+  '04-retro-phosphor-crt.json',
+  '05-braun-te-field.json',
+  '10-espresso-film.json',
+  '11-linen-daylight.json',
+];
+
+const BUILTIN_THEME_SET = new Set(ALL_THEMES);
+
+const SKILL_FILES = [
   'skills/theme-craft/SKILL.md',
   'skills/theme-craft/scripts/compose_theme.py',
   'skills/theme-craft/scripts/generate_procedural.py',
 ];
 
+const CORE_FILES = [
+  'plugin.json',
+  'README.md',
+  'assets/logo.svg',
+  ...SKILL_FILES,
+];
+
 function printUsage() {
   console.log(
     [
-      'Antigravity Theme Craft - Zero-build cross-platform plugin installer',
+      'Antigravity Theme Craft - Safe, zero-build cross-platform plugin installer',
       '',
       'Usage:',
       '  node scripts/install.cjs [options]',
       `  curl -fsSL https://raw.githubusercontent.com/${DEFAULT_REPO}/${DEFAULT_REF}/scripts/install.cjs | node - --from-github`,
       '',
       'Options:',
-      '  --from-github       Download release bundle directly from GitHub',
+      '  --from-github       Download directly from GitHub (skips docs/screenshots & source archives)',
+      '  --lite              Install Lite Starter Pack (~650 KB: 7 crisp animated themes + full crafting skill)',
+      '  --skill-only        Install only the theme-craft crafting skill (~45 KB, zero built-in themes)',
       `  --ref <branch/tag>  Git branch or tag for --from-github (default: ${DEFAULT_REF})`,
-      `  --target <dir>      Target plugin directory (default: ~/.gemini/config/plugins/${PLUGIN_ID})`,
-      '  --skill-only        Install only skills/theme-craft/ into ~/.gemini/config/skills/theme-craft',
+      `  --target <dir>      Target directory (default: ~/.gemini/config/plugins/${PLUGIN_ID})`,
       '  --clean-legacy      Remove sibling ~/.gemini/config/plugins/theme-lab if present',
       '  -h, --help          Show this help message',
+      '',
+      'Upgrade safety:',
+      '  Re-running this installer NEVER deletes your custom themes or wallpaper assets in themes/ or assets/.',
     ].join('\n'),
   );
 }
@@ -61,9 +82,10 @@ function printUsage() {
 function parseArgs(argv) {
   const opts = {
     fromGitHub: false,
+    lite: false,
+    skillOnly: false,
     ref: DEFAULT_REF,
     target: path.join(os.homedir(), '.gemini', 'config', 'plugins', PLUGIN_ID),
-    skillOnly: false,
     cleanLegacy: false,
     help: false,
   };
@@ -75,6 +97,8 @@ function parseArgs(argv) {
       opts.help = true;
     } else if (arg === '--from-github') {
       opts.fromGitHub = true;
+    } else if (arg === '--lite') {
+      opts.lite = true;
     } else if (arg === '--skill-only') {
       opts.skillOnly = true;
     } else if (arg === '--clean-legacy') {
@@ -95,21 +119,26 @@ function parseArgs(argv) {
     }
   }
 
+  if (opts.lite && opts.skillOnly) {
+    throw new Error('Cannot combine --lite and --skill-only; pick one.');
+  }
   if (opts.skillOnly && !targetSpecified) {
     opts.target = path.join(os.homedir(), '.gemini', 'config', 'skills', 'theme-craft');
   }
   return opts;
 }
 
-function findLocalRepoRoot() {
+function findLocalRepoRoot(selectedThemes, skillOnly) {
   if (typeof __filename !== 'string' || __filename.startsWith('[') || !fs.existsSync(__filename)) {
     return null;
   }
   const candidate = path.resolve(path.dirname(__filename), '..');
+  const hasSkill = SKILL_FILES.every((f) => fs.existsSync(path.join(candidate, ...f.split('/'))));
+  if (!hasSkill) return null;
+  if (skillOnly) return candidate;
   const ok =
     fs.existsSync(path.join(candidate, 'plugin.json')) &&
-    fs.existsSync(path.join(candidate, 'skills', 'theme-craft', 'SKILL.md')) &&
-    EXPECTED_THEMES.every((t) => fs.existsSync(path.join(candidate, 'themes', t)));
+    selectedThemes.every((t) => fs.existsSync(path.join(candidate, 'themes', t)));
   return ok ? candidate : null;
 }
 
@@ -148,13 +177,63 @@ async function downloadBuffer(url, timeoutMs = 45000) {
   }
 }
 
-async function fetchGitHubArchive(ref, stageDir) {
+async function downloadRawFiles(ref, relPaths, stageDir, concurrency = 6) {
+  const baseUrl = `https://raw.githubusercontent.com/${DEFAULT_REPO}/${encodeURIComponent(ref)}`;
+  const queue = relPaths.slice();
+  let completed = 0;
+
+  async function worker() {
+    while (queue.length > 0) {
+      const rel = queue.shift();
+      const url = `${baseUrl}/${rel}`;
+      const buf = await downloadBuffer(url, 60000);
+      const dst = path.join(stageDir, ...rel.split('/'));
+      fs.mkdirSync(path.dirname(dst), { recursive: true });
+      fs.writeFileSync(dst, buf);
+      completed += 1;
+    }
+  }
+
+  const workers = Array.from({ length: Math.min(concurrency, Math.max(1, relPaths.length)) }, () => worker());
+  await Promise.all(workers);
+  return completed;
+}
+
+async function fetchDirectFromGitHub(ref, selectedThemes, skillOnly, stageDir) {
+  if (skillOnly) {
+    console.log(`[1/3] Downloading standalone theme-craft skill (~45 KB, ref=${ref})...`);
+    await downloadRawFiles(ref, SKILL_FILES, stageDir, 3);
+    return stageDir;
+  }
+
+  const packLabel = selectedThemes.length === LITE_THEMES.length ? 'Lite Starter Pack (7 themes, ~650 KB)' : 'Full Pack (15 themes, skipping docs/sources)';
+  console.log(`[1/3] Downloading ${packLabel} directly from GitHub (${ref})...`);
+
+  // Step 1a: fetch core files + selected theme manifests first to discover exact wallpaper asset paths
+  const initialFiles = [...CORE_FILES, ...selectedThemes.map((t) => `themes/${t}`)];
+  await downloadRawFiles(ref, initialFiles, stageDir, 6);
+
+  // Step 1b: collect referenced wallpaper assets and fetch them concurrently
+  const assetSet = new Set();
+  for (const tf of selectedThemes) {
+    const parsed = JSON.parse(fs.readFileSync(path.join(stageDir, 'themes', tf), 'utf8'));
+    for (const cfg of Object.values(parsed.wallpapers || {})) {
+      if (cfg && cfg.src && cfg.src !== 'assets/logo.svg') {
+        assetSet.add(cfg.src);
+      }
+    }
+  }
+  await downloadRawFiles(ref, Array.from(assetSet), stageDir, 6);
+  return stageDir;
+}
+
+async function fetchGitHubArchiveFallback(ref, stageDir) {
   const archiveUrl = `https://codeload.github.com/${DEFAULT_REPO}/tar.gz/${encodeURIComponent(ref)}`;
   const tgzPath = path.join(stageDir, 'bundle.tar.gz');
   const extractDir = path.join(stageDir, 'extracted');
   fs.mkdirSync(extractDir, { recursive: true });
 
-  console.log(`[1/3] Downloading ${DISPLAY_NAME} bundle (${ref}) from GitHub...`);
+  console.log(`[1/3] Falling back to GitHub archive bundle (${ref})...`);
   const buf = await downloadBuffer(archiveUrl, 120000);
   fs.writeFileSync(tgzPath, buf);
 
@@ -173,11 +252,11 @@ async function fetchGitHubArchive(ref, stageDir) {
   return path.join(extractDir, entries[0]);
 }
 
-function validateBundle(srcRoot, skillOnly) {
-  const skillMd = path.join(srcRoot, 'skills', 'theme-craft', 'SKILL.md');
-  const composePy = path.join(srcRoot, 'skills', 'theme-craft', 'scripts', 'compose_theme.py');
-  if (!fs.existsSync(skillMd) || !fs.existsSync(composePy)) {
-    throw new Error('Missing skills/theme-craft/ files.');
+function validateBundle(srcRoot, selectedThemes, skillOnly) {
+  for (const rel of SKILL_FILES) {
+    if (!fs.existsSync(path.join(srcRoot, ...rel.split('/')))) {
+      throw new Error(`Missing required skill file: ${rel}`);
+    }
   }
   if (skillOnly) return { themeCount: 0, assetPaths: [] };
 
@@ -189,7 +268,7 @@ function validateBundle(srcRoot, skillOnly) {
 
   const assetSet = new Set(['assets/logo.svg']);
   let themeCount = 0;
-  for (const tf of EXPECTED_THEMES) {
+  for (const tf of selectedThemes) {
     const tp = path.join(srcRoot, 'themes', tf);
     if (!fs.existsSync(tp)) throw new Error(`Missing theme JSON: themes/${tf}`);
     const raw = fs.readFileSync(tp);
@@ -217,29 +296,38 @@ function copyFile(src, dst) {
   return fs.statSync(dst).size;
 }
 
-function deployPlugin(srcRoot, targetRoot, assetPaths) {
-  for (const sub of ['themes', 'assets', 'skills']) {
-    const p = path.join(targetRoot, sub);
-    if (fs.existsSync(p)) fs.rmSync(p, { recursive: true, force: true });
-  }
+function findPreservedCustomThemes(targetRoot) {
+  const themesDir = path.join(targetRoot, 'themes');
+  if (!fs.existsSync(themesDir)) return [];
+  return fs
+    .readdirSync(themesDir)
+    .filter((f) => f.endsWith('.json') && !BUILTIN_THEME_SET.has(f))
+    .sort();
+}
+
+function deployPluginSafe(srcRoot, targetRoot, selectedThemes, assetPaths) {
+  // CRITICAL UPGRADE SAFETY:
+  // Never wipe themes/ or assets/! Only write/update the built-in files from this package
+  // so any user-crafted themes & wallpapers placed in this folder are 100% preserved.
   fs.mkdirSync(targetRoot, { recursive: true });
+  const preservedBefore = findPreservedCustomThemes(targetRoot);
 
   let totalBytes = 0;
   for (const rel of CORE_FILES) {
     totalBytes += copyFile(path.join(srcRoot, ...rel.split('/')), path.join(targetRoot, ...rel.split('/')));
   }
-  for (const tf of EXPECTED_THEMES) {
+  for (const tf of selectedThemes) {
     totalBytes += copyFile(path.join(srcRoot, 'themes', tf), path.join(targetRoot, 'themes', tf));
   }
   for (const rel of assetPaths) {
     if (rel === 'assets/logo.svg') continue;
     totalBytes += copyFile(path.join(srcRoot, ...rel.split('/')), path.join(targetRoot, ...rel.split('/')));
   }
-  return totalBytes;
+
+  return { totalBytes, preservedThemes: preservedBefore };
 }
 
-function deploySkillOnly(srcRoot, targetRoot) {
-  if (fs.existsSync(targetRoot)) fs.rmSync(targetRoot, { recursive: true, force: true });
+function deploySkillOnlySafe(srcRoot, targetRoot) {
   fs.mkdirSync(targetRoot, { recursive: true });
   let totalBytes = 0;
   totalBytes += copyFile(
@@ -269,8 +357,15 @@ function checkSiblingCollisions(targetRoot, cleanLegacy) {
       const m = JSON.parse(fs.readFileSync(mp, 'utf8'));
       if (m && m.name === PLUGIN_ID) {
         if (cleanLegacy && entry === 'theme-lab') {
-          fs.rmSync(full, { recursive: true, force: true });
-          console.log(`[CLEANUP] Removed legacy dev folder: ${full}`);
+          const customInLegacy = findPreservedCustomThemes(full);
+          if (customInLegacy.length > 0) {
+            console.log(
+              `[PROTECTED] Skipped removing legacy folder ${full} because it contains custom theme(s): ${customInLegacy.join(', ')}`,
+            );
+          } else {
+            fs.rmSync(full, { recursive: true, force: true });
+            console.log(`[CLEANUP] Removed legacy dev folder: ${full}`);
+          }
         } else {
           console.log(
             `[NOTICE] Sibling plugin with same name "${PLUGIN_ID}" exists at ${full}. ` +
@@ -291,40 +386,64 @@ async function main() {
     return;
   }
 
-  const localRoot = !opts.fromGitHub ? findLocalRepoRoot() : null;
+  const selectedThemes = opts.lite ? LITE_THEMES : ALL_THEMES;
+  const localRoot = !opts.fromGitHub ? findLocalRepoRoot(selectedThemes, opts.skillOnly) : null;
   const stageDir = localRoot ? null : fs.mkdtempSync(path.join(os.tmpdir(), 'atc-install-'));
 
   try {
-    const srcRoot = localRoot || (await fetchGitHubArchive(opts.ref, stageDir));
-    if (localRoot) {
-      console.log(`[1/3] Reading prebuilt 15-theme bundle from local repository...`);
+    let srcRoot = localRoot;
+    if (srcRoot) {
+      const modeLabel = opts.skillOnly
+        ? 'standalone skill'
+        : opts.lite
+          ? 'Lite 7-theme bundle'
+          : 'full 15-theme bundle';
+      console.log(`[1/3] Reading prebuilt ${modeLabel} from local repository...`);
+    } else {
+      try {
+        srcRoot = await fetchDirectFromGitHub(opts.ref, selectedThemes, opts.skillOnly, stageDir);
+      } catch (directErr) {
+        console.log(`[NOTICE] Direct raw download failed (${directErr.message}); switching to archive fallback...`);
+        srcRoot = await fetchGitHubArchiveFallback(opts.ref, stageDir);
+      }
     }
 
-    console.log('[2/3] Validating all 15 themes, wallpaper assets, and theme-craft skill...');
-    const { themeCount, assetPaths } = validateBundle(srcRoot, opts.skillOnly);
+    const valLabel = opts.skillOnly
+      ? 'theme-craft skill files'
+      : `all ${selectedThemes.length} themes, wallpaper assets, and theme-craft skill`;
+    console.log(`[2/3] Validating ${valLabel}...`);
+    const { themeCount, assetPaths } = validateBundle(srcRoot, selectedThemes, opts.skillOnly);
 
-    console.log(`[3/3] Installing to ${opts.target} ...`);
-    const totalBytes = opts.skillOnly
-      ? deploySkillOnly(srcRoot, opts.target)
-      : deployPlugin(srcRoot, opts.target, assetPaths);
-
-    if (!opts.skillOnly) {
+    console.log(`[3/3] Installing safely to ${opts.target} (preserving any custom user themes)...`);
+    let totalBytes = 0;
+    let preservedThemes = [];
+    if (opts.skillOnly) {
+      totalBytes = deploySkillOnlySafe(srcRoot, opts.target);
+    } else {
+      const res = deployPluginSafe(srcRoot, opts.target, selectedThemes, assetPaths);
+      totalBytes = res.totalBytes;
+      preservedThemes = res.preservedThemes;
       checkSiblingCollisions(opts.target, opts.cleanLegacy);
     }
 
     const sizeLabel =
       totalBytes >= 1024 * 1024
-        ? `${(totalBytes / (1024 * 1024)).toFixed(1)} MB`
+        ? `${(totalBytes / (1024 * 1024)).toFixed(2)} MB`
         : `${(totalBytes / 1024).toFixed(1)} KB`;
     const dirName = path.basename(opts.target);
 
     console.log('');
+    if (preservedThemes.length > 0) {
+      console.log(`[PRESERVED] Kept ${preservedThemes.length} custom user theme(s) untouched: ${preservedThemes.join(', ')}`);
+    }
     if (opts.skillOnly) {
       console.log(`Installed standalone theme-craft skill (${sizeLabel}) -> ${opts.target}`);
+      console.log('Drop any photo, artwork, or GIF in Antigravity chat to craft a custom theme!');
     } else {
-      console.log(`Installed ${DISPLAY_NAME} (${themeCount} themes + skill, ${sizeLabel}) -> ${opts.target}`);
+      const tier = opts.lite ? 'Lite Starter Pack' : 'Full Pack';
+      console.log(`Installed ${DISPLAY_NAME} ${tier} (${themeCount} themes + skill, ${sizeLabel}) -> ${opts.target}`);
       console.log(`Open in Antigravity: customization://${dirName}`);
-      console.log('Then click Apply on any of the 15 presets under Themes, or drop any image/GIF in chat!');
+      console.log('Then click Apply on any preset under Themes, or drop any image/GIF in chat!');
     }
   } finally {
     if (stageDir) {

@@ -12,13 +12,14 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-2563EB.svg)](./LICENSE)
 [![Platform: Win / macOS / Linux](https://img.shields.io/badge/Platform-Win%20%7C%20macOS%20%7C%20Linux-0F172A.svg)](#一键安装)
-[![一键安装](https://img.shields.io/badge/安装方式-一行命令搞定-16A34A.svg)](#一键安装)
+[![精简包仅 687 KB](https://img.shields.io/badge/精简安装-687%20KB%20%7C%203秒搞定-16A34A.svg)](#一键安装)
 [![Google Antigravity 原生主题](https://img.shields.io/badge/Google%20Antigravity-官方原生主题-4F46E5.svg)](#为什么强调纯走官方原生机制和其他项目怎么选)
+[![GitHub Stars](https://img.shields.io/github/stars/haruna-AIdev/antigravity-theme-craft?style=social)](https://github.com/haruna-AIdev/antigravity-theme-craft/stargazers)
 
 <p align="center">
-  <img src="./docs/screenshots/showcase-pixel-hardware.gif" alt="Google Antigravity 动态壁纸轮播演示：京都像素雨夜、复古海滨公路、北欧雪夜壁炉、博朗银灰硬件面板" width="100%" />
+  <img src="./docs/screenshots/hero-photo-to-theme.gif" alt="Google Antigravity 原图变主题全流程演示：上传安乐冈花火原图、自动配色生成、微风动态首页与不挡字对话页切换" width="100%" />
   <br />
-  <sub><b>像素与工业硬件组轮播</b>：依次展示 <b>01 京都像素雨夜</b>、<b>02 复古海滨公路</b>、<b>03 北欧雪夜壁炉</b> 与 <b>05 博朗银灰面板</b>，纯官方原生动态壁纸，正文与宽表格零遮挡。</sub>
+  <sub><b>发一张原图，几秒钟变成不挡字的动态主题</b>：直接拖进聊天框 → 自动提取配色与微风动效 → 生成<b>动态首页</b> → 切进<b>对话页</b>自动铺柔纱留白，正文与宽表格清清楚楚。（注：示例二次元角色图仅作个人玩法演示，未打包进公开仓库。）</sub>
   <br />
   <a href="./docs/showcase-demo.mp4"><b>▶ 点击观看 34 秒完整配乐演示视频（首页切对话页 + 传图两秒生成新主题全过程）</b></a>
 </p>
@@ -50,7 +51,15 @@ Google Antigravity 已经原生支持 `/theme` 换主题，但如果直接用官
 
 ## 1. 自带 15 套现成动态主题，装完直接用
 
-装完插件后，15 套不同风格的动态主题会自动出现在 Antigravity 的主题列表里，点 **Apply** 就能立刻换上。
+装完插件后，15 套不同风格的动态主题（如果选 687 KB 精简包则为 7 套轻量精选主题）会自动出现在 Antigravity 的主题列表里，点 **Apply** 就能立刻换上。
+
+### 像素与工业硬件组（已含在 687 KB `--lite` 精简包内）
+
+<p align="center">
+  <img src="./docs/screenshots/showcase-pixel-hardware.gif" alt="Google Antigravity 动态壁纸轮播演示：京都像素雨夜、复古海滨公路、北欧雪夜壁炉、博朗银灰硬件面板" width="96%" />
+  <br />
+  <sub>依次演示：<b>01 京都像素雨夜</b>、<b>02 复古海滨公路</b>、<b>03 北欧雪夜壁炉</b> 与 <b>05 博朗银灰面板</b>，纯官方原生动态壁纸，正文与宽表格零遮挡。</sub>
+</p>
 
 ### 极光与流光光学组
 
@@ -131,31 +140,61 @@ Google Antigravity 已经原生支持 `/theme` 换主题，但如果直接用官
 
 <a id="一键安装"></a>
 
-## 一键安装（30 秒搞定）
+## 一键安装（精简版 3 秒 / 完整版 30 秒）
 
-**前置要求**：已安装 Google Antigravity 桌面端（`v2.43.0+`）和 **Node.js 18+**。*（如果后续要用自己的本地图片/GIF 生成新主题，电脑上需要 Python 3 和 `pip install pillow`。）*
+### 使用环境要求
+
+| 你想用的功能 | 需要的环境 | 说明 |
+| :--- | :--- | :--- |
+| **直接换现成主题**（精简 7 套或完整 15 套） | **Google Antigravity 桌面客户端**（`v2.43.0+`）+ **Node.js 18+**（Windows / macOS / Linux） | **不需要装 Python**，直接用一行命令装完就能切皮肤（如果电脑只有 Python 也可克隆后运行 `python scripts/deploy_local.py`）。 |
+| **发自己的图片或 GIF 生成专属主题** | 额外需要 **Python 3.10+** 和 **`Pillow`**（`pip install pillow`） | 全程在本地合成图片，你的照片和二次元原图不会上传到任何第三方服务器。 |
+| **不支持的环境** | 浏览器网页版会话 | 自定义动态壁纸仅支持 Google Antigravity 桌面客户端。 |
+
+### 三档安装包按需选择（全部直连下载，不拉文档大包）
+
+| 版本 | 下载体积 | 实测耗时 | 包含内容 |
+| :--- | :-: | :-: | :--- |
+| **精简起步版（`--lite`，推荐尝鲜）** | **约 687 KB** | **约 3 秒** | **7 套轻量高清深浅动态主题**（像素雨夜、复古公路、雪夜壁炉、CRT、博朗银灰、暗房散景、亚麻日光）+ **完整发图做主题技能** |
+| **完整全量版（默认）** | **约 41 MB** | **约 20～40 秒** | **全部 15 套预制动态主题**（额外含液态丝绸、冰岛极光、瑞士等高线、包豪斯、北斋、莫奈、宋画、韦伯星云）+ **完整发图做主题技能** |
+| **纯技能极简版（`--skill-only`）** | **约 69 KB** | **约 1 秒** | 只要发图/说话做新主题的技能，不带预制皮肤 |
+
+> **重装安全保障**：后续重复运行安装命令升级插件时，**绝不会删除你自己在本地生成或放进去的自定义主题与壁纸**；同时通过技能新做的个人主题默认会存到独立的 `my-custom-themes` 插件目录，和内置主题包彻底隔离。
 
 ### 方法一：直接让 AI 帮你装（最省事）
 
 把下面这句话**连同 GitHub 链接一起**直接发给 Antigravity（或 Claude Code / Cursor / Codex）：
 
 ```text
-请帮我安装 GitHub 上这个主题插件，装完给我打开链接：https://github.com/haruna-AIdev/antigravity-theme-craft
+请帮我安装 GitHub 上这个主题插件（先装精简版就行），装完给我打开链接：https://github.com/haruna-AIdev/antigravity-theme-craft
 ```
 
 > **实测提示**：发给 AI 时请务必带上完整仓库链接，目前如果只说一句“我要装 theme craft”不带地址，搜索引擎和插件市场还搜不到本仓库，容易找不到或装错别家的插件。
 
 ### 方法二：终端一行命令直接装
 
-**Windows（PowerShell）：**
+**精简起步版（约 687 KB，3 秒装完：7 套主题 + 完整发图做主题技能）：**
+
+Windows（PowerShell）：
+```powershell
+irm https://raw.githubusercontent.com/haruna-AIdev/antigravity-theme-craft/main/scripts/install.cjs | node - --from-github --lite
+```
+macOS / Linux（终端）：
+```bash
+curl -fsSL https://raw.githubusercontent.com/haruna-AIdev/antigravity-theme-craft/main/scripts/install.cjs | node - --from-github --lite
+```
+
+**完整 15 套全量版（约 41 MB：15 套全部主题 + 完整技能）：**
+
+Windows（PowerShell）：
 ```powershell
 irm https://raw.githubusercontent.com/haruna-AIdev/antigravity-theme-craft/main/scripts/install.cjs | node - --from-github
 ```
-
-**macOS / Linux（终端）：**
+macOS / Linux（终端）：
 ```bash
 curl -fsSL https://raw.githubusercontent.com/haruna-AIdev/antigravity-theme-craft/main/scripts/install.cjs | node - --from-github
 ```
+
+*（如果只要 69 KB 的发图做主题技能、不要现成皮肤，把命令末尾的 `--lite` 换成 `--skill-only` 即可。）*
 
 ### 装完怎么切换主题？
 
@@ -204,6 +243,10 @@ curl -fsSL https://raw.githubusercontent.com/haruna-AIdev/antigravity-theme-craf
 - **公版图源、完整生成脚本与发布长文**：见 [sources/cc0/ATTRIBUTION.md](./sources/cc0/ATTRIBUTION.md)、[AGENTS.md](./AGENTS.md)、[CHANGELOG.md](./CHANGELOG.md) 以及 [中文发布长文](./docs/launch-article-zh.md) / [English Article](./docs/launch-article-en.md)。
 
 </details>
+
+## 觉得好用欢迎点个 Star
+
+如果这 15 套现成皮肤或者「发图自动生成不挡字主题」帮你省下了十几轮折腾，欢迎随手给仓库点个 **Star**，既方便后续回来拉取更新，也能让更多 Google Antigravity 用户搜到它。有想要的主题风格或踩坑反馈，直接提 [Issue](https://github.com/haruna-AIdev/antigravity-theme-craft/issues) 告诉我。
 
 ## 同作者其他开源项目
 

@@ -12,13 +12,14 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-2563EB.svg)](./LICENSE)
 [![Platform: Win / macOS / Linux](https://img.shields.io/badge/Platform-Win%20%7C%20macOS%20%7C%20Linux-0F172A.svg)](#install)
-[![One-Line Install](https://img.shields.io/badge/Install-One%20Line-16A34A.svg)](#install)
+[![Lite Pack: 687 KB](https://img.shields.io/badge/Lite%20Install-687%20KB%20%7C%203s-16A34A.svg)](#install)
 [![Google Antigravity Native Theme](https://img.shields.io/badge/Google%20Antigravity-Official%20Native%20Theme-4F46E5.svg)](#why-official-native-matters--how-it-compares)
+[![GitHub Stars](https://img.shields.io/github/stars/haruna-AIdev/antigravity-theme-craft?style=social)](https://github.com/haruna-AIdev/antigravity-theme-craft/stargazers)
 
 <p align="center">
-  <img src="./docs/screenshots/showcase-pixel-hardware.gif" alt="Live animated Google Antigravity showcase cycling Kyoto Pixel Rain, City Pop Highway, Nordic Hearth, and Braun / TE Field" width="100%" />
+  <img src="./docs/screenshots/hero-photo-to-theme.gif" alt="Full photo-to-theme workflow inside Google Antigravity: drop any original photo, auto-craft in seconds, get a live animated Home screen and a spotless reading-safe Chat screen" width="100%" />
   <br />
-  <sub><b>Pixel &amp; Industrial Hardware showcase</b> inside Google Antigravity: <b>01 Kyoto Pixel Rain</b>, <b>02 City Pop Highway</b>, <b>03 Nordic Hearth</b>, and <b>05 Braun / TE Field</b> — 100% native animated themes with a spotless wide-table reading center.</sub>
+  <sub><b>Drop any photo → living native theme in seconds</b>: original artwork attached in chat → automatic color palette, subtle breeze motion, animated <b>Home</b> screen, and a <b>reading-safe Chat</b> view where wide tables &amp; code stay crystal clear. <i>(Personal demo artwork only — not bundled in the public repo.)</i></sub>
   <br />
   <a href="./docs/showcase-demo.mp4"><b>▶ Watch the 34s Full Video Demo with Original BGM (Home ↔ Chat Switching &amp; Drop-Any-Image Synthesis)</b></a>
 </p>
@@ -50,7 +51,15 @@ Here is the author's real before-and-after making a custom **Hachiware** theme �
 
 ## 1. 15 Ready-to-Use Animated Themes
 
-Install once and all 15 built-in themes show up under **Themes → Apply**.
+Install once and all 15 built-in themes (or 7 ultra-light themes with `--lite`) show up under **Themes → Apply**.
+
+### Pixel & Industrial Hardware *(Included in 687 KB `--lite` Starter Pack)*
+
+<p align="center">
+  <img src="./docs/screenshots/showcase-pixel-hardware.gif" alt="Live animated Google Antigravity showcase cycling Kyoto Pixel Rain, City Pop Highway, Nordic Hearth, and Braun / TE Field" width="96%" />
+  <br />
+  <sub>Shown above: <b>01 Kyoto Pixel Rain</b>, <b>02 City Pop Highway</b>, <b>03 Nordic Hearth</b>, and <b>05 Braun / TE Field</b> — 100% native animated themes with a spotless wide-table reading center.</sub>
+</p>
 
 ### Shaders & Optical Flow
 
@@ -131,31 +140,61 @@ Drop a painting or photo — tested here with Van Gogh's *Almond Blossom* (not o
 
 <a id="install"></a>
 
-## Install (30 Seconds)
+## Install (3 Seconds Lite / 30 Seconds Full)
 
-**Requirement:** Google Antigravity Desktop App (`v2.43.0+`) + **Node.js 18+**. *(For crafting themes from your own local images/GIFs, Python 3 + `pip install pillow` is used locally.)*
+### Environment Requirements
+
+| What You Want to Do | Required Environment | Notes |
+| :--- | :--- | :--- |
+| **Use built-in themes** (`--lite` or Full 15) | **Google Antigravity Desktop** (`v2.43.0+`) + **Node.js 18+** (Windows / macOS / Linux) | **Python is NOT required** just to use the ready-made themes (or use `python scripts/deploy_local.py` without Node.js). |
+| **Craft custom themes from your own photo / GIF** | Adds **Python 3.10+** + **`Pillow`** (`pip install pillow`) | Runs 100% locally — your personal images never leave your machine. |
+| **Not supported** | Web/browser-only sessions | Custom wallpapers require the Google Antigravity Desktop App. |
+
+### Choose Your Package Size
+
+| Edition | Download Size | Typical Install Time | What's Included |
+| :--- | :-: | :-: | :--- |
+| **Lite Starter Pack (`--lite`, recommended first try)** | **~687 KB** | **~3 seconds** | **7 crisp Dark & Light animated themes** (`01–05`, `10–11`) + **full photo/GIF theme crafting skill** |
+| **Full Pack (default)** | **~41 MB** | **~20–40 seconds** | **All 15 curated animated themes** (adds HD Shaders, Museum paintings & NASA Nebula) + **full crafting skill** |
+| **Skill Only (`--skill-only`)** | **~69 KB** | **~1 second** | Only the photo/GIF theme crafting skill (zero built-in presets) |
+
+> **Upgrade safety:** Re-running the installer to update **never deletes** your custom themes or wallpaper assets. New custom themes crafted by the skill are saved in a separate `my-custom-themes` plugin folder by default.
 
 ### Option 1: Ask Your AI Assistant (Easiest)
 
 Send this one sentence **including the GitHub URL** to Antigravity (or Claude Code / Cursor / Codex):
 
 ```text
-Please install https://github.com/haruna-AIdev/antigravity-theme-craft for me and send me the link to open it.
+Please install https://github.com/haruna-AIdev/antigravity-theme-craft for me (Lite pack is fine to start) and send me the link to open it.
 ```
 
 > **Tip:** Always include the repository URL (`https://github.com/haruna-AIdev/antigravity-theme-craft`) — asking only for `"theme craft"` by name without the link may not match this repo in search engines yet.
 
 ### Option 2: One-Line Terminal Install
 
-**Windows (PowerShell):**
+**Lite Starter Pack (~687 KB, ~3s — 7 themes + full crafting skill):**
+
+Windows (PowerShell):
+```powershell
+irm https://raw.githubusercontent.com/haruna-AIdev/antigravity-theme-craft/main/scripts/install.cjs | node - --from-github --lite
+```
+macOS / Linux (`bash` / `zsh`):
+```bash
+curl -fsSL https://raw.githubusercontent.com/haruna-AIdev/antigravity-theme-craft/main/scripts/install.cjs | node - --from-github --lite
+```
+
+**Full 15-Theme Pack (~41 MB — all 15 themes + full crafting skill):**
+
+Windows (PowerShell):
 ```powershell
 irm https://raw.githubusercontent.com/haruna-AIdev/antigravity-theme-craft/main/scripts/install.cjs | node - --from-github
 ```
-
-**macOS / Linux (`bash` / `zsh`):**
+macOS / Linux (`bash` / `zsh`):
 ```bash
 curl -fsSL https://raw.githubusercontent.com/haruna-AIdev/antigravity-theme-craft/main/scripts/install.cjs | node - --from-github
 ```
+
+*(Want only the 69 KB crafting skill with zero built-in themes? Append `--skill-only` instead of `--lite`.)*
 
 ### How to Apply
 
@@ -201,6 +240,10 @@ Most popular Antigravity beautification mods on GitHub work by **patching local 
 - **Attributions, build scripts & launch articles**: [sources/cc0/ATTRIBUTION.md](./sources/cc0/ATTRIBUTION.md), [AGENTS.md](./AGENTS.md), [CHANGELOG.md](./CHANGELOG.md), [English Article](./docs/launch-article-en.md), [简体中文长文](./docs/launch-article-zh.md).
 
 </details>
+
+## Support & Feedback
+
+If one of the built-in themes or the drop-a-photo crafting flow saved you a dozen rounds of tweaking, consider leaving a **Star** on this repository — it helps other Antigravity users discover it and tells me which style packs to build next. Feel free to open an [Issue](https://github.com/haruna-AIdev/antigravity-theme-craft/issues) with theme requests or screenshots of what you crafted.
 
 ## More Open-Source Tools by the Same Author
 
