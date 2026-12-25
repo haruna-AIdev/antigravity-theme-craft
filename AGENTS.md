@@ -14,7 +14,7 @@ Choose the method matching how you accessed the repository:
 
 ### A. From a remote URL (no `git clone` needed; requires Node.js 18+)
 
-Choose the package size that fits the user (all modes download only needed files directly, skipping README GIFs/videos, and **never delete existing custom user themes**):
+Choose the package size that fits the user (all modes automatically download and extract the matching Release `.zip` package in pure Node.js with raw-file fallback, skipping README GIFs/videos, and **never delete existing custom user themes**):
 
 - **Lite Starter Pack (~650 KB, ~3s — 7 crisp Dark & Light animated themes + full crafting skill)**:
   - Windows (PowerShell): `irm https://raw.githubusercontent.com/haruna-AIdev/antigravity-theme-craft/main/scripts/install.cjs | node - --from-github --lite`

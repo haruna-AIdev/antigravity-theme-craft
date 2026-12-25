@@ -6,3 +6,4 @@ qa_output/
 scratch_downloads/
 .local/
 .env
+release-assets/

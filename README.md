@@ -4,7 +4,7 @@
 
 **Custom themes & animated wallpapers for Google Antigravity: comes with 15 ready-to-use animated themes, and lets you drop any image or GIF in chat (or just describe what you want) to skip AI clip-art pitfalls and automatically craft & install a brand-new theme.**
 
-15 Ready-to-Use Animated Themes | Drop Any Image or Just Ask to Craft New Themes | 100% Official Native Plugin (Never Breaks on Updates) | Windows, macOS & Linux
+15 Ready-to-Use Animated Themes | Drop Any Image or Just Ask to Craft New Themes | 100% Official Native Plugin (Not Overwritten on Routine Updates) | Windows, macOS & Linux
 
 **English** | [简体中文](./README.zh-CN.md)
 
@@ -40,7 +40,7 @@ Here is the author's real before-and-after making a custom **Hachiware** theme �
 <p align="center">
   <img src="./docs/screenshots/demo-hachiware-compare-en.png" alt="Real before-and-after comparison: direct official /theme Hachiware attempt vs final Hachiware Blue crafted with Antigravity Theme Craft" width="100%" />
   <br />
-  <sub><b>Author's real before-and-after</b>: Direct <code>/theme</code> produced stiff hand-drawn vector clip-art; Theme Craft blended real artwork &amp; animated GIF cleanly into sky-blue with a spotless reading center. <i>(Personal local demo only — copyrighted characters are not bundled in the public plugin.)</i></sub>
+  <sub><b>Author's real before-and-after (layout illustration; see live recordings above &amp; below)</b>: Direct <code>/theme</code> produced stiff hand-drawn vector clip-art; Theme Craft blended real artwork &amp; animated GIF cleanly into sky-blue with a spotless reading center. <i>(Personal local demo only — copyrighted characters are not bundled in the public plugin.)</i></sub>
 </p>
 
 **Antigravity Theme Craft** packages everything learned from avoiding those pitfalls into one plugin:
@@ -122,12 +122,14 @@ Drop a favorite character illustration or animated GIF and ask for a soft compan
   <sub>Author's actual locally crafted <b>Hachiware Blue</b> animated theme running in chat <i>(personal demo only, not distributed in the repo)</i>.</sub>
 </p>
 
-### Real Case 2 · Drop a Painting or Travel Photo (Full-Screen + Motion vs. Static Picker)
+### Real Case 2 · Drop a Painting or Travel Photo (Full-Screen Static Images Get Motion vs. Static Picker)
 
-Drop a painting or photo — tested here with Van Gogh's *Almond Blossom* (not one of the 15 presets) — and say *"Turn this into a soft light theme with subtle floating petals"*. Theme Craft extracts matching colors, softens the reading center so text and code stay clear, and outputs **both an animated version and a static version** side-by-side so you click Apply to pick your favorite:
+Drop a painting or photo — tested here with Van Gogh's *Almond Blossom* (not one of the 15 presets) — and say *"Turn this into a soft light theme with subtle floating petals"*. For **full-screen static paintings or photos**, Theme Craft extracts matching colors, softens the reading center so text and code stay clear, and outputs **both an animated version and a static version** side-by-side so you click Apply to pick your favorite *(animated GIFs and corner-companion sprites keep their native animation as a single theme)*:
 
 <p align="center">
   <img src="./docs/screenshots/demo-craft-photo-en.png" alt="Real Craft example: Van Gogh Almond Blossom turned into a full-screen light Antigravity theme with Motion and Static choices" width="100%" />
+  <br />
+  <sub>Layout illustration: full-screen static artworks automatically generate Motion and Static variants side-by-side (see top <code>hero-photo-to-theme.gif</code> for live capture).</sub>
 </p>
 
 ### What You Can Simply Say in Chat
@@ -208,11 +210,11 @@ curl -fsSL https://raw.githubusercontent.com/haruna-AIdev/antigravity-theme-craf
 
 Most popular Antigravity beautification mods on GitHub work by **patching local app files or injecting CSS through a debug port**. The real-world catch is simple: **whenever Google Antigravity auto-updates, patches can break or get overwritten**, forcing you to reinstall patches, run background scripts, or sit in a Terms-of-Service gray area.
 
-**Antigravity Theme Craft uses 100% official native Antigravity theme plugins only** — zero file patching, zero debug-port injection, zero background daemons, **never breaks when Antigravity updates**, and switches back to Default in one click.
+**Antigravity Theme Craft uses 100% official native Antigravity theme plugins only** — zero file patching, zero debug-port injection, zero background daemons, **not overwritten by routine Antigravity updates (no re-patching needed)**, and switches back to Default in one click.
 
 | Project | Native / Update-Safe? | What It Focuses On | Best For |
 | :--- | :--- | :--- | :--- |
-| **Antigravity Theme Craft (this repo)** | **100% official native plugin — never breaks on updates** | **15 ready-to-use animated themes + drop any image/GIF or ask in chat to craft new themes** | Anyone wanting polished themes *and* effortless pitfall-free custom theme crafting that survives every update |
+| **Antigravity Theme Craft (this repo)** | **100% official native plugin — not overwritten by routine app updates** | **15 ready-to-use animated themes + drop any image/GIF or ask in chat to craft new themes** | Anyone wanting polished themes *and* effortless pitfall-free custom theme crafting without re-patching after updates |
 | [`Anarcadia/chuanban-antigravity-theme-patch`](https://github.com/Anarcadia/chuanban-antigravity-theme-patch) | Debug-port CSS injection patch (requires ongoing updates; ToS gray area noted in repo) | Full Chinese UI translation, custom fonts, quiet flat skins | Users primarily wanting Chinese localization and custom typography |
 | [`erlttt0/antigravity-ascii-wallpapers`](https://github.com/erlttt0/antigravity-ascii-wallpapers) | Patches local app files (overwritten on app updates; requires re-patching) | 110 animated ASCII text-art backgrounds | Retro terminal / ASCII-art fans |
 | [`liutianba-X/antigravity-wallpaper`](https://github.com/liutianba-X/antigravity-wallpaper) / [`nimosocute/antigravity-wallpaper-engine-theme`](https://github.com/nimosocute/antigravity-wallpaper-engine-theme) | Debug-port injection / background daemon | Plays Steam Wallpaper Engine videos and 3D scenes behind Antigravity | Windows users already running Steam Wallpaper Engine |

@@ -5,6 +5,7 @@ const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const zlib = require('node:zlib');
 
 const PLUGIN_ID = 'antigravity-theme-craft';
 const DISPLAY_NAME = 'Antigravity Theme Craft';
@@ -175,6 +176,106 @@ async function downloadBuffer(url, timeoutMs = 45000) {
     const cMsg = curlErr && curlErr.stderr ? String(curlErr.stderr).trim() : curlErr.message;
     throw new Error(`Failed to download ${url} (fetch: ${fMsg}; curl: ${cMsg})`);
   }
+}
+
+function extractZipBuffer(buf, destDir) {
+  let eocd = -1;
+  const minOffset = Math.max(0, buf.length - 65557);
+  for (let i = buf.length - 22; i >= minOffset; i -= 1) {
+    if (buf.readUInt32LE(i) === 0x06054b50) {
+      eocd = i;
+      break;
+    }
+  }
+  if (eocd === -1) {
+    throw new Error('Invalid ZIP archive (missing End of Central Directory).');
+  }
+
+  const entryCount = buf.readUInt16LE(eocd + 10);
+  const cdOffset = buf.readUInt32LE(eocd + 16);
+  let offset = cdOffset;
+  let extractedFiles = 0;
+
+  for (let idx = 0; idx < entryCount; idx += 1) {
+    if (offset + 46 > buf.length || buf.readUInt32LE(offset) !== 0x02014b50) {
+      throw new Error('Corrupt ZIP central directory.');
+    }
+    const method = buf.readUInt16LE(offset + 10);
+    const compSize = buf.readUInt32LE(offset + 20);
+    const uncompSize = buf.readUInt32LE(offset + 24);
+    const nameLen = buf.readUInt16LE(offset + 28);
+    const extraLen = buf.readUInt16LE(offset + 30);
+    const commentLen = buf.readUInt16LE(offset + 32);
+    const localOffset = buf.readUInt32LE(offset + 42);
+    const rawName = buf.subarray(offset + 46, offset + 46 + nameLen).toString('utf8');
+    offset += 46 + nameLen + extraLen + commentLen;
+
+    const cleanName = rawName.replace(/\\/g, '/').replace(/^\/+/, '');
+    if (!cleanName || cleanName.endsWith('/')) continue;
+    const parts = cleanName.split('/').filter(Boolean);
+    if (parts.some((part) => part === '..' || part === '.')) {
+      throw new Error(`Unsafe ZIP entry path: ${rawName}`);
+    }
+
+    if (localOffset + 30 > buf.length || buf.readUInt32LE(localOffset) !== 0x04034b50) {
+      throw new Error(`Corrupt ZIP local header for ${cleanName}`);
+    }
+    const lhNameLen = buf.readUInt16LE(localOffset + 26);
+    const lhExtraLen = buf.readUInt16LE(localOffset + 28);
+    const dataStart = localOffset + 30 + lhNameLen + lhExtraLen;
+    const compData = buf.subarray(dataStart, dataStart + compSize);
+
+    let out;
+    if (method === 0) {
+      out = compData;
+    } else if (method === 8) {
+      out = zlib.inflateRawSync(compData);
+    } else {
+      throw new Error(`Unsupported ZIP compression method ${method} for ${cleanName}`);
+    }
+    if (out.length !== uncompSize) {
+      throw new Error(`Size mismatch extracting ${cleanName}`);
+    }
+
+    const dst = path.join(destDir, ...parts);
+    fs.mkdirSync(path.dirname(dst), { recursive: true });
+    fs.writeFileSync(dst, out);
+    extractedFiles += 1;
+  }
+
+  if (extractedFiles === 0) {
+    throw new Error('ZIP archive contained no files.');
+  }
+  return extractedFiles;
+}
+
+async function fetchReleaseZipFromGitHub(ref, opts, stageDir) {
+  const isDefaultMain = ref === DEFAULT_REF;
+  const isVersionTag = /^v\d+\.\d+\.\d+/.test(ref);
+  if (!isDefaultMain && !isVersionTag) {
+    return null;
+  }
+
+  const assetName = opts.skillOnly
+    ? 'antigravity-theme-craft-skill-only.zip'
+    : opts.lite
+      ? 'antigravity-theme-craft-lite.zip'
+      : 'antigravity-theme-craft-full.zip';
+  const packLabel = opts.skillOnly
+    ? 'standalone theme-craft skill (~20 KB)'
+    : opts.lite
+      ? 'Lite Starter Pack (7 themes, ~650 KB)'
+      : 'Full Pack (15 themes, ~40 MB)';
+
+  const releaseUrl = isDefaultMain
+    ? `https://github.com/${DEFAULT_REPO}/releases/latest/download/${assetName}`
+    : `https://github.com/${DEFAULT_REPO}/releases/download/${encodeURIComponent(ref)}/${assetName}`;
+
+  console.log(`[1/3] Downloading ${packLabel} release package from GitHub...`);
+  const timeoutMs = opts.lite || opts.skillOnly ? 45000 : 120000;
+  const zipBuf = await downloadBuffer(releaseUrl, timeoutMs);
+  extractZipBuffer(zipBuf, stageDir);
+  return stageDir;
 }
 
 async function downloadRawFiles(ref, relPaths, stageDir, concurrency = 6) {
@@ -401,10 +502,17 @@ async function main() {
       console.log(`[1/3] Reading prebuilt ${modeLabel} from local repository...`);
     } else {
       try {
-        srcRoot = await fetchDirectFromGitHub(opts.ref, selectedThemes, opts.skillOnly, stageDir);
-      } catch (directErr) {
-        console.log(`[NOTICE] Direct raw download failed (${directErr.message}); switching to archive fallback...`);
-        srcRoot = await fetchGitHubArchiveFallback(opts.ref, stageDir);
+        srcRoot = await fetchReleaseZipFromGitHub(opts.ref, opts, stageDir);
+      } catch (releaseErr) {
+        console.log(`[NOTICE] Release package unavailable (${releaseErr.message}); switching to direct file download...`);
+      }
+      if (!srcRoot) {
+        try {
+          srcRoot = await fetchDirectFromGitHub(opts.ref, selectedThemes, opts.skillOnly, stageDir);
+        } catch (directErr) {
+          console.log(`[NOTICE] Direct raw download failed (${directErr.message}); switching to archive fallback...`);
+          srcRoot = await fetchGitHubArchiveFallback(opts.ref, stageDir);
+        }
       }
     }
 

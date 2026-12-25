@@ -2,6 +2,14 @@
 
 All notable changes to **Antigravity Theme Craft** are documented in this file.
 
+## 1.0.3 — Single-Request Release ZIP Installer & Clearer Docs
+
+### Added
+- **Prebuilt Release ZIP Packages (`scripts/pack-release.cjs`, `scripts/install.cjs`)**: One-line remote installs now fetch and extract the matching GitHub Release ZIP (`antigravity-theme-craft-lite.zip`, `antigravity-theme-craft-full.zip`, or `antigravity-theme-craft-skill-only.zip`) in pure Node.js (`node:zlib`) with zero external unzip tools, falling back automatically to raw file downloads if needed.
+
+### Changed
+- **More Accurate Positioning & Documentation (`README.md`, `README.zh-CN.md`, `AGENTS.md`)**: Clarified that native plugins are not overwritten by routine Antigravity updates (avoiding absolute "never breaks" wording), specified that Motion + Static dual-variant generation applies to full-screen static artworks, and marked static layout comparison cards as layout illustrations alongside the live recordings.
+
 ## 1.0.2 — Real Hachiware Before/After Comparison, Procedural Text-Only Generator & Native-Safety Positioning
 
 ### Added
