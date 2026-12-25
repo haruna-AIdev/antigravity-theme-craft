@@ -19,6 +19,8 @@
   <img src="./docs/screenshots/showcase-pixel-hardware.gif" alt="Live animated Google Antigravity showcase cycling Kyoto Pixel Rain, City Pop Highway, Nordic Hearth, and Braun / TE Field" width="100%" />
   <br />
   <sub><b>Pixel &amp; Industrial Hardware showcase</b> inside Google Antigravity: <b>01 Kyoto Pixel Rain</b>, <b>02 City Pop Highway</b>, <b>03 Nordic Hearth</b>, and <b>05 Braun / TE Field</b> — 100% native animated themes with a spotless wide-table reading center.</sub>
+  <br />
+  <a href="./docs/showcase-demo.mp4"><b>▶ Watch the 34s Full Video Demo with Original BGM (Home ↔ Chat Switching &amp; Drop-Any-Image Synthesis)</b></a>
 </p>
 
 </div>
@@ -135,11 +137,13 @@ Drop a painting or photo — tested here with Van Gogh's *Almond Blossom* (not o
 
 ### Option 1: Ask Your AI Assistant (Easiest)
 
-Send this one sentence to Antigravity (or Claude Code / Cursor / Codex):
+Send this one sentence **including the GitHub URL** to Antigravity (or Claude Code / Cursor / Codex):
 
 ```text
 Please install https://github.com/haruna-AIdev/antigravity-theme-craft for me and send me the link to open it.
 ```
+
+> **Tip:** Always include the repository URL (`https://github.com/haruna-AIdev/antigravity-theme-craft`) — asking only for `"theme craft"` by name without the link may not match this repo in search engines yet.
 
 ### Option 2: One-Line Terminal Install
 

@@ -18,7 +18,9 @@
 <p align="center">
   <img src="./docs/screenshots/showcase-pixel-hardware.gif" alt="Google Antigravity 动态壁纸轮播演示：京都像素雨夜、复古海滨公路、北欧雪夜壁炉、博朗银灰硬件面板" width="100%" />
   <br />
-  <sub><b>像素与工业硬件组轮播</b>：依次展示 <b>01 京都像素雨夜</b>、<b>02 复古海滨公路</b>、<b>03 北欧雪夜壁炉</b> 与 <b>05 博朗银灰面板</b> —— 纯官方原生动态壁纸，正文与宽表格零遮挡。</sub>
+  <sub><b>像素与工业硬件组轮播</b>：依次展示 <b>01 京都像素雨夜</b>、<b>02 复古海滨公路</b>、<b>03 北欧雪夜壁炉</b> 与 <b>05 博朗银灰面板</b>，纯官方原生动态壁纸，正文与宽表格零遮挡。</sub>
+  <br />
+  <a href="./docs/showcase-demo.mp4"><b>▶ 点击观看 34 秒完整配乐演示视频（首页切对话页 + 传图两秒生成新主题全过程）</b></a>
 </p>
 
 </div>
@@ -135,11 +137,13 @@ Google Antigravity 已经原生支持 `/theme` 换主题，但如果直接用官
 
 ### 方法一：直接让 AI 帮你装（最省事）
 
-把下面这句话直接发给 Antigravity（或 Claude Code / Cursor / Codex）：
+把下面这句话**连同 GitHub 链接一起**直接发给 Antigravity（或 Claude Code / Cursor / Codex）：
 
 ```text
 请帮我安装 GitHub 上这个主题插件，装完给我打开链接：https://github.com/haruna-AIdev/antigravity-theme-craft
 ```
+
+> **实测提示**：发给 AI 时请务必带上完整仓库链接，目前如果只说一句“我要装 theme craft”不带地址，搜索引擎和插件市场还搜不到本仓库，容易找不到或装错别家的插件。
 
 ### 方法二：终端一行命令直接装
 
