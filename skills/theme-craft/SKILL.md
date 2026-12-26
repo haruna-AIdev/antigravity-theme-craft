@@ -41,7 +41,10 @@ Before writing or linking:
    - Locate the image file path (from the attached file, workspace, or path provided). Check that Python 3 + `Pillow` is installed (`python -c "import PIL"`); if `Pillow` is missing, inform the user and install or run `python -m pip install pillow` once approved.
    - **Never ask the user to choose technical modes (`full-bleed-veil` vs `edge-diorama` or `breeze` vs `shimmer`).** Judge the best route automatically and target `~/.gemini/config/plugins/my-custom-themes` (`--new-plugin --plugin-name my-custom-themes`):
      - **Static painting / photo / landscape / artwork** -> run `scripts/compose_theme.py` with `--mode auto --layout auto --motion auto --both-variants` so Antigravity generates **BOTH a gentle Living Motion edition (`<id>`) and a Serene Static HD edition (`<id>-static`)** side-by-side inside `my-custom-themes`.
-     - **Animated GIF / WebP / small pixel sprite** -> preserve native animation cleanly with `--mode auto --layout auto --fps 24` (small sprites/characters automatically tuck into the table-safe left outer pocket `edge-diorama`; widescreen ambient loops use `full-bleed-veil`).
+     - **Cute character / anime sticker / pet / mascot in pastel storybook cloud style** (e.g., user asks for "晴空云朵 / 柔云背景 / 飘落树叶 / 花瓣 / 音符 / 水蜜桃 / 星星 / 右下角探头", or drops a cute sticker/screenshot/GIF) -> run `scripts/compose_theme.py` with `--layout edge-diorama --sky-clouds --motifs leaves|petals|notes|peach|sparkles` plus any requested `--bg` and `--accent` hex colors:
+       - Works seamlessly on **both static screenshots and animated GIFs** at crisp HD `1280×720` (static inputs automatically get a smooth 48-frame floating-motif animation!).
+       - **Bottom-right peeking portrait**: if the user attached a 2nd peeking image, pass `--peek <img2>`. If the user only attached 1 image and asked for a bottom-right peeking face ("右下角探头"), first use `image-generator` (when available) to draw a clean pastel-outlined peeking close-up of the same character rising from the bottom-right corner on the exact theme `--bg` color and pass it to `--peek`; if image generation is unavailable, pass `--peek-from-input` as a zero-fail fallback.
+     - **Animated GIF / WebP / small pixel sprite** -> preserve native animation cleanly with `--mode auto --layout auto --fps 24` (small sprites/characters automatically tuck into the table-safe left outer pocket `edge-diorama`; widescreen ambient loops use `full-bleed-veil`; only tiny `<=128px` pixel sprites auto-enable `pixelated`).
    - Immediately send `[My Custom Themes](customization://my-custom-themes)` inviting the user to open **Themes**, click **Apply** on both variants to compare live on Home + Chat, and tell you which one to keep.
    - Once the user picks their favorite, remove the rejected `.json` and its `.webp` assets from `my-custom-themes` so the preset list stays clean.
 
@@ -97,6 +100,14 @@ python "<skill_dir>/scripts/compose_theme.py" `
   --mode auto --layout auto --motion auto --both-variants `
   --target-plugin "$HOME/.gemini/config/plugins/<dir>"
 
+# Cute character / sticker / screenshot -> Pastel sunlit cloud sky + floating motifs + bottom-right peek (HD 1280x720 animated WebP)
+python "<skill_dir>/scripts/compose_theme.py" `
+  --input "path/to/character.png" --peek "path/to/peek.png" `
+  --id "pastel-sky-character" --label "Pastel Sky Character" `
+  --mode light --layout edge-diorama --sky-clouds --motifs leaves `
+  --bg "#D5E5FC" --accent "#2672CE" `
+  --target-plugin "$HOME/.gemini/config/plugins/my-custom-themes" --new-plugin --plugin-name my-custom-themes
+
 # Animated GIF -> Auto-route table-safe loop (preserves native animation at 24fps)
 python "<skill_dir>/scripts/compose_theme.py" `
   --input "path/to/loop.gif" `
@@ -106,9 +117,12 @@ python "<skill_dir>/scripts/compose_theme.py" `
 ```
 
 Key tuning flags:
+- `--sky-clouds` — renders a procedural sunlit pastel cloud sky (Home top band + whisper-soft Chat upper-left corner wash) with luminous halo framing.
+- `--motifs none|leaves|petals|notes|peach|sparkles` — adds smooth animated hand-drawn storybook motifs flanking the Home character and tucked safely in Chat's top-left sky corner (animates smoothly even on static screenshots!).
+- `--peek <path>` / `--peek-from-input` — adds a table-safe bottom-right peeking portrait with automatic outer-background harmonization (protects white faces inside character outlines!).
 - `--veil-center 0.935 --veil-edge 0.50` — higher values soften the background further.
 - `--home-blend 0.24` — adjusts how softly the Home image melts into the page background.
-- `--motion auto|none|breeze|shimmer|mist|stardust` — overrides the living micro-motion style.
+- `--motion auto|none|breeze|shimmer|mist|stardust` — overrides the living micro-motion style for `full-bleed-veil`.
 - `--bg "#RRGGBB"` / `--accent "#RRGGBB"` — locks base or accent color with automatic WCAG AA/AAA contrast enforcement.
 
 ---

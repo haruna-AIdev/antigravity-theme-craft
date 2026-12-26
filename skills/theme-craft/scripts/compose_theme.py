@@ -18,12 +18,13 @@ skill gives the complete Pillow-only theme pipeline with:
 from __future__ import annotations
 
 import argparse
+from collections import deque
 import colorsys
 import json
 import math
 import random
 from pathlib import Path
-from PIL import Image, ImageEnhance, ImageOps
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps
 
 
 # ---------------------------------------------------------------------------
@@ -329,6 +330,434 @@ def make_oval_vignette_mask(w: int, h: int, soft_margin: float = 0.24) -> Image.
     return m
 
 
+# ---------------------------------------------------------------------------
+# Procedural Sunlit Pastel Cloud Sky & Hand-Drawn Storybook Motifs (Zero IP)
+# ---------------------------------------------------------------------------
+
+def _pastel_sky_palette(bg: tuple[int, int, int], is_dark: bool):
+    bh, bl, bs = colorsys.rgb_to_hls(bg[0] / 255.0, bg[1] / 255.0, bg[2] / 255.0)
+    if not is_dark:
+        sky_tint = hsl_to_rgb(bh, clamp(bs * 1.18 + 0.06, 0.22, 0.82), clamp(bl - 0.055, 0.78, 0.90))
+        cloud_white = mix_rgb((255, 255, 255), bg, 0.10)
+        home_glow = mix_rgb((255, 255, 255), bg, 0.30)
+        lighter_chat = mix_rgb((255, 255, 255), bg, 0.44)
+    else:
+        sky_tint = hsl_to_rgb(bh, clamp(bs * 1.25 + 0.08, 0.24, 0.65), clamp(bl + 0.075, 0.10, 0.22))
+        cloud_white = hsl_to_rgb(bh, clamp(bs * 0.60, 0.10, 0.35), clamp(bl + 0.18, 0.20, 0.34))
+        home_glow = hsl_to_rgb(bh, clamp(bs * 0.75, 0.12, 0.40), clamp(bl + 0.11, 0.14, 0.26))
+        lighter_chat = hsl_to_rgb(bh, clamp(bs * 0.60, 0.08, 0.32), clamp(bl + 0.06, 0.10, 0.20))
+    return sky_tint, cloud_white, home_glow, lighter_chat
+
+
+def _build_procedural_cloud_map(w: int, sh: int, seed: int = 42) -> Image.Image:
+    """Pure-Pillow sunlit anime cumulus cloud luminance map (zero external files)."""
+    gw, gh = 160, max(48, int(round(160 * sh / float(w))))
+    grid = Image.new("L", (gw, gh), 0)
+    px = grid.load()
+
+    # Deterministic multi-octave harmonic fBM biased toward soft sunlit upper cumulus bands
+    ph = [(seed * 1.37 + k * 2.13) % 6.28318 for k in range(6)]
+    for y in range(gh):
+        ny = y / float(max(1, gh - 1))
+        # Stronger cloud puffs along upper/mid horizon (y=0.06..0.64), softer wispy ceiling above
+        band = math.exp(-((ny - 0.38) ** 2) / 0.14) * 0.65 + (1.0 - ny) * 0.35
+        for x in range(gw):
+            nx = x / float(max(1, gw - 1))
+            # Mirror-symmetric calm balance with subtle organic asymmetry
+            u = nx * 6.28318
+            v = ny * 6.28318
+            n1 = 0.50 + 0.50 * math.cos(u * 1.35 + 0.4 * math.sin(v * 0.9 + ph[0]) + ph[1])
+            n2 = 0.50 + 0.50 * math.sin(u * 2.75 - v * 1.45 + ph[2])
+            n3 = 0.50 + 0.50 * math.cos(u * 4.80 + v * 2.60 + ph[3])
+            n4 = 0.50 + 0.50 * math.sin(u * 7.60 - v * 4.20 + ph[4])
+            # Fluffy sunlit horizon banks flanking left & right and billowing softly under center
+            puff_l = math.exp(-(((nx - 0.18) / 0.26) ** 2 + ((ny - 0.36) / 0.32) ** 2))
+            puff_r = math.exp(-(((nx - 0.82) / 0.26) ** 2 + ((ny - 0.34) / 0.30) ** 2))
+            puff_c = math.exp(-(((nx - 0.50) / 0.22) ** 2 + ((ny - 0.52) / 0.22) ** 2))
+            fbm = 0.42 * n1 + 0.28 * n2 + 0.18 * n3 + 0.12 * n4
+            val = clamp(band * (0.48 * fbm + 0.52) + 0.32 * max(puff_l, puff_r) + 0.24 * puff_c - 0.28, 0.0, 1.0)
+            val = smoothstep(val)
+            px[x, y] = int(round(val * 255))
+
+    cloud_map = grid.resize((w, sh), Image.Resampling.BICUBIC)
+    cloud_map = cloud_map.filter(ImageFilter.GaussianBlur(radius=max(6, int(w * 0.011))))
+    return cloud_map
+
+
+def build_pastel_cloud_sky(
+    w: int,
+    h: int,
+    bg: tuple[int, int, int],
+    is_dark: bool,
+    fade_start: float = 0.28,
+    fade_end: float = 0.52,
+    seed: int = 42,
+) -> Image.Image:
+    sky_tint, cloud_white, _, _ = _pastel_sky_palette(bg, is_dark)
+    sh = int(round(h * 0.64))
+    cloud_map = _build_procedural_cloud_map(w, sh, seed=seed)
+    clear_sky = Image.new("RGB", (w, sh), sky_tint)
+    clouds = Image.new("RGB", (w, sh), cloud_white)
+    sky_panel = Image.composite(clouds, clear_sky, cloud_map)
+
+    base = Image.new("RGB", (w, h), bg)
+    vmask = Image.new("L", (w, sh), 255)
+    vpx = vmask.load()
+    y0 = int(h * fade_start)
+    y1 = min(sh, int(h * fade_end))
+    for y in range(sh):
+        if y <= y0:
+            a = 255
+        elif y >= y1:
+            a = 0
+        else:
+            t = 1.0 - (y - y0) / float(max(1, y1 - y0))
+            a = int(round(255 * smoothstep(t)))
+        for x in range(w):
+            vpx[x, y] = a
+    base.paste(sky_panel, (0, 0), vmask)
+    return base
+
+
+def build_chat_corner_cloud_mask(w: int, h: int) -> Image.Image:
+    m = Image.new("L", (w, h), 0)
+    px = m.load()
+    max_y = int(h * 0.44)
+    max_x = int(w * 0.36)
+    for y in range(max_y):
+        ay = smoothstep(1.0 - max(0.0, (y - h * 0.16) / max(1.0, h * 0.28)))
+        for x in range(max_x):
+            ax = smoothstep(1.0 - max(0.0, (x - w * 0.15) / max(1.0, w * 0.21)))
+            px[x, y] = int(round(220 * ax * ay))
+    return m
+
+
+def _cubic_bezier_pts(p0, p1, p2, p3, steps: int = 24):
+    pts = []
+    for i in range(steps + 1):
+        t = i / float(steps)
+        mt = 1.0 - t
+        x = mt**3 * p0[0] + 3 * mt**2 * t * p1[0] + 3 * mt * t**2 * p2[0] + t**3 * p3[0]
+        y = mt**3 * p0[1] + 3 * mt**2 * t * p1[1] + 3 * mt * t**2 * p2[1] + t**3 * p3[1]
+        pts.append((x, y))
+    return pts
+
+
+def _draw_storybook_leaf() -> Image.Image:
+    S = 256
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    outline = (92, 102, 72, 245)
+    fill_base = (188, 214, 134, 255)
+    fill_light = (224, 240, 178, 220)
+
+    # Plump storybook leaf contour (tip top-right -> rounded base bottom-left)
+    upper = _cubic_bezier_pts((62, 194), (56, 108), (112, 54), (206, 52), 28)
+    lower = _cubic_bezier_pts((206, 52), (202, 148), (146, 202), (62, 194), 28)
+    poly = upper + lower[1:]
+    d.polygon(poly, fill=fill_base)
+    # Soft sunlit upper-half highlight inside the leaf
+    hl = _cubic_bezier_pts((74, 180), (74, 118), (120, 74), (192, 66), 20) + _cubic_bezier_pts((192, 66), (144, 128), (108, 158), (74, 180), 20)
+    d.polygon(hl, fill=fill_light)
+    # Smooth thick storybook outline
+    for i in range(len(poly) - 1):
+        d.line([poly[i], poly[i + 1]], fill=outline, width=10, joint="curve")
+    # Stem & delicate central vein + 2 side veins
+    stem = _cubic_bezier_pts((38, 218), (52, 204), (58, 198), (64, 192), 10)
+    d.line(stem, fill=outline, width=9, joint="curve")
+    vein = _cubic_bezier_pts((64, 192), (108, 148), (150, 108), (192, 68), 20)
+    d.line(vein, fill=outline, width=6, joint="curve")
+    d.line([(106, 150), (96, 110)], fill=outline, width=5)
+    d.line([(106, 150), (146, 160)], fill=outline, width=5)
+    d.line([(142, 114), (134, 82)], fill=outline, width=5)
+    d.line([(142, 114), (174, 122)], fill=outline, width=5)
+    return im
+
+
+def _draw_storybook_petal(fill_rgb=(255, 214, 232), outline_rgb=(176, 98, 128)) -> Image.Image:
+    S = 256
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    outline = (*outline_rgb, 245)
+    fill = (*fill_rgb, 255)
+    inner = (*mix_rgb(fill_rgb, (255, 255, 255), 0.55), 210)
+    # Cute notched sakura petal silhouette
+    left_side = _cubic_bezier_pts((128, 214), (54, 174), (48, 92), (96, 52), 24)
+    notch_l = _cubic_bezier_pts((96, 52), (112, 46), (120, 62), (128, 76), 12)
+    notch_r = _cubic_bezier_pts((128, 76), (136, 62), (144, 46), (160, 52), 12)
+    right_side = _cubic_bezier_pts((160, 52), (208, 92), (202, 174), (128, 214), 24)
+    poly = left_side + notch_l[1:] + notch_r[1:] + right_side[1:]
+    d.polygon(poly, fill=fill)
+    d.ellipse((90, 96, 166, 176), fill=inner)
+    for i in range(len(poly) - 1):
+        d.line([poly[i], poly[i + 1]], fill=outline, width=9, joint="curve")
+    d.line([(128, 206), (128, 146)], fill=(*outline_rgb, 140), width=5)
+    return im
+
+
+def _draw_storybook_star(fill_rgb=(255, 242, 178), outline_rgb=(184, 138, 66)) -> Image.Image:
+    S = 256
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    outline = (*outline_rgb, 245)
+    fill = (*fill_rgb, 255)
+    # Four-point curved storybook twinkle star
+    c1 = _cubic_bezier_pts((128, 30), (136, 108), (148, 120), (226, 128), 20)
+    c2 = _cubic_bezier_pts((226, 128), (148, 136), (136, 148), (128, 226), 20)
+    c3 = _cubic_bezier_pts((128, 226), (120, 148), (108, 136), (30, 128), 20)
+    c4 = _cubic_bezier_pts((30, 128), (108, 120), (120, 108), (128, 30), 20)
+    poly = c1 + c2[1:] + c3[1:] + c4[1:]
+    d.polygon(poly, fill=fill)
+    for i in range(len(poly) - 1):
+        d.line([poly[i], poly[i + 1]], fill=outline, width=9, joint="curve")
+    return im
+
+
+def _draw_storybook_note(fill_rgb=(248, 206, 102), outline_rgb=(146, 98, 34), double: bool = False) -> Image.Image:
+    S = 256
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    outline = (*outline_rgb, 248)
+    fill = (*fill_rgb, 255)
+    if not double:
+        # Single playful eighth note
+        d.line([(134, 184), (134, 54)], fill=outline, width=16)
+        flag = _cubic_bezier_pts((134, 54), (186, 66), (206, 102), (176, 134), 20)
+        d.line(flag, fill=outline, width=16, joint="curve")
+        d.line([(134, 58), (134, 180)], fill=fill, width=6)
+        d.ellipse((68, 152, 142, 208), fill=fill, outline=outline, width=10)
+    else:
+        # Cheerful beamed double eighth note
+        beam = [(96, 68), (196, 48), (196, 78), (96, 98)]
+        d.polygon(beam, fill=fill, outline=outline)
+        d.line([(96, 68), (196, 48)], fill=outline, width=10)
+        d.line([(96, 98), (196, 78)], fill=outline, width=10)
+        d.line([(98, 72), (98, 188)], fill=outline, width=13)
+        d.line([(194, 52), (194, 168)], fill=outline, width=13)
+        d.ellipse((42, 160, 106, 208), fill=fill, outline=outline, width=9)
+        d.ellipse((138, 140, 202, 188), fill=fill, outline=outline, width=9)
+    return im
+
+
+def _draw_storybook_peach() -> Image.Image:
+    S = 256
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    outline = (138, 104, 136, 245)
+    body_fill = (255, 242, 244, 255)
+    blush = (255, 190, 208, 225)
+    leaf_fill = (182, 218, 166, 255)
+    # Tiny pastel leaf tucked at bottom-right of peach
+    leaf = _cubic_bezier_pts((166, 188), (204, 174), (222, 196), (204, 220), 16) + _cubic_bezier_pts((204, 220), (180, 218), (168, 204), (166, 188), 16)
+    d.polygon(leaf, fill=leaf_fill)
+    for i in range(len(leaf) - 1):
+        d.line([leaf[i], leaf[i + 1]], fill=outline, width=8, joint="curve")
+    # Plump peach silhouette with cute pointed crown at top
+    l_half = _cubic_bezier_pts((128, 44), (60, 74), (44, 154), (82, 198), 24)
+    btm = _cubic_bezier_pts((82, 198), (104, 218), (152, 218), (174, 198), 18)
+    r_half = _cubic_bezier_pts((174, 198), (212, 154), (196, 74), (128, 44), 24)
+    poly = l_half + btm[1:] + r_half[1:]
+    d.polygon(poly, fill=body_fill)
+    # Soft rosy top blush inside peach
+    d.ellipse((78, 66, 178, 158), fill=blush)
+    d.ellipse((94, 118, 164, 198), fill=(255, 244, 246, 230))
+    for i in range(len(poly) - 1):
+        d.line([poly[i], poly[i + 1]], fill=outline, width=9, joint="curve")
+    # Classic subtle peach crease curve
+    crease = _cubic_bezier_pts((128, 48), (112, 92), (110, 146), (124, 198), 18)
+    d.line(crease, fill=(*outline[:3], 175), width=6, joint="curve")
+    return im
+
+
+def _trim_rgba_sprite(im: Image.Image, pad: int = 8) -> Image.Image:
+    bbox = im.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox()
+    if not bbox:
+        return im
+    cropped = im.crop(bbox)
+    out = Image.new("RGBA", (cropped.width + 2 * pad, cropped.height + 2 * pad), (0, 0, 0, 0))
+    out.paste(cropped, (pad, pad), cropped)
+    return out
+
+
+def render_motif_sprites(motif_style: str, acc_h: float, bg: tuple[int, int, int]) -> list[Image.Image]:
+    """Return 3 RGBA sprites [left_primary, right_secondary, tiny_accent] for floating pastel animation."""
+    if motif_style == "leaves":
+        leaf = _trim_rgba_sprite(_draw_storybook_leaf())
+        return [leaf, leaf, leaf]
+    if motif_style == "petals":
+        petal = _trim_rgba_sprite(_draw_storybook_petal((255, 212, 230), (176, 94, 126)))
+        star = _trim_rgba_sprite(_draw_storybook_star((255, 244, 188), (190, 146, 78)))
+        return [petal, star, petal]
+    if motif_style == "notes":
+        bh, _, _ = colorsys.rgb_to_hls(bg[0] / 255.0, bg[1] / 255.0, bg[2] / 255.0)
+        # Mint/green palettes get cheerful trio pastel notes; cream/warm palettes get golden note + sparkle star
+        if 0.30 <= bh <= 0.52:
+            n1 = _trim_rgba_sprite(_draw_storybook_note((148, 196, 246), (62, 108, 168), double=True))
+            n2 = _trim_rgba_sprite(_draw_storybook_note((246, 164, 194), (168, 72, 110), double=False))
+            n3 = _trim_rgba_sprite(_draw_storybook_note((248, 214, 120), (156, 112, 34), double=False))
+            return [n1, n2, n3]
+        n1 = _trim_rgba_sprite(_draw_storybook_note((248, 206, 102), (146, 96, 30), double=False))
+        star = _trim_rgba_sprite(_draw_storybook_star((255, 242, 176), (174, 124, 44)))
+        return [n1, star, star]
+    if motif_style == "peach":
+        peach = _trim_rgba_sprite(_draw_storybook_peach())
+        star = _trim_rgba_sprite(_draw_storybook_star((228, 232, 255), (118, 106, 186)))
+        return [peach, star, star]
+    # sparkles (universal accent-harmonized default)
+    fill1 = hsl_to_rgb(acc_h, 0.55, 0.86)
+    out1 = hsl_to_rgb(acc_h, 0.45, 0.44)
+    fill2 = hsl_to_rgb((acc_h + 0.12) % 1.0, 0.50, 0.88)
+    out2 = hsl_to_rgb((acc_h + 0.12) % 1.0, 0.42, 0.46)
+    s1 = _trim_rgba_sprite(_draw_storybook_star(fill1, out1))
+    s2 = _trim_rgba_sprite(_draw_storybook_petal(fill2, out2))
+    return [s1, s2, s1]
+
+
+def paste_motif(canvas_rgba: Image.Image, sprite: Image.Image, size_px: int, cx: float, cy: float, angle_deg: float, opacity: float = 0.90) -> None:
+    sw = max(8, int(round(size_px)))
+    sh = max(8, int(round(size_px * sprite.height / float(sprite.width))))
+    sp = sprite.resize((sw, sh), Image.Resampling.LANCZOS)
+    sp = sp.rotate(angle_deg, resample=Image.Resampling.BICUBIC, expand=True)
+    if opacity < 1.0:
+        r, g, b, a = sp.split()
+        a = a.point(lambda v: int(round(v * opacity)))
+        sp = Image.merge("RGBA", (r, g, b, a))
+    x0 = int(round(cx - sp.width / 2.0))
+    y0 = int(round(cy - sp.height / 2.0))
+    # Clip safely if partially near edges
+    dx, dy = max(0, x0), max(0, y0)
+    sx, sy = max(0, -x0), max(0, -y0)
+    if dx < canvas_rgba.width and dy < canvas_rgba.height:
+        canvas_rgba.alpha_composite(sp, dest=(dx, dy), source=(sx, sy))
+
+
+def pad_and_ellipse_mask(src: Image.Image, pad_ratio: float = 0.08):
+    """Add gentle border-color padding around stickers/GIFs so ears/edges never clip under soft oval feathering."""
+    rgba = src.convert("RGBA")
+    w, h = rgba.size
+    pad = max(6, int(round(min(w, h) * pad_ratio)))
+    # Check if already transparent around borders
+    a_chan = rgba.getchannel("A")
+    corners_alpha = [a_chan.getpixel((2, 2)), a_chan.getpixel((w - 3, 2)), a_chan.getpixel((2, h - 3)), a_chan.getpixel((w - 3, h - 3))]
+    if min(corners_alpha) < 40:
+        padded = Image.new("RGBA", (w + 2 * pad, h + 2 * pad), (0, 0, 0, 0))
+        padded.paste(rgba, (pad, pad), rgba)
+        return padded, True
+    rgb = rgba.convert("RGB")
+    edge_samples = [rgb.getpixel((2, 2)), rgb.getpixel((w - 3, 2)), rgb.getpixel((2, h - 3)), rgb.getpixel((w - 3, h - 3))]
+    fill = tuple(int(sum(c[i] for c in edge_samples) / 4) for i in range(3))
+    padded = Image.new("RGBA", (w + 2 * pad, h + 2 * pad), (*fill, 255))
+    padded.paste(rgba, (pad, pad))
+    return padded, False
+
+
+def harmonize_peek_rgba(peek_src: Image.Image) -> Image.Image:
+    """Melt uniform outer background of a peeking portrait cleanly into alpha while protecting white faces inside outlines."""
+    rgba = peek_src.convert("RGBA")
+    w, h = rgba.size
+    a_chan = rgba.getchannel("A")
+    # Already has real transparency -> keep native alpha cleanly
+    if a_chan.getpixel((2, 2)) < 40 and a_chan.getpixel((w - 3, 2)) < 40:
+        return rgba
+
+    # Sample top-left & top-center border color to detect uniform studio/white/pastel backing
+    rgb = rgba.convert("RGB")
+    rpx = rgb.load()
+    samples = [rpx[2, 2], rpx[w // 4, 2], rpx[w // 2, 2], rpx[w - 3, 2], rpx[2, h // 4]]
+    ref = tuple(int(sum(s[i] for s in samples) / len(samples)) for i in range(3))
+    # Only run border-connected flood removal if top border looks genuinely uniform (not a busy photo)
+    max_var = max(math.hypot(s[0] - ref[0], s[1] - ref[1], s[2] - ref[2]) for s in samples)
+    if max_var > 44:
+        return rgba
+
+    tol = 40.0
+    visited = bytearray(w * h)
+    bg_mask = bytearray(w * h)
+    q = deque()
+
+    def try_push(x: int, y: int):
+        idx = y * w + x
+        if visited[idx]:
+            return
+        c = rpx[x, y]
+        if math.hypot(c[0] - ref[0], c[1] - ref[1], c[2] - ref[2]) <= tol:
+            visited[idx] = 1
+            bg_mask[idx] = 1
+            q.append((x, y))
+
+    for x in range(w):
+        try_push(x, 0)
+    for y in range(h):
+        try_push(0, y)
+        try_push(w - 1, y)
+
+    while q:
+        cx, cy = q.popleft()
+        if cx > 0:
+            try_push(cx - 1, cy)
+        if cx + 1 < w:
+            try_push(cx + 1, cy)
+        if cy > 0:
+            try_push(cx, cy - 1)
+        if cy + 1 < h:
+            try_push(cx, cy + 1)
+
+    alpha = Image.new("L", (w, h), 255)
+    apx = alpha.load()
+    for y in range(h):
+        row = y * w
+        for x in range(w):
+            if bg_mask[row + x]:
+                apx[x, y] = 0
+    alpha = alpha.filter(ImageFilter.GaussianBlur(radius=1.4))
+    out = rgba.copy()
+    out.putalpha(alpha)
+    return out
+
+
+def trim_peek_subject(rgba: Image.Image) -> tuple[Image.Image, bool]:
+    """Crop empty transparent margins around a harmonized peeking portrait so full-canvas AI outputs scale cleanly."""
+    a_chan = rgba.getchannel("A")
+    has_cutout = a_chan.getpixel((2, 2)) < 40
+    if not has_cutout:
+        return rgba, False
+    bbox = a_chan.point(lambda v: 255 if v > 20 else 0).getbbox()
+    if not bbox:
+        return rgba, False
+    x0, y0, x1, y1 = bbox
+    # Keep tiny breathing pad on top & left, flush to bottom & right if subject hugs those edges
+    pad_l = min(x0, 6)
+    pad_t = min(y0, 6)
+    pad_r = min(rgba.width - x1, 6)
+    pad_b = min(rgba.height - y1, 2)
+    return rgba.crop((x0 - pad_l, y0 - pad_t, x1 + pad_r, y1 + pad_b)), True
+
+
+def make_auto_peek_from_input(src: Image.Image) -> Image.Image:
+    """Fallback bottom-right peeking crop when user only supplies 1 character image without a separate --peek."""
+    rgba = src.convert("RGBA")
+    w, h = rgba.size
+    if w > h * 1.22:
+        # Landscape group shot: preserve full width so no character gets sliced off
+        cropped = rgba.crop((int(w * 0.02), int(h * 0.04), int(w * 0.98), h))
+    else:
+        # Portrait/square solo character: focus gently on upper-center head/face area
+        side = int(min(w, h) * 0.84)
+        x0 = max(0, (w - side) // 2)
+        y0 = max(0, int(h * 0.03))
+        cropped = rgba.crop((x0, y0, min(w, x0 + side), min(h, y0 + side)))
+    return harmonize_peek_rgba(cropped)
+
+
+def make_gaussian_ellipse_mask(w: int, h: int, inset_x: float = 0.085, inset_y: float = 0.095, blur_px: int | None = None) -> Image.Image:
+    m = Image.new("L", (w, h), 0)
+    ix = int(round(w * inset_x))
+    iy = int(round(h * inset_y))
+    ImageDraw.Draw(m).ellipse((ix, iy, max(ix + 2, w - ix), max(iy + 2, h - iy)), fill=255)
+    r = blur_px if blur_px is not None else max(12, int(round(min(w, h) * 0.085)))
+    return m.filter(ImageFilter.GaussianBlur(radius=r))
+
+
 def compose_home_frame(
     src: Image.Image,
     out_w: int,
@@ -337,27 +766,50 @@ def compose_home_frame(
     resample,
     home_blend: float = 0.24,
     layout: str = "full-bleed-veil",
+    sky_base: Image.Image | None = None,
+    is_dark: bool = False,
+    y_bob_px: float = 0.0,
 ) -> Image.Image:
-    canvas = Image.new("RGB", (out_w, out_h), bg)
-    art_rgb = Image.new("RGB", src.size, bg)
-    art_rgb.paste(src, (0, 0), src.split()[-1])
+    canvas = sky_base.copy() if sky_base is not None else Image.new("RGB", (out_w, out_h), bg)
 
-    sw, sh = art_rgb.size
-    # Portrait/square pet or character art in edge-diorama mode: frame the whole subject gently in upper-center
-    # instead of cropping off ears/head with wide cover-fit!
-    if layout == "edge-diorama" and sh >= sw * 0.78:
-        max_h = int(out_h * 0.48)
-        max_w = int(out_w * 0.42)
+    # Portrait/square sticker, pet, or character art in edge-diorama or sky-clouds mode:
+    # Frame the whole subject cleanly in upper-center above Antigravity's greeting pill!
+    if layout == "edge-diorama" or sky_base is not None:
+        padded, is_trans = pad_and_ellipse_mask(src, pad_ratio=0.075)
+        sw, sh = padded.size
+        max_h = int(out_h * (0.34 if sky_base is not None else 0.44))
+        max_w = int(out_w * (0.34 if sky_base is not None else 0.40))
         scale = min(max_w / float(sw), max_h / float(sh))
         tw, th = max(16, int(round(sw * scale))), max(16, int(round(sh * scale)))
-        fitted = art_rgb.resize((tw, th), resample)
-        fitted = Image.blend(fitted, Image.new("RGB", fitted.size, bg), clamp(home_blend * 0.65, 0.0, 0.4))
-        mask = make_oval_vignette_mask(tw, th, soft_margin=0.28)
+        fitted_rgba = padded.resize((tw, th), resample)
         px_x = (out_w - tw) // 2
-        px_y = int(out_h * 0.05)
-        canvas.paste(fitted, (px_x, px_y), mask)
+        px_y = max(int(out_h * 0.032), int(round(out_h * 0.215 - th / 2.0 + y_bob_px)))
+
+        # Luminous soft sky bloom behind the upper-center subject (clean L-mask -> ZERO gray halo!)
+        if sky_base is not None:
+            _, _, home_glow, _ = _pastel_sky_palette(bg, is_dark)
+            bloom = Image.new("L", (out_w, out_h), 0)
+            bx = int(out_w * 0.04)
+            by = int(out_h * 0.03)
+            ImageDraw.Draw(bloom).ellipse((px_x - bx, px_y - by, px_x + tw + bx, px_y + th + by), fill=150)
+            bloom = bloom.filter(ImageFilter.GaussianBlur(radius=max(24, int(out_w * 0.038))))
+            canvas = Image.composite(Image.new("RGB", (out_w, out_h), home_glow), canvas, bloom)
+
+        if is_trans:
+            canvas_rgba = canvas.convert("RGBA")
+            canvas_rgba.alpha_composite(fitted_rgba, (px_x, px_y))
+            return canvas_rgba.convert("RGB")
+
+        art_rgb = Image.new("RGB", (tw, th), bg)
+        art_rgb.paste(fitted_rgba, (0, 0), fitted_rgba.split()[-1])
+        if sky_base is None:
+            art_rgb = Image.blend(art_rgb, Image.new("RGB", (tw, th), bg), clamp(home_blend * 0.55, 0.0, 0.35))
+        mask = make_gaussian_ellipse_mask(tw, th, inset_x=0.085, inset_y=0.095)
+        canvas.paste(art_rgb, (px_x, px_y), mask)
         return canvas
 
+    art_rgb = Image.new("RGB", src.size, bg)
+    art_rgb.paste(src, (0, 0), src.split()[-1])
     band_h = int(out_h * 0.68)
     fitted = ImageOps.fit(art_rgb, (out_w, band_h), method=resample, centering=(0.5, 0.35))
     fitted = Image.blend(fitted, Image.new("RGB", fitted.size, bg), clamp(home_blend, 0.0, 0.65))
@@ -377,6 +829,63 @@ def compose_chat_full_bleed_veil(
     return Image.composite(veil_layer, fitted, veil_mask)
 
 
+def build_chat_edge_diorama_base(
+    out_w: int,
+    out_h: int,
+    bg: tuple[int, int, int],
+    is_dark: bool,
+    resample,
+    sky_clouds: bool = False,
+    peek_src: Image.Image | None = None,
+    seed: int = 42,
+) -> Image.Image:
+    """Precompute static Chat backdrop (spotless center reading well + optional corner clouds + bottom-right peek)."""
+    canvas = Image.new("RGB", (out_w, out_h), bg)
+
+    # 1. Whisper-soft upper-left cloud wash when sky_clouds is enabled
+    if sky_clouds:
+        sky_patch = build_pastel_cloud_sky(out_w, out_h, bg, is_dark, fade_start=0.16, fade_end=0.42, seed=seed)
+        tl_mask = build_chat_corner_cloud_mask(out_w, out_h)
+        canvas = Image.composite(sky_patch, canvas, tl_mask)
+
+    # 2. Optional bottom-right peeking portrait tucked safely clear of wide tables and visible on BOTH 1.42 and 16:9!
+    if peek_src is not None:
+        peek_clean, has_cutout_alpha = trim_peek_subject(harmonize_peek_rgba(peek_src))
+        pw_max = int(round(out_w * (0.35 if has_cutout_alpha else 0.28)))
+        ph_max = int(round(out_h * (0.52 if has_cutout_alpha else 0.42)))
+        psw, psh = peek_clean.size
+        pscale = min(pw_max / float(psw), ph_max / float(psh))
+        ptw, pth = max(16, int(round(psw * pscale))), max(16, int(round(psh * pscale)))
+        p_res = peek_clean.resize((ptw, pth), resample)
+
+        r_c, g_c, b_c, a_c = p_res.split()
+        p_rgb = Image.merge("RGB", (r_c, g_c, b_c))
+        if not is_dark:
+            p_rgb = Image.blend(p_rgb, Image.new("RGB", (ptw, pth), bg), 0.06 if has_cutout_alpha else 0.14)
+        else:
+            p_rgb = ImageEnhance.Brightness(p_rgb).enhance(0.92)
+
+        if has_cutout_alpha:
+            p_mask = a_c
+            px_right = min(out_w, int(round(out_w * 0.995)))
+            px_x = max(int(round(out_w * 0.62)), px_right - ptw)
+            px_y = out_h - pth
+        else:
+            p_mask = make_feather_mask(
+                ptw, pth,
+                left=max(16, int(ptw * 0.26)),
+                right=max(12, int(ptw * 0.18)),
+                top=max(16, int(pth * 0.28)),
+                bottom=max(8, int(pth * 0.08)),
+            )
+            px_right = int(round(out_w * 0.92))
+            px_x = max(int(round(out_w * 0.64)), px_right - ptw)
+            px_y = out_h - pth - int(round(out_h * 0.02))
+        canvas.paste(p_rgb, (px_x, px_y), p_mask)
+
+    return canvas
+
+
 def compose_chat_edge_diorama(
     src: Image.Image,
     out_w: int,
@@ -385,43 +894,51 @@ def compose_chat_edge_diorama(
     is_dark: bool,
     resample,
     peek_src: Image.Image | None = None,
+    base_canvas: Image.Image | None = None,
+    sky_clouds: bool = False,
 ) -> Image.Image:
-    canvas = Image.new("RGB", (out_w, out_h), bg)
-    pocket_x = int(round(out_w * 0.098))
-    pocket_w = int(round(out_w * 0.112))
-    max_h = int(round(out_h * 0.38))
+    canvas = base_canvas.copy() if base_canvas is not None else build_chat_edge_diorama_base(
+        out_w, out_h, bg, is_dark, resample, sky_clouds=sky_clouds, peek_src=peek_src
+    )
+    padded, is_trans = pad_and_ellipse_mask(src, pad_ratio=0.075)
+    sw, sh = padded.size
 
-    sw, sh = src.size
-    scale = min(pocket_w / float(sw), max_h / float(sh))
-    tw = max(8, int(round(sw * scale)))
-    th = max(8, int(round(sh * scale)))
-    resized = src.resize((tw, th), resample)
+    # Bottom-left table-safe companion pocket: centered at x=17.8% (100% visible on 1.42 & 16:9, clear of wide tables!)
+    max_w = int(round(out_w * 0.145))
+    max_h = int(round(out_h * 0.24))
+    scale = min(max_w / float(sw), max_h / float(sh))
+    tw = max(12, int(round(sw * scale)))
+    th = max(12, int(round(sh * scale)))
+    resized = padded.resize((tw, th), resample)
+
+    gx = int(round(out_w * 0.178)) - tw // 2
+    gy = int(round(out_h * 0.935)) - th
+
+    # Soft slightly lighter pastel cushion behind bottom-left companion (L-mask -> ZERO gray halo!)
+    _, _, _, lighter_chat = _pastel_sky_palette(bg, is_dark)
+    if sky_clouds:
+        glow_m = Image.new("L", (out_w, out_h), 0)
+        bx = int(out_w * 0.028)
+        by = int(out_h * 0.032)
+        ImageDraw.Draw(glow_m).ellipse((gx - bx, gy - by, gx + tw + bx, gy + th + by), fill=185)
+        glow_m = glow_m.filter(ImageFilter.GaussianBlur(radius=max(18, int(out_w * 0.032))))
+        canvas = Image.composite(Image.new("RGB", (out_w, out_h), lighter_chat), canvas, glow_m)
+
+    if is_trans:
+        c_rgba = canvas.convert("RGBA")
+        c_rgba.alpha_composite(resized, (gx, gy))
+        return c_rgba.convert("RGB")
 
     art_rgb = Image.new("RGB", (tw, th), bg)
     art_rgb.paste(resized, (0, 0), resized.split()[-1])
     if not is_dark:
-        art_rgb = Image.blend(art_rgb, Image.new("RGB", (tw, th), bg), 0.10)
+        art_rgb = Image.blend(art_rgb, Image.new("RGB", (tw, th), lighter_chat if sky_clouds else bg), 0.14)
     else:
         art_rgb = ImageEnhance.Brightness(art_rgb).enhance(0.92)
 
-    mask = make_oval_vignette_mask(tw, th, soft_margin=0.26)
-    py = out_h - th - int(round(out_h * 0.04))
-    px = pocket_x + (pocket_w - tw) // 2
-    canvas.paste(art_rgb, (px, py), mask)
-
-    # Optional bottom-right peeking character / motif tucked safely at x=79.5%..99%, y=54%..100%
-    if peek_src is not None:
-        pw_max = int(round(out_w * 0.20))
-        ph_max = int(round(out_h * 0.44))
-        psw, psh = peek_src.size
-        pscale = min(pw_max / float(psw), ph_max / float(psh))
-        ptw, pth = max(12, int(round(psw * pscale))), max(12, int(round(psh * pscale)))
-        p_res = peek_src.resize((ptw, pth), resample)
-        p_rgb = Image.new("RGB", (ptw, pth), bg)
-        p_rgb.paste(p_res, (0, 0), p_res.split()[-1])
-        p_mask = make_feather_mask(ptw, pth, left=max(8, int(ptw * 0.20)), top=max(8, int(pth * 0.20)))
-        canvas.paste(p_rgb, (out_w - ptw, out_h - pth), p_mask)
-
+    mask = make_gaussian_ellipse_mask(tw, th, inset_x=0.085, inset_y=0.10, blur_px=max(10, int(round(min(tw, th) * 0.095))))
+    mask = mask.point(lambda v: int(round(v * (0.80 if sky_clouds else 0.90))))
+    canvas.paste(art_rgb, (gx, gy), mask)
     return canvas
 
 
@@ -788,35 +1305,101 @@ def save_webp(frames: list[Image.Image], dest: Path, duration_ms: int, lossless:
 def synthesize_one(
     home_raw: list[Image.Image], chat_raw: list[Image.Image],
     home_dur: int, chat_dur: int,
-    theme_id: str, label: str, mode: str, bg: tuple[int, int, int],
+    theme_id: str, label: str, mode: str, bg: tuple[int, int, int], acc_h: float,
     seeds: dict, syntax: dict, layout: str, rendering: str,
     veil_center: float, veil_edge: float, home_blend: float,
     motion: str, plugin_dir: Path, new_plugin: bool, plugin_name: str | None,
     peek_img: Image.Image | None = None,
+    sky_clouds: bool = False,
+    motifs: str = "none",
 ) -> None:
     is_dark = mode == "dark"
     resample = Image.Resampling.NEAREST if rendering == "pixelated" else Image.Resampling.LANCZOS
+    seed_val = sum(ord(c) for c in theme_id)
 
     if rendering == "pixelated":
         out_w, out_h = 480, 270
         chat_w, chat_h = 480, 270
+    elif sky_clouds or motifs != "none":
+        # Crisp HD 1280x720 for storybook pastel cloud + motif themes (static OR animated GIFs!)
+        out_w, out_h = 1280, 720
+        chat_w, chat_h = 1280, 720
     else:
         out_w, out_h = (1280, 720) if len(home_raw) == 1 else (960, 540)
         chat_w, chat_h = (1280, 720) if len(chat_raw) == 1 else (960, 540)
 
-    home_frames = [compose_home_frame(f, out_w, out_h, bg, resample, home_blend=home_blend, layout=layout) for f in home_raw]
+    # Expand short GIF loops or static inputs when floating motifs are requested so motion is calm & seamless (~4s)
+    home_seq = list(home_raw)
+    chat_seq = list(chat_raw)
+    if motifs != "none":
+        if len(home_seq) == 1:
+            home_seq = [home_seq[0]] * 48
+            home_dur = 85
+        elif len(home_seq) < 24:
+            rep = max(2, int(math.ceil(36 / float(len(home_seq)))))
+            home_seq = (home_seq * rep)[:60]
+        if len(chat_seq) == 1:
+            chat_seq = [chat_seq[0]] * 48
+            chat_dur = 85
+        elif len(chat_seq) < 24:
+            rep = max(2, int(math.ceil(36 / float(len(chat_seq)))))
+            chat_seq = (chat_seq * rep)[:60]
+
+    home_sky_base = build_pastel_cloud_sky(out_w, out_h, bg, is_dark, seed=seed_val) if sky_clouds else None
+    is_static_home = len(home_raw) == 1
+
+    home_frames = []
+    n_h = len(home_seq)
+    for i, fr in enumerate(home_seq):
+        y_bob = math.sin(2.0 * math.pi * i / float(n_h)) * 2.5 if (is_static_home and motifs != "none") else 0.0
+        home_frames.append(
+            compose_home_frame(
+                fr, out_w, out_h, bg, resample,
+                home_blend=home_blend, layout=layout, sky_base=home_sky_base, is_dark=is_dark, y_bob_px=y_bob,
+            )
+        )
+
     if layout == "full-bleed-veil":
         veil_mask = make_reading_well_mask(chat_w, chat_h, veil_center, veil_edge)
-        chat_frames = [compose_chat_full_bleed_veil(f, chat_w, chat_h, bg, veil_mask, resample) for f in chat_raw]
+        chat_frames = [compose_chat_full_bleed_veil(f, chat_w, chat_h, bg, veil_mask, resample) for f in chat_seq]
     else:
-        chat_frames = [compose_chat_edge_diorama(f, chat_w, chat_h, bg, is_dark, resample, peek_src=peek_img) for f in chat_raw]
+        chat_base = build_chat_edge_diorama_base(
+            chat_w, chat_h, bg, is_dark, resample, sky_clouds=sky_clouds, peek_src=peek_img, seed=seed_val
+        )
+        chat_frames = [
+            compose_chat_edge_diorama(
+                f, chat_w, chat_h, bg, is_dark, resample, peek_src=None, base_canvas=chat_base, sky_clouds=sky_clouds
+            )
+            for f in chat_seq
+        ]
 
-    # Apply subtle living micro-motion onto static artwork when requested
+    # Overlay hand-drawn floating pastel motifs (leaves / petals / notes / peach / sparkles)
+    if motifs != "none":
+        m_left, m_right, m_tiny = render_motif_sprites(motifs, acc_h, bg)
+        nh = len(home_frames)
+        for i in range(nh):
+            theta = 2.0 * math.pi * (i / float(nh))
+            c_rgba = home_frames[i].convert("RGBA")
+            paste_motif(c_rgba, m_left, int(out_w * 0.036), out_w * 0.235 + math.sin(theta) * (out_w * 0.009), out_h * 0.215 + math.cos(theta) * (out_h * 0.011), -10 + math.sin(theta) * 11, 0.92)
+            paste_motif(c_rgba, m_right, int(out_w * 0.030), out_w * 0.765 + math.cos(theta) * (out_w * 0.008), out_h * 0.245 + math.sin(theta) * (out_h * 0.010), 10 + math.cos(theta) * 10, 0.88)
+            paste_motif(c_rgba, m_tiny, int(out_w * 0.021), out_w * 0.325 + math.sin(theta + 1.4) * (out_w * 0.006), out_h * 0.125 + math.cos(theta + 1.4) * (out_h * 0.008), -14 + math.sin(theta) * 9, 0.76)
+            home_frames[i] = c_rgba.convert("RGB")
+
+        nc = len(chat_frames)
+        for i in range(nc):
+            theta = 2.0 * math.pi * (i / float(nc))
+            c_rgba = chat_frames[i].convert("RGBA")
+            # Kept strictly in top-left safe pocket (x <= 20%) so center wide tables stay 100% spotless!
+            paste_motif(c_rgba, m_left, int(chat_w * 0.032), chat_w * 0.165 + math.sin(theta) * (chat_w * 0.007), chat_h * 0.175 + math.cos(theta) * (chat_h * 0.010), -10 + math.sin(theta) * 10, 0.86)
+            paste_motif(c_rgba, m_right, int(chat_w * 0.024), chat_w * 0.195 + math.cos(theta) * (chat_w * 0.005), chat_h * 0.320 + math.sin(theta) * (chat_h * 0.009), 12 + math.cos(theta) * 9, 0.78)
+            chat_frames[i] = c_rgba.convert("RGB")
+
+    # Apply subtle living micro-motion onto static artwork when requested in full-bleed-veil mode
     if motion != "none" and len(home_frames) == 1 and layout == "full-bleed-veil":
-        home_frames = apply_living_motion(home_frames[0], motion, is_chat=False, n_frames=96, seed_offset=sum(ord(c) for c in theme_id))
+        home_frames = apply_living_motion(home_frames[0], motion, is_chat=False, n_frames=96, seed_offset=seed_val)
         home_dur = 55
     if motion != "none" and len(chat_frames) == 1 and layout == "full-bleed-veil":
-        chat_frames = apply_living_motion(chat_frames[0], motion, is_chat=True, n_frames=96, seed_offset=sum(ord(c) for c in theme_id) + 17)
+        chat_frames = apply_living_motion(chat_frames[0], motion, is_chat=True, n_frames=96, seed_offset=seed_val + 17)
         chat_dur = 55
 
     assets_dir = plugin_dir / "assets"
@@ -826,8 +1409,8 @@ def synthesize_one(
 
     home_rel = f"assets/home-{theme_id}.webp"
     chat_rel = f"assets/chat-{theme_id}.webp"
-    h_sz = save_webp(home_frames, plugin_dir / home_rel, home_dur, lossless=(rendering == "pixelated" and len(home_frames) == 1), start_q=90)
-    c_sz = save_webp(chat_frames, plugin_dir / chat_rel, chat_dur, lossless=(rendering == "pixelated" and len(chat_frames) == 1), start_q=90)
+    h_sz = save_webp(home_frames, plugin_dir / home_rel, home_dur, lossless=(rendering == "pixelated" and len(home_frames) == 1), start_q=88)
+    c_sz = save_webp(chat_frames, plugin_dir / chat_rel, chat_dur, lossless=(rendering == "pixelated" and len(chat_frames) == 1), start_q=88)
 
     theme_doc = {
         "id": theme_id,
@@ -849,13 +1432,13 @@ def synthesize_one(
             "name": pname,
             "displayName": label,
             "version": "1.0.0",
-            "description": f"Custom Antigravity native /theme plugin generated with theme-craft ({layout}, motion={motion}).",
+            "description": f"Custom Antigravity native /theme plugin generated with theme-craft ({layout}, motion={motion}, motifs={motifs}).",
         }
         manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     c_fg_bg = contrast_ratio(hex_to_rgb(seeds["foreground"]), bg)
     c_pri = contrast_ratio(hex_to_rgb(seeds["primaryForeground"]), hex_to_rgb(seeds["primary"]))
-    print(f"OK synthesized [{mode}] {label} ({layout}, motion={motion})")
+    print(f"OK synthesized [{mode}] {label} ({layout}, sky_clouds={sky_clouds}, motifs={motifs}, motion={motion})")
     print(f"   home: {home_rel} ({h_sz/1024:.1f} KiB, {len(home_frames)}f, {home_dur}ms)")
     print(f"   chat: {chat_rel} ({c_sz/1024:.1f} KiB, {len(chat_frames)}f, {chat_dur}ms)")
     print(f"   WCAG: fg/bg={c_fg_bg:.1f}:1, pri={c_pri:.1f}:1, bg={seeds['background']}, primary={seeds['primary']}")
@@ -867,6 +1450,9 @@ def main() -> None:
     p.add_argument("--home", type=Path, help="Optional separate image/GIF for Home")
     p.add_argument("--chat", type=Path, help="Optional separate image/GIF for Chat")
     p.add_argument("--peek", type=Path, help="Optional second character/motif image peeking from lower-right corner in edge-diorama mode")
+    p.add_argument("--peek-from-input", action="store_true", help="Automatically craft a soft bottom-right peeking crop from --input when no --peek file is supplied")
+    p.add_argument("--sky-clouds", action="store_true", help="Render a procedural sunlit pastel cloud sky (Home top band + Chat upper-left wash) with luminous framing")
+    p.add_argument("--motifs", choices=("none", "leaves", "petals", "notes", "peach", "sparkles"), default="none", help="Add animated hand-drawn storybook floating motifs (works on both static images and GIFs)")
     p.add_argument("--id", required=True, help="Theme id (lowercase kebab-case)")
     p.add_argument("--label", required=True, help="Display label shown in Antigravity Settings > Appearance")
     p.add_argument("--mode", choices=("auto", "light", "dark"), default="auto")
@@ -904,16 +1490,18 @@ def main() -> None:
     layout = args.layout
     rendering = args.rendering
     if layout == "auto":
-        if is_anim_src or (sw <= 560 and sh <= 560):
+        if args.sky_clouds or args.motifs != "none" or args.peek is not None or args.peek_from_input or is_anim_src or (sw <= 560 and sh <= 560):
             layout = "edge-diorama"
-            if rendering == "auto" and sw <= 480:
+            # Only auto-enable nearest-neighbor pixel mode for genuine tiny pixel sprites (<=128px),
+            # never for normal 200-560px stickers, screenshots, or anime GIFs!
+            if rendering == "auto" and sw <= 128 and sh <= 128:
                 rendering = "pixelated"
         else:
             layout = "full-bleed-veil"
 
     motion = args.motion
     if motion == "auto":
-        if is_anim_src or layout != "full-bleed-veil":
+        if is_anim_src or layout != "full-bleed-veil" or args.motifs != "none":
             motion = "none"
         elif mode == "dark":
             motion = "stardust"
@@ -923,13 +1511,18 @@ def main() -> None:
             motion = "mist"
 
     peek_img = Image.open(args.peek).convert("RGBA") if args.peek else None
+    if peek_img is None and args.peek_from_input:
+        peek_img = make_auto_peek_from_input(home_raw[0])
 
     if args.both_variants and not is_anim_src and layout == "full-bleed-veil":
         m_live = motion if motion != "none" else ("stardust" if mode == "dark" else "shimmer")
-        synthesize_one(home_raw, chat_raw, home_dur, chat_dur, args.id, f"{args.label} (Motion)", mode, bg, seeds, syntax, layout, rendering, args.veil_center, args.veil_edge, args.home_blend, m_live, args.target_plugin, args.new_plugin, args.plugin_name, peek_img=peek_img)
-        synthesize_one(home_raw, chat_raw, home_dur, chat_dur, f"{args.id}-static", f"{args.label} (Static)", mode, bg, seeds, syntax, layout, rendering, args.veil_center, args.veil_edge, args.home_blend, "none", args.target_plugin, False, args.plugin_name, peek_img=peek_img)
+        synthesize_one(home_raw, chat_raw, home_dur, chat_dur, args.id, f"{args.label} (Motion)", mode, bg, acc_h, seeds, syntax, layout, rendering, args.veil_center, args.veil_edge, args.home_blend, m_live, args.target_plugin, args.new_plugin, args.plugin_name, peek_img=peek_img, sky_clouds=args.sky_clouds, motifs=args.motifs)
+        synthesize_one(home_raw, chat_raw, home_dur, chat_dur, f"{args.id}-static", f"{args.label} (Static)", mode, bg, acc_h, seeds, syntax, layout, rendering, args.veil_center, args.veil_edge, args.home_blend, "none", args.target_plugin, False, args.plugin_name, peek_img=peek_img, sky_clouds=args.sky_clouds, motifs="none")
+    elif args.both_variants and not is_anim_src and layout == "edge-diorama" and args.motifs != "none":
+        synthesize_one(home_raw, chat_raw, home_dur, chat_dur, args.id, f"{args.label} (Motion)", mode, bg, acc_h, seeds, syntax, layout, rendering, args.veil_center, args.veil_edge, args.home_blend, "none", args.target_plugin, args.new_plugin, args.plugin_name, peek_img=peek_img, sky_clouds=args.sky_clouds, motifs=args.motifs)
+        synthesize_one(home_raw, chat_raw, home_dur, chat_dur, f"{args.id}-static", f"{args.label} (Static)", mode, bg, acc_h, seeds, syntax, layout, rendering, args.veil_center, args.veil_edge, args.home_blend, "none", args.target_plugin, False, args.plugin_name, peek_img=peek_img, sky_clouds=args.sky_clouds, motifs="none")
     else:
-        synthesize_one(home_raw, chat_raw, home_dur, chat_dur, args.id, args.label, mode, bg, seeds, syntax, layout, rendering, args.veil_center, args.veil_edge, args.home_blend, motion, args.target_plugin, args.new_plugin, args.plugin_name, peek_img=peek_img)
+        synthesize_one(home_raw, chat_raw, home_dur, chat_dur, args.id, args.label, mode, bg, acc_h, seeds, syntax, layout, rendering, args.veil_center, args.veil_edge, args.home_blend, motion, args.target_plugin, args.new_plugin, args.plugin_name, peek_img=peek_img, sky_clouds=args.sky_clouds, motifs=args.motifs)
 
 
 if __name__ == "__main__":
