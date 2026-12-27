@@ -48,16 +48,27 @@ Before writing or linking:
    - Immediately send `[My Custom Themes](customization://my-custom-themes)` inviting the user to open **Themes**, click **Apply** on both variants to compare live on Home + Chat, and tell you which one to keep.
    - Once the user picks their favorite, remove the rejected `.json` and its `.webp` assets from `my-custom-themes` so the preset list stays clean.
 
-3. **Intent 3 · Pure text request (no image attached)** (e.g., "帮我做一个暗绿极光风/暖粉光学丝绸/极简护眼暖光主题", "make a calm dark blue animated theme"):
-   - For **pure optical glow / sunlight / bokeh** (60fps ~3 KiB SVG) or **smooth optical silk fluid** (animated or static WebP) in ANY user-requested color & Dark/Light mode, run bundled `scripts/generate_procedural.py`:
-     ```powershell
-     python "<skill_dir>/scripts/generate_procedural.py" `
-       --style optical|silk --mode dark|light --bg "#RRGGBB" --accent "#RRGGBB" `
-       --id "<custom-id>" --label "<Display Name>" `
-       --target-plugin "$HOME/.gemini/config/plugins/my-custom-themes" --new-plugin --plugin-name my-custom-themes
-     ```
-     *(Add `--static` if the user wants a static version without animation.)*
-   - For **brand-new pixel scenes** from text alone, write a compact Pillow script rendering `320×180` lossless 48-frame 24fps WebP (`rendering: "pixelated"`) with focal art strictly in the left (`x=31..64px`) and lower-right (`x=256..288px, y=86..179px`) outer safe pockets — never hand-draw figurative SVGs!
+3. **Intent 3 · Pure text request (no image attached)**:
+   - **3A · Cute character / mascot / pet / animated GIF storybook theme by text** (e.g., user asks for a character, animal, or mascot theme with pastel clouds / floating motifs / bottom-right peek without uploading a file, or says "帮我自己搜一张动图做主题"):
+     1. **Auto-fetch a clean GIF or sticker locally** (do NOT refuse and do NOT hand-draw an SVG character): use your built-in browser/web search tools (e.g., `browser` subagent) to find and download **1 clean, cute animated GIF/WebP or sticker image** with a simple/light background into a temporary scratch folder (avoid cluttered watermarks or tiny low-res thumbnails). If browsing/downloading is unavailable or blocked, gracefully fall back to generating an original cute character with `image-generator` (if available) or asking the user to drop a single screenshot in chat.
+     2. **Optional bottom-right peeking portrait (`--peek`)**: if the user asks for a bottom-right peeking face ("右下角探头 / 大头探头"), generate a clean pastel-outlined peeking close-up of the same character rising from the bottom-right corner on a **solid flat background matching `--bg`** via `image-generator` (when available). **Mandatory visual check**: always inspect the generated peek image with `read_file` before compositing to confirm clean, on-model likeness; if it looks distorted or off-model, regenerate once or fall back cleanly to `--peek-from-input`.
+     3. **Synthesize with `compose_theme.py`**: run `--mode light` (or requested mode) `--layout edge-diorama --sky-clouds --motifs <leaves|petals|notes|peach|sparkles>` plus harmonized pastel `--bg` and `--accent` colors targeting `~/.gemini/config/plugins/my-custom-themes` (`--new-plugin --plugin-name my-custom-themes`). Quick pastel storybook harmonies (WCAG AAA verified) when the user describes a mood without hex codes:
+        - Sky Blue + Leaves: `--bg "#D5E5FC" --accent "#2672CE" --motifs leaves`
+        - Sakura Pink + Petals: `--bg "#FCE3EC" --accent "#C73E6F" --motifs petals`
+        - Butter Cream + Notes: `--bg "#FBF0CB" --accent "#A86407" --motifs notes`
+        - Soft Lavender + Peach/Stars: `--bg "#E7E1FC" --accent "#634BC4" --motifs peach`
+        - Mint Meadow + Trio Notes: `--bg "#DCF2E6" --accent "#1E7F5C" --motifs notes`
+     4. **Visual QA before handoff**: inspect the rendered `home-*.webp` and `chat-*.webp` via `read_file` to verify clean feathering, zero hard boxes, and spotless center readability, then send `[My Custom Themes](customization://my-custom-themes)`.
+   - **3B · Abstract optical glow, liquid silk, or ambient color theme by text** (e.g., "帮我做一个暗绿极光风/暖粉光学丝绸/极简护眼暖光主题", "make a calm dark blue animated theme"):
+     - Run bundled `scripts/generate_procedural.py`:
+       ```powershell
+       python "<skill_dir>/scripts/generate_procedural.py" `
+         --style optical|silk --mode dark|light --bg "#RRGGBB" --accent "#RRGGBB" `
+         --id "<custom-id>" --label "<Display Name>" `
+         --target-plugin "$HOME/.gemini/config/plugins/my-custom-themes" --new-plugin --plugin-name my-custom-themes
+       ```
+       *(Add `--static` if the user wants a static version without animation.)*
+     - For **brand-new pixel scenes** from text alone, write a compact Pillow script rendering `320×180` lossless 48-frame 24fps WebP (`rendering: "pixelated"`) with focal art strictly in the left (`x=31..64px`) and lower-right (`x=256..288px, y=86..179px`) outer safe pockets — never hand-draw figurative SVGs!
 
 4. **Intent 4 · Tweak an existing preset or custom wallpaper** (e.g., "北斋背景再淡一点", "换个偏青色的主色", "只要静态版"):
    - Adjust `--veil-center`, `--veil-edge`, `--home-blend`, `--motion`, `--bg`, or `--accent`, re-run `compose_theme.py` or `generate_procedural.py` targeting `my-custom-themes` (or the existing custom plugin folder where that theme lives), and link `[My Custom Themes](customization://my-custom-themes)`.
